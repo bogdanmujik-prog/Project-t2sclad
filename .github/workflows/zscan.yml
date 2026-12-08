@@ -20,7 +20,7 @@ jobs:
           }
           dependencyResolutionManagement {
               repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-              repositories { google(); mavenCentral(); maven { url = uri("https://jitpack.io") } }
+              repositories { google(); mavenCentral() }
           }
           rootProject.name = "BSScanner"
           include(":app")
@@ -39,7 +39,6 @@ jobs:
           EOF_FILE_2
           cat << 'EOF_FILE_3' > app/proguard-rules.pro
           -keep class com.tom_roush.pdfbox.** { *; }
-          -keep class com.googlecode.tesseract.android.** { *; }
           EOF_FILE_3
           cat << 'EOF_FILE_4' > app/build.gradle.kts
           plugins {
@@ -53,8 +52,8 @@ jobs:
                   applicationId = "ru.telecom.bsscanner"
                   minSdk = 26
                   targetSdk = 34
-                  versionCode = 3
-                  versionName = "3.0"
+                  versionCode = 4
+                  versionName = "4.0"
               }
               compileOptions {
                   sourceCompatibility = JavaVersion.VERSION_17
@@ -71,14 +70,12 @@ jobs:
               implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.4")
               implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
               implementation("com.tom-roush:pdfbox-android:2.0.27.0")
-              implementation("cz.adaptech.tesseract4android:tesseract4android:4.7.0")
               implementation("com.google.mlkit:text-recognition:16.0.1")
           }
           EOF_FILE_4
           cat << 'EOF_FILE_5' > app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-              <uses-permission android:name="android.permission.INTERNET" />
               <application
                   android:allowBackup="true"
                   android:icon="@android:drawable/ic_menu_agenda"
@@ -347,8 +344,8 @@ jobs:
                       Regex("\\bОТ\\s+КОГО\\b").containsMatchIn(upper) ||
                       Regex("ОТ\\s+КОГО\\s+(?:ПАО\\s*[\"«]?)?РОСТЕЛЕКОМ").containsMatchIn(upper)
 
-                  val isBu = Regex("\\b(?:БУ|Б/У|БРАК|НЕИСПРАВН\\w*|ДЕМОНТАЖ)\\b").containsMatchIn(upper)
-                  val isNew = Regex("\\bНОВОЕ\\b").containsMatchIn(upper)
+                  val isBu = Regex("\\b(?:БУ|Б/У|6Y|BY|BU|БРАК|НЕИСПРАВН\\w*|ДЕМОНТАЖ)\\b").containsMatchIn(upper)
+                  val isNew = Regex("\\b(?:НОВОЕ|HOBOE)\\b").containsMatchIn(upper)
                   val tmcCondition = when {
                       isBu -> "БУ"
                       isNew -> "Новое"
@@ -401,61 +398,19 @@ jobs:
           cat << 'EOF_FILE_10' > app/src/main/java/ru/telecom/bsscanner/OcrEngine.kt
           package ru.telecom.bsscanner
 
-          import android.content.Context
           import android.graphics.Bitmap
           import com.google.mlkit.vision.common.InputImage
           import com.google.mlkit.vision.text.TextRecognition
           import com.google.mlkit.vision.text.latin.TextRecognizerOptions
-          import com.googlecode.tesseract.android.TessBaseAPI
-          import kotlinx.coroutines.Dispatchers
           import kotlinx.coroutines.suspendCancellableCoroutine
-          import kotlinx.coroutines.withContext
-          import java.io.File
-          import java.net.URL
           import kotlin.coroutines.resume
 
           object OcrEngine {
-              private var tessReady = false
-              private var tessDataDir: File? = null
-
-              suspend fun ensureInitialized(context: Context): Boolean = withContext(Dispatchers.IO) {
-                  if (tessReady) return@withContext true
-                  try {
-                      val baseDir = File(context.filesDir, "tesseract")
-                      val tessSubDir = File(baseDir, "tessdata").apply { if (!exists()) mkdirs() }
-                      val rusFile = File(tessSubDir, "rus.traineddata")
-                      val engFile = File(tessSubDir, "eng.traineddata")
-                      if (!rusFile.exists() || rusFile.length() < 100_000) download("https://github.com/tesseract-ocr/tessdata_fast/raw/main/rus.traineddata", rusFile)
-                      if (!engFile.exists() || engFile.length() < 100_000) download("https://github.com/tesseract-ocr/tessdata_fast/raw/main/eng.traineddata", engFile)
-                      if (rusFile.exists() && engFile.exists()) { tessDataDir = baseDir; tessReady = true }
-                  } catch (_: Exception) { tessReady = false }
-                  tessReady
-              }
-
-              private fun download(urlStr: String, target: File) {
-                  val tmp = File(target.parentFile, "${target.name}.tmp")
-                  URL(urlStr).openStream().use { inp -> tmp.outputStream().use { out -> inp.copyTo(out) } }
-                  if (tmp.length() > 100_000) tmp.renameTo(target) else tmp.delete()
-              }
-
-              suspend fun recognizeBitmap(bitmap: Bitmap): String = withContext(Dispatchers.IO) {
-                  if (tessReady && tessDataDir != null) {
-                      try {
-                          val tess = TessBaseAPI()
-                          if (tess.init(tessDataDir!!.absolutePath, "rus+eng")) {
-                              tess.setImage(bitmap)
-                              val txt = tess.utF8Text ?: ""
-                              tess.recycle()
-                              if (txt.trim().length > 20) return@withContext txt
-                          } else tess.recycle()
-                      } catch (_: Exception) {}
-                  }
-                  suspendCancellableCoroutine { cont ->
-                      TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
-                          .process(InputImage.fromBitmap(bitmap, 0))
-                          .addOnSuccessListener { cont.resume(it.text ?: "") }
-                          .addOnFailureListener { cont.resume("") }
-                  }
+              suspend fun recognizeBitmap(bitmap: Bitmap): String = suspendCancellableCoroutine { cont ->
+                  TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+                      .process(InputImage.fromBitmap(bitmap, 0))
+                      .addOnSuccessListener { cont.resume(it.text ?: "") }
+                      .addOnFailureListener { cont.resume("") }
               }
           }
           EOF_FILE_10
@@ -765,8 +720,6 @@ jobs:
                       progressBar.visibility = View.VISIBLE
                       progressBar.max = uris.size
                       progressBar.progress = 0
-                      tvStatus.text = "Подготовка словарей распознавания (RU+EN)..."
-                      OcrEngine.ensureInitialized(this@MainActivity)
                       var count = 0
                       for (uri in uris) {
                           count++
@@ -813,9 +766,6 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
