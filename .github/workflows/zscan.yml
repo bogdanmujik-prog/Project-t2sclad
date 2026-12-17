@@ -5,13 +5,69 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Generate Android project
         run: |
           mkdir -p app/src/main/java/ru/telecom/bsscanner app/src/main/res/layout app/src/main/res/values app/src/main/res/xml app/src/main/res/drawable app/src/main/res/mipmap-anydpi-v26
+          tr -d ' \r\n' << 'EOF_KS' | base64 -d > app/bsscanner_update.jks
+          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
+          EOF_KS
           cat << 'EOF_0' > settings.gradle.kts
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
           dependencyResolutionManagement {
@@ -48,8 +104,21 @@ jobs:
                   applicationId = "ru.telecom.bsscanner"
                   minSdk = 26
                   targetSdk = 34
-                  versionCode = 10
-                  versionName = "10.0"
+                  versionCode = 11
+                  versionName = "11.0"
+              }
+              signingConfigs {
+                  create("fixedDebug") {
+                      storeFile = file("bsscanner_update.jks")
+                      storePassword = "bsscanner123"
+                      keyAlias = "bsscanner"
+                      keyPassword = "bsscanner123"
+                  }
+              }
+              buildTypes {
+                  getByName("debug") {
+                      signingConfig = signingConfigs.getByName("fixedDebug")
+                  }
               }
               compileOptions {
                   sourceCompatibility = JavaVersion.VERSION_17
@@ -68,6 +137,7 @@ jobs:
               implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
               implementation("com.tom-roush:pdfbox-android:2.0.27.0")
               implementation("com.google.mlkit:text-recognition:16.0.1")
+              implementation("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0-beta1")
           }
           EOF_4
           cat << 'EOF_5' > app/src/main/res/xml/file_paths.xml
@@ -119,6 +189,8 @@ jobs:
           cat << 'EOF_10' > app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
               <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
               <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
               <application
@@ -197,40 +269,27 @@ jobs:
           <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
               xmlns:app="http://schemas.android.com/apk/res-auto"
               android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F3F4F6" android:orientation="vertical" android:padding="14dp">
-              <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="БС Сортировщик накладных" android:textColor="#111827" android:textSize="21sp" android:textStyle="bold" />
-              <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center_vertical" android:orientation="horizontal">
+              <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                  <TextView android:id="@+id/tvAppTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="БС Сортировщик v11" android:textColor="#111827" android:textSize="20sp" android:textStyle="bold" />
+                  <com.google.android.material.button.MaterialButton android:id="@+id/btnCheckUpdate" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Обновить" android:textSize="12sp" />
+              </LinearLayout>
+              <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
                   <TextView android:id="@+id/tvTargetFolder" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="#1B873F" android:textSize="13sp" android:textStyle="bold" />
-                  <com.google.android.material.button.MaterialButton android:id="@+id/btnRenameFolder" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="34dp" android:text="Изменить" android:textSize="12sp" />
+                  <com.google.android.material.button.MaterialButton android:id="@+id/btnRenameFolder" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="32dp" android:text="Изменить" android:textSize="12sp" />
               </LinearLayout>
               <com.google.android.material.button.MaterialButton
-                  android:id="@+id/btnTakePhoto"
-                  android:layout_width="match_parent"
-                  android:layout_height="50dp"
-                  android:layout_marginTop="4dp"
-                  android:backgroundTint="#1D4ED8"
-                  android:text="Сфотографировать накладную → PDF"
-                  android:textColor="#FFFFFF"
-                  android:textSize="14sp"
-                  android:textStyle="bold"
-                  app:cornerRadius="10dp" />
+                  android:id="@+id/btnTakePhoto" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="4dp"
+                  android:backgroundTint="#1D4ED8" android:text="Сканер накладных (обрезка + PDF)" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" app:cornerRadius="10dp" />
               <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
-                  <com.google.android.material.button.MaterialButton android:id="@+id/btnPickSourceFolder" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1" android:text="Пачка из папки" android:textSize="13sp" app:cornerRadius="10dp" />
-                  <com.google.android.material.button.MaterialButton android:id="@+id/btnPickFiles" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="46dp" android:layout_marginStart="8dp" android:layout_weight="1" android:text="Выбрать PDF/Фото" android:textSize="13sp" app:cornerRadius="10dp" />
+                  <com.google.android.material.button.MaterialButton android:id="@+id/btnPickSourceFolder" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:text="Пачка из папки" android:textSize="13sp" app:cornerRadius="10dp" />
+                  <com.google.android.material.button.MaterialButton android:id="@+id/btnPickFiles" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="44dp" android:layout_marginStart="8dp" android:layout_weight="1" android:text="Выбрать PDF/Фото" android:textSize="13sp" app:cornerRadius="10dp" />
               </LinearLayout>
               <com.google.android.material.button.MaterialButton
-                  android:id="@+id/btnSaveAllToFolders"
-                  android:layout_width="match_parent"
-                  android:layout_height="48dp"
-                  android:layout_marginTop="6dp"
-                  android:backgroundTint="#1B873F"
-                  android:text="Разложить по папкам (Download)"
-                  android:textColor="#FFFFFF"
-                  android:textSize="14sp"
-                  android:textStyle="bold"
-                  app:cornerRadius="10dp" />
-              <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchSplitMultiDoc" android:layout_width="match_parent" android:layout_height="wrap_content" android:checked="true" android:text="Резать общий скан на отдельные накладные" android:textColor="#374151" android:textSize="13sp" />
+                  android:id="@+id/btnSaveAllToFolders" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="6dp"
+                  android:backgroundTint="#1B873F" android:text="Разложить по папкам (Download)" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" app:cornerRadius="10dp" />
+              <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchSplitMultiDoc" android:layout_width="match_parent" android:layout_height="wrap_content" android:checked="true" android:text="Разделять каждый документ в отдельный PDF" android:textColor="#374151" android:textSize="13sp" />
               <ProgressBar android:id="@+id/progressBar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
-              <TextView android:id="@+id/tvStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Сделайте фото или выберите PDF — раскладка идёт автоматически." android:textColor="#4B5563" android:textSize="13sp" />
+              <TextView android:id="@+id/tvStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Нажмите «Сканер накладных» или выберите PDF." android:textColor="#4B5563" android:textSize="13sp" />
               <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
                   <com.google.android.material.button.MaterialButton android:id="@+id/btnCopySummary" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:text="Скопировать сводку" android:visibility="gone" app:cornerRadius="10dp" />
                   <com.google.android.material.button.MaterialButton android:id="@+id/btnClear" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="Очистить" />
@@ -268,88 +327,113 @@ jobs:
           }
 
           object WaybillParser {
-              private val headerStartRegex = Regex("(?:ТИПОВАЯ\\s+МЕЖОТРАСЛЕВАЯ|30\\.10\\.97|031500[789]|7743895280|ФОРМА\\s*(?:№|N[O°E]?)?\\s*[МM]\\s*[-–—]?\\s*(?:15|35)|(?:НАКЛАДНАЯ|АКТ|AKT)\\s*(?:№|N[O°E]?|#)?\\s*[0-9-]+)", RegexOption.IGNORE_CASE)
+              private val headerStartRegex = Regex(
+                  "(?:НАКЛАДН|АДНАЯ|490\\d{7}|031[56]00[789]|0015007|031500\\b|ОТПУСК\\s+МАТЕРИАЛ|ОПРИХОДОВАНИ|РАЗБОРКЕ\\s+И\\s+ДЕМОНТАЖ|МЕЖОТРАСЛ\\w*\\s+ФОРМ|30[.,:]10[.,:][90]7|ФОРМА\\s*(?:№|N[O°E]?)?\\s*[МM]\\s*[-–—]?\\s*(?:15|35)|(?:АКТ|AKT)\\s*(?:№|N[O°E]?|#)?\\s*0000-\\d{6})",
+                  RegexOption.IGNORE_CASE
+              )
               fun isNewDocumentHeader(pageText: String): Boolean = headerStartRegex.containsMatchIn(pageText.uppercase(Locale("ru", "RU")))
 
               fun parseText(sourceFileName: String, pageRange: String, rawText: String, topMarginText: String = ""): WaybillResult {
                   val normalized = rawText.replace('\u00A0', ' ').replace(Regex("[\\t\\r]+"), " ")
-                  val upper = normalized.uppercase(Locale("ru", "RU"))
+                  val upperRaw = normalized.uppercase(Locale("ru", "RU"))
+                  val upper = upperRaw.replace(Regex("\\b[NН][KК]\\s*[-–—]?\\s*[BВ][S5С]\\s*[-–—]?\\s*\\d{2,4}\\b"), " ")
 
-                  val isM35 = Regex("(?:[МM]\\s*[-–—]?\\s*35\\b|031500[89]|ОПРИХОДОВАНИ[ИЕ]|РАЗБОРКЕ\\s+И\\s+ДЕМОНТАЖЕ|(?:АКТ|AKT)\\s*(?:№|N[O°E]?|#)?\\s*0000-\\d+)").containsMatchIn(upper)
-                  val isM15 = Regex("(?:[МM]\\s*[-–—]?\\s*15\\b|0315007|ОТПУСК\\s+МАТЕРИАЛОВ|НАКЛАДНАЯ|\\b490\\d{7}\\b)").containsMatchIn(upper)
-
-                  val idxWarehouse = Regex("\\b[TТ]00[01]\\.2610\\b").find(upper)?.range?.first ?: -1
-                  val idxContractor = Regex("\\b[KК]\\d{3}\\.2610\\b").find(upper)?.range?.first ?: -1
-                  val opCodeMatch = Regex("(?:КОД\\s+ВИДА\\s+ОПЕРАЦИИ\\s*)?\\b(1012|2610\\.[A-ZА-Я0-9]{3,5})\\b").find(upper)
-                  val operationCode = opCodeMatch?.groupValues?.getOrNull(1) ?: "—"
-
-                  val isReturnDirection = when {
-                      Regex("\\b1012\\b").containsMatchIn(upper) -> true
-                      Regex("\\bОТ\\s+КОГО\\b").containsMatchIn(upper) -> true
-                      idxWarehouse != -1 && idxContractor != -1 -> idxContractor < idxWarehouse
-                      operationCode.startsWith("2610.K") || operationCode.startsWith("2610.К") -> true
-                      else -> false
+                  var isM35 = Regex("(?:[МM]\\s*[-–—]?\\s*35\\b|031500[89]|ОПРИХОДОВАНИ[ИЕ]|РАЗБОРКЕ\\s+И\\s+ДЕМОНТАЖЕ|(?:АКТ|AKT|№)\\s*(?:№|N[O°E]?|#)?\\s*0000-[5-9]\\d{5}\\b|ЗАКАЗ(?:А|КИ)?\\s+НА\\s+ВОЗВРАТ|ЗАЯВКИ\\s+НА\\s+ВОЗВРАТ)").containsMatchIn(upper)
+                  var isM15 = Regex("(?:[МM]\\s*[-–—]?\\s*15\\b|031[56]007|0015007|ОТПУСК\\s+МАТЕРИАЛ|НАКЛАДН|АДНАЯ|\\b490\\d{7}\\b)").containsMatchIn(upper)
+                  if (Regex("\\b490\\d{7}\\b").containsMatchIn(upper) && !Regex("(?:ОПРИХОДОВАНИ|РАЗБОРКЕ\\s+И\\s+ДЕМОНТАЖЕ|031500[89])").containsMatchIn(upper)) {
+                      isM15 = true; isM35 = false
                   }
 
+                  var retScore = 0; var recScore = 0
+                  if (Regex("\\b1012\\b").containsMatchIn(upper)) retScore += 5
+                  if (Regex("\\bОТ\\s+КОГО\\b|\\bOT\\s+K[OО][ГГТ][OО]\\b").containsMatchIn(upper)) retScore += 6
+                  if (Regex("(?<!ОТ\\s)\\bКОМУ\\b|\\bKOMY\\b").containsMatchIn(upper)) recScore += 6
+
+                  val whM = Regex("(?:2[568]10[\\s.,]*[TТ17][0OОD][0OОR][01T]|\\b[TТ1][0OО][0OО][01]\\s*\\.?\\s*2[0568]10\\b|РАЗВИТИЕ\\.?\\s*СКЛАД|РЕМОНТ\\.?\\s*СКЛАД|СКЛАД\\s+ОС)").find(upper)
+                  val ctM = Regex("(?:2[568]10[\\s.,]*[KК][86B][8613R][46])|(?:\\b[KК][86B][8613R][46]\\s*\\.?\\s*2[0568]10\\b)").find(upper)
+                  if (whM != null && ctM != null) { if (ctM.range.first < whM.range.first) retScore += 4 else recScore += 4 }
+
+                  val rtkPat = "(?:ИЩЕНК|ЯЩЕНК|ЮЩЕНК|ЩЕНК|КОТЕНК|ДОВЕРЕНН|РТК|PTK|ИНЖЕН|ИНЖИР|ИНЖЕР)"
+                  val logPat = "(?:ЛОГИСТ|ЛОГ[ИI]С|ЧИПАНОВ|ЧИКАНОВ|ЧИКАЗ|САПОЖНИКОВ|СОРОКИН|СКЛАДСК)"
+                  Regex("ОТПУСТИЛ[\\s\\S]{0,120}").find(upper)?.value?.let { seg ->
+                      if (Regex(rtkPat).containsMatchIn(seg)) retScore += 5
+                      if (Regex(logPat).containsMatchIn(seg)) recScore += 5
+                  }
+                  Regex("ПОЛУЧИЛ[\\s\\S]{0,120}").find(upper)?.value?.let { seg ->
+                      if (Regex(logPat).containsMatchIn(seg)) retScore += 5
+                      if (Regex(rtkPat).containsMatchIn(seg)) recScore += 5
+                  }
+
+                  val isNonSite = Regex("NON[\\s-]*S[I1L][TB]E|NOXS[\\s-]*STE|221142[\\s.,]*[6580]1[\\s.,]*9[890]\\d{2}|[PР]-?T?221142|1221142|7221142").containsMatchIn(upper)
+                  if (isNonSite) retScore += 1
+                  val isReturnDir = retScore > recScore
+
+                  val operationCode = Regex("(?:КОД\\s+ВИДА\\s+ОПЕРАЦИИ\\s*)?\\b(1012|2610\\.[A-ZА-Я0-9]{3,5})\\b").find(upper)?.groupValues?.getOrNull(1) ?: "—"
                   val isBu = Regex("\\b(?:БУ|Б/У|6Y|BY|BU|БРАК|НЕИСПРАВН\\w*|ДЕМОНТАЖ)\\b").containsMatchIn(upper)
-                  val isNew = Regex("\\b(?:НОВОЕ|HOBOE)\\b").containsMatchIn(upper)
+                  val isNew = Regex("\\b(?:НОВОЕ|HOBOE|HOECE|HOBOB|HОBCE|HANOC|HANCE)\\b").containsMatchIn(upper)
                   val tmcCondition = when { isBu -> "БУ"; isNew -> "Новое"; else -> "—" }
 
-                  val handwrittenBs = extractHandwrittenBs(topMarginText)
+                  var cleanSpp = upper
+                      .replace(Regex("[RР]\\s*[.\\-,]?\\s*[RР][O0О]\\s*24002[\\s.,]*[6580]1[\\s.,]*(\\d{3,5})"), "__SPP_$1__")
+                      .replace(Regex("[RР]\\s*[.\\-,]?\\s*T\\s*226\\d{3}[\\s.,]*[6580]1[\\s.,]*(\\d{3,5})"), "__SPP_$1__")
+                  cleanSpp = cleanSpp.replace(Regex("[RР]?[O0О]\\s*24002\\b"), " ").replace(Regex("221142|1221142|7221142"), " ")
 
-                  val sppMatch = Regex("[RP]-(?:[A-ZА-Я]{1,2})\\d{4,6}\\.\\d{2}\\.(\\d{4})").find(upper)
-                  val directSiteCodeMatch = Regex("\\b(RO|РО|RND|MSK|SPB|KRD|VRN)\\s*[-_]?\\s*(\\d{3,5})\\b").find(upper)
+                  val sppTok = Regex("__SPP_(\\d{3,5})__").find(cleanSpp)?.groupValues?.getOrNull(1)
+                  val siteWord = Regex("(?:САЙТ|CAЙT|CAIT|CART|СЕЙТ|C[EA]ЙT|C[RР][O0О]C|CAR)\\s*[RР]?[O0О]{0,3}\\s*(\\d{3,5})\\b").find(cleanSpp)?.groupValues?.getOrNull(1)
+                  val directRo = Regex("\\b(RO|R0|РО|Р0|RND|MSK|SPB|KRD|VRN)\\s*[-_]?\\s*0{0,3}(\\d{3,4})\\b").find(cleanSpp)
+                  val hwBs = extractHandwrittenBs(topMarginText)
 
-                  var sppElement = "—"
-                  var rootFolder = "_Нераспознанное"
-
-                  if (sppMatch != null && sppMatch.groupValues[1] != "9999") {
-                      sppElement = sppMatch.value
-                      rootFolder = "БС_RO${sppMatch.groupValues[1]}"
-                  } else if (directSiteCodeMatch != null) {
-                      val r = translit(directSiteCodeMatch.groupValues[1])
-                      val d = directSiteCodeMatch.groupValues[2].padStart(4, '0')
-                      sppElement = "Сайт $r$d"
-                      rootFolder = "БС_${r}${d}"
-                  } else if (handwrittenBs != null) {
-                      sppElement = if (sppMatch != null) "${sppMatch.value} (ручн. $handwrittenBs)" else "Ручн. $handwrittenBs"
-                      rootFolder = "БС_RO$handwrittenBs"
-                  } else if (sppMatch != null && sppMatch.groupValues[1] == "9999") {
-                      sppElement = sppMatch.value
-                      rootFolder = "Non-Site_9999"
+                  var sppElement = "—"; var rootFolder = "_Нераспознанное"
+                  if (sppTok != null && sppTok != "9999") {
+                      val d = sppTok.trimStart('0').padStart(4, '0')
+                      sppElement = "СПП .$d"; rootFolder = "БС_RO$d"
+                  } else if (siteWord != null) {
+                      val d = siteWord.trimStart('0').padStart(4, '0')
+                      sppElement = "Сайт RO$d"; rootFolder = "БС_RO$d"
+                  } else if (directRo != null) {
+                      val r = translit(directRo.groupValues[1]); val d = directRo.groupValues[2].trimStart('0').padStart(4, '0')
+                      if (d != "2400" && d != "2610" && d != "9999") { sppElement = "Сайт $r$d"; rootFolder = "БС_${r}$d" }
+                  }
+                  if (rootFolder == "_Нераспознанное" && hwBs != null) { sppElement = "Ручн. $hwBs"; rootFolder = "БС_RO$hwBs" }
+                  if (rootFolder == "_Нераспознанное" && isNonSite) { sppElement = "Non-Site (P-T221142.61.9999)"; rootFolder = "Non-Site_9999" }
+                  if (rootFolder == "_Нераспознанное") {
+                      Regex("(?:БС|BS)[\\s№#:-]*([A-ZА-Я]{0,3})(\\d{3,5})").find(cleanSpp)?.let {
+                          val d = it.groupValues[2].trimStart('0').padStart(4, '0')
+                          sppElement = "По тексту"; rootFolder = "БС_RO$d"
+                      }
                   }
 
                   val category = when {
                       isM35 -> DocCategory.RETURN_M35
-                      isM15 && isReturnDirection && isBu -> DocCategory.RETURN_BROKEN_M15
-                      isM15 && isReturnDirection -> DocCategory.RETURN_NEW_M15
+                      isM15 && isReturnDir && isBu -> DocCategory.RETURN_BROKEN_M15
+                      isM15 && isReturnDir -> DocCategory.RETURN_NEW_M15
                       isM15 -> DocCategory.RECEIVE_M15
                       else -> DocCategory.UNKNOWN
                   }
                   if (category == DocCategory.UNKNOWN) rootFolder = "_Нераспознанное"
 
-                  val docNumber = Regex("(?:НАКЛАДНАЯ|АКТ|AKT)\\s*(?:№|N[O°E]?|#)?\\s*([0-9-]+)").find(upper)?.groupValues?.getOrNull(1)
-                      ?: Regex("\\b(490\\d{7}|0000-\\d{6})\\b").find(upper)?.groupValues?.getOrNull(1) ?: "—"
-                  val docDate = Regex("\\b(\\d{2}\\.\\d{2}\\.20\\d{2})\\b").find(normalized)?.groupValues?.getOrNull(1) ?: "—"
-                  val engineerRequest = Regex("(?:ЗАЯВКИ\\s+ИНЖЕНЕРА|ЗАЯВКИ\\s+НА\\s+ВОЗВРАТ|ЗАЯВКА)\\s*[:№]?\\s*(00\\d{6,10})").find(upper)?.groupValues?.getOrNull(1)
-                      ?: Regex("\\b(00000\\d{6})\\b").find(upper)?.groupValues?.getOrNull(1) ?: "—"
-                  val transferOrder = Regex("(?:ЗАКАЗА\\s+НА\\s+ПЕРЕМЕЩЕНИЕ|ЗАКАЗ\\s+НА\\s+ВОЗВРАТ|ПЕРЕМЕЩЕНИЕ)\\s*[:№]?\\s*(0000-\\d{5,8})").find(upper)?.groupValues?.getOrNull(1) ?: "—"
+                  val docNumber = Regex("(?:НАКЛАДН\\w*|АДНАЯ|АКТ|AKT)\\s*(?:№|N[O°E]?|#)?\\s*(490\\d{7}|0000-\\d{6})").find(upper)?.groupValues?.getOrNull(1)
+                      ?: Regex("\\b(490\\d{7})\\b").find(upper)?.groupValues?.getOrNull(1)
+                      ?: Regex("\\b(0000-[6789]\\d{5})\\b").find(upper)?.groupValues?.getOrNull(1) ?: "—"
+                  val dm = Regex("\\b(\\d{2})[.\\s](\\d{2})[.\\s](20\\d{2})\\b").find(normalized)
+                  val docDate = if (dm != null) "${dm.groupValues[1]}.${dm.groupValues[2]}.${dm.groupValues[3]}" else "—"
+                  val engineerRequest = Regex("\\b(00000\\d{6})\\b").find(upper)?.groupValues?.getOrNull(1) ?: "—"
+                  val transferOrder = Regex("(?:ПЕРЕМЕЩЕНИ\\w*|ВОЗВРАТ)\\s*[:№]?\\s*(0000-\\d{5,8})").find(upper)?.groupValues?.getOrNull(1) ?: "—"
 
                   return WaybillResult(sourceFileName, pageRange, rootFolder, sppElement, category, operationCode, docNumber, docDate, engineerRequest, transferOrder, tmcCondition)
               }
 
               private fun extractHandwrittenBs(topText: String): String? {
                   if (topText.isBlank()) return null
-                  val excluded = setOf("2023", "2024", "2025", "2026", "2027", "2028", "0315", "2610", "1012", "0000", "7743", "7707", "6167", "2901")
+                  val excl = setOf("2023","2024","2025","2026","2027","2028","0315","0316","0150","2610","2510","2810","1012","0000","7743","7707","6167","2901","2400","2211")
                   for (m in Regex("(?<!\\d)(\\d{3,4})(?!\\d)").findAll(topText)) {
-                      val raw = m.groupValues[1]
-                      val num = raw.toIntOrNull() ?: continue
-                      if (raw !in excluded && num in 1..9998) return raw.padStart(4, '0')
+                      val raw = m.groupValues[1]; val num = raw.toIntOrNull() ?: continue
+                      if (raw !in excl && num in 1..9998) return raw.padStart(4, '0')
                   }
                   return null
               }
 
-              private fun translit(c: String): String = c.replace('Р', 'R').replace('О', 'O').replace('К', 'K').replace('М', 'M').replace('С', 'C').replace('В', 'B').replace('А', 'A')
+              private fun translit(c: String): String = c.replace('Р','R').replace('О','O').replace('0','O').replace('К','K').replace('М','M').replace('С','C').replace('В','B').replace('А','A')
           }
           EOF_14
           cat << 'EOF_15' > app/src/main/java/ru/telecom/bsscanner/OcrEngine.kt
@@ -366,26 +450,24 @@ jobs:
           import kotlinx.coroutines.withContext
           import kotlin.coroutines.resume
 
-          data class OcrPageOutput(val fullText: String, val topMarginText: String)
+          data class OcrPageOutput(val fullText: String, val topMarginText: String, val bestAngle: Float = 0f)
 
           object OcrEngine {
               suspend fun recognizeBitmapWithAutoRotate(bitmap: Bitmap): OcrPageOutput = withContext(Dispatchers.IO) {
                   val angles = listOf(0f, 270f, 90f, 180f)
                   var bestScore = -1
-                  var bestOutput = OcrPageOutput("", "")
-
+                  var bestOutput = OcrPageOutput("", "", 0f)
                   for (angle in angles) {
                       val targetBmp = if (angle == 0f) bitmap else Bitmap.createBitmap(
                           bitmap, 0, 0, bitmap.width, bitmap.height, Matrix().apply { postRotate(angle) }, true
                       )
-                      val visionText = runMlKit(targetBmp)
-                      val score = scoreOrientation(visionText)
-                      if (score > bestScore) {
-                          bestScore = score
-                          bestOutput = extractOutput(visionText, targetBmp.height)
+                      val vt = runMlKit(targetBmp)
+                      if (vt != null) {
+                          val score = scoreOrientation(vt)
+                          if (score > bestScore) { bestScore = score; bestOutput = extractOutput(vt, targetBmp.height, angle) }
                       }
                       if (angle != 0f) targetBmp.recycle()
-                      if (bestScore >= 18) break
+                      if (bestScore >= 24) break
                   }
                   bestOutput
               }
@@ -393,35 +475,28 @@ jobs:
               private fun scoreOrientation(vt: Text): Int {
                   val u = vt.text.uppercase()
                   var score = 0
-                  if (u.contains("0315007") || u.contains("0315008") || u.contains("0315009")) score += 12
-                  if (u.contains("30.10.97") || u.contains("7743895280") || u.contains("7707049388")) score += 10
-                  if (Regex("\\b490\\d{7}\\b").containsMatchIn(u) || Regex("\\b0000-\\d{6}\\b").containsMatchIn(u)) score += 8
-                  if (Regex("\\b2610\\.[A-Z0-9]{3,5}\\b").containsMatchIn(u) || Regex("\\b1012\\b").containsMatchIn(u)) score += 6
-                  if (u.contains(".61.") || u.contains("R-RO") || u.contains("R-T") || u.contains("P-T")) score += 8
-
-                  var horizBlocks = 0
-                  for (b in vt.textBlocks) {
-                      val box = b.boundingBox ?: continue
-                      if (box.width() > box.height() * 1.4) horizBlocks++
-                  }
-                  if (horizBlocks >= 5) score += 4
+                  if (Regex("031[56]00[789]").containsMatchIn(u)) score += 12
+                  if (Regex("\\b490\\d{7}\\b").containsMatchIn(u) || Regex("\\b0000-\\d{6}\\b").containsMatchIn(u)) score += 10
+                  if (u.contains("30.10.97") || u.contains("7743895280") || u.contains("7707049388")) score += 8
+                  if (u.contains(".61.") || u.contains("NON-SITE") || u.contains("24002") || u.contains("221142")) score += 6
+                  if (Regex("\\b2610[\\s.][A-Z0-9]{3,5}\\b").containsMatchIn(u) || u.contains("1012")) score += 4
+                  var horiz = 0
+                  for (b in vt.textBlocks) { val box = b.boundingBox ?: continue; if (box.width() > box.height() * 1.3) horiz++ }
+                  if (horiz >= 5) score += 4
                   return score
               }
 
-              private fun extractOutput(vt: Text, pageHeight: Int): OcrPageOutput {
+              private fun extractOutput(vt: Text, pageHeight: Int, angle: Float): OcrPageOutput {
                   val topLimit = (pageHeight * 0.22).toInt()
-                  val topBuilder = StringBuilder()
-                  for (block in vt.textBlocks) {
-                      val box = block.boundingBox ?: continue
-                      if (box.top <= topLimit) topBuilder.append(block.text).append(' ')
-                  }
-                  return OcrPageOutput(vt.text, topBuilder.toString().trim())
+                  val sb = StringBuilder()
+                  for (b in vt.textBlocks) { val box = b.boundingBox ?: continue; if (box.top <= topLimit) sb.append(b.text).append(' ') }
+                  return OcrPageOutput(vt.text, sb.toString().trim(), angle)
               }
 
-              private suspend fun runMlKit(b: Bitmap): Text = suspendCancellableCoroutine { cont ->
+              private suspend fun runMlKit(b: Bitmap): Text? = suspendCancellableCoroutine { cont ->
                   TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(b, 0))
                       .addOnSuccessListener { cont.resume(it) }
-                      .addOnFailureListener { cont.resume(Text("", emptyList<Any>())) }
+                      .addOnFailureListener { cont.resume(null) }
               }
           }
           EOF_15
@@ -430,71 +505,44 @@ jobs:
 
           import android.content.ContentValues
           import android.content.Context
-          import android.net.Uri
           import android.os.Build
           import android.os.Environment
           import android.provider.MediaStore
           import androidx.core.content.FileProvider
           import java.io.File
 
-          data class SaveOutcome(
-              val relativePath: String,
-              val uriString: String,
-              val localPath: String,
-              val isDuplicate: Boolean = false,
-              val error: String = ""
-          )
+          data class SaveOutcome(val relativePath: String, val uriString: String, val localPath: String, val isDuplicate: Boolean = false, val error: String = "")
 
           object FolderOrganizer {
               fun savePdfToDownloads(context: Context, baseFolderName: String, sourcePdfFile: File, result: WaybillResult): SaveOutcome {
                   val cleanBase = baseFolderName.trim().replace(Regex("[\\\\/:*?\"<>|]"), "_").ifBlank { "БС_Накладные" }
-                  val finalFileName = if (result.rootFolder == "_Нераспознанное") {
-                      result.sourceFileName.ifBlank { "scan_${System.currentTimeMillis()}.pdf" }
-                  } else {
-                      result.buildTargetFileName()
-                  }
-
+                  val finalFileName = if (result.rootFolder == "_Нераспознанное") result.sourceFileName.ifBlank { "scan_${System.currentTimeMillis()}.pdf" } else result.buildTargetFileName()
                   val localDir = File(context.filesDir, "sorted_pdfs/${result.rootFolder}/${result.category.folderName}").apply { mkdirs() }
                   val localFile = File(localDir, "${System.nanoTime()}_$finalFileName")
                   sourcePdfFile.copyTo(localFile, overwrite = true)
                   val localUri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", localFile).toString()
-
-                  val targetSubRel = if (result.rootFolder == "_Нераспознанное") {
-                      "$cleanBase/_Нераспознанное"
-                  } else {
-                      "$cleanBase/${result.rootFolder}/${result.category.folderName}"
-                  }
+                  val targetSubRel = if (result.rootFolder == "_Нераспознанное") "$cleanBase/_Нераспознанное" else "$cleanBase/${result.rootFolder}/${result.category.folderName}"
 
                   return try {
-                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                          saveViaMediaStore(context, cleanBase, targetSubRel, finalFileName, localFile, localUri, result)
-                      } else {
-                          saveViaLegacyFile(context, cleanBase, targetSubRel, finalFileName, localFile, localUri, result)
-                      }
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) saveViaMediaStore(context, cleanBase, targetSubRel, finalFileName, localFile, localUri, result)
+                      else saveViaLegacyFile(context, cleanBase, targetSubRel, finalFileName, localFile, result)
                   } catch (e: Exception) {
                       SaveOutcome("Память программы/${result.rootFolder}/${localFile.name}", localUri, localFile.absolutePath, false, "Ошибка: ${e.message}")
                   }
               }
 
               @androidx.annotation.RequiresApi(Build.VERSION_CODES.Q)
-              private fun saveViaMediaStore(
-                  context: Context, cleanBase: String, targetSubRel: String, fileName: String,
-                  sourceFile: File, fallbackUri: String, result: WaybillResult
-              ): SaveOutcome {
+              private fun saveViaMediaStore(context: Context, cleanBase: String, targetSubRel: String, fileName: String, sourceFile: File, fallbackUri: String, result: WaybillResult): SaveOutcome {
                   val resolver = context.contentResolver
                   val relSlash = "${Environment.DIRECTORY_DOWNLOADS}/$targetSubRel/"
                   val relNoSlash = relSlash.trimEnd('/')
-
                   val safeDoc = result.docNumber.replace(Regex("[^0-9A-Za-zА-Яа-я-]"), "")
-                  val isDuplicate = if (result.rootFolder != "_Нераспознанное" && safeDoc.length >= 5) {
-                      checkExistsInMediaStore(resolver, relNoSlash, relSlash, fileName, "_${safeDoc}_")
-                  } else {
-                      checkExistsInMediaStore(resolver, relNoSlash, relSlash, fileName, null)
-                  }
+                  val isDup = if (result.rootFolder != "_Нераспознанное" && safeDoc.length >= 5) checkExists(resolver, relNoSlash, relSlash, fileName, "_${safeDoc}_")
+                              else checkExists(resolver, relNoSlash, relSlash, fileName, null)
 
-                  val actualSubRel = if (isDuplicate) "$cleanBase/_Дубляжи" else targetSubRel
+                  val actualSubRel = if (isDup) "$cleanBase/_Дубляжи" else targetSubRel
                   val actualRelSlash = "${Environment.DIRECTORY_DOWNLOADS}/$actualSubRel/"
-                  val actualName = if (isDuplicate) makeUniqueDupNameMediaStore(resolver, actualRelSlash.trimEnd('/'), actualRelSlash, fileName) else fileName
+                  val actualName = if (isDup) makeUniqueDup(resolver, actualRelSlash.trimEnd('/'), actualRelSlash, fileName) else fileName
 
                   val values = ContentValues().apply {
                       put(MediaStore.MediaColumns.DISPLAY_NAME, actualName)
@@ -503,64 +551,134 @@ jobs:
                       put(MediaStore.MediaColumns.IS_PENDING, 1)
                   }
                   val targetUri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-                      ?: return SaveOutcome("", fallbackUri, sourceFile.absolutePath, isDuplicate, "Не удалось создать файл в Download")
+                      ?: return SaveOutcome("", fallbackUri, sourceFile.absolutePath, isDup, "Не удалось создать файл в Download")
                   resolver.openOutputStream(targetUri, "w")?.use { out -> sourceFile.inputStream().use { it.copyTo(out) } }
                   resolver.update(targetUri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
+                  return SaveOutcome("Download/$actualSubRel/$actualName", targetUri.toString(), sourceFile.absolutePath, isDup)
+              }
 
-                  return SaveOutcome("Download/$actualSubRel/$actualName", targetUri.toString(), sourceFile.absolutePath, isDuplicate)
-              }              @androidx.annotation.RequiresApi(Build.VERSION_CODES.Q)
-              private fun checkExistsInMediaStore(resolver: android.content.ContentResolver, relNoSlash: String, relSlash: String, exactName: String, docPattern: String?): Boolean {
-                  resolver.query(
-                      MediaStore.Downloads.EXTERNAL_CONTENT_URI,
-                      arrayOf(MediaStore.MediaColumns.DISPLAY_NAME),
-                      "${MediaStore.MediaColumns.RELATIVE_PATH} = ? OR ${MediaStore.MediaColumns.RELATIVE_PATH} = ?",
-                      arrayOf(relNoSlash, relSlash),
-                      null
-                  )?.use { c ->
+              @androidx.annotation.RequiresApi(Build.VERSION_CODES.Q)
+              private fun checkExists(resolver: android.content.ContentResolver, relNoSlash: String, relSlash: String, exactName: String, docPat: String?): Boolean {
+                  resolver.query(MediaStore.Downloads.EXTERNAL_CONTENT_URI, arrayOf(MediaStore.MediaColumns.DISPLAY_NAME), "${MediaStore.MediaColumns.RELATIVE_PATH} = ? OR ${MediaStore.MediaColumns.RELATIVE_PATH} = ?", arrayOf(relNoSlash, relSlash), null)?.use { c ->
                       while (c.moveToNext()) {
-                          val existing = c.getString(0) ?: continue
-                          if (existing.equals(exactName, ignoreCase = true)) return true
-                          if (docPattern != null && existing.contains(docPattern)) return true
+                          val ex = c.getString(0) ?: continue
+                          if (ex.equals(exactName, true) || (docPat != null && ex.contains(docPat))) return true
                       }
                   }
                   return false
               }
 
               @androidx.annotation.RequiresApi(Build.VERSION_CODES.Q)
-              private fun makeUniqueDupNameMediaStore(resolver: android.content.ContentResolver, relNoSlash: String, relSlash: String, baseName: String): String {
-                  if (!checkExistsInMediaStore(resolver, relNoSlash, relSlash, baseName, null)) return baseName
-                  val stem = baseName.removeSuffix(".pdf")
-                  var idx = 2
-                  while (true) {
-                      val cand = "${stem}_дубль$idx.pdf"
-                      if (!checkExistsInMediaStore(resolver, relNoSlash, relSlash, cand, null)) return cand
-                      idx++
-                  }
+              private fun makeUniqueDup(resolver: android.content.ContentResolver, relNoSlash: String, relSlash: String, baseName: String): String {
+                  if (!checkExists(resolver, relNoSlash, relSlash, baseName, null)) return baseName
+                  val stem = baseName.removeSuffix(".pdf"); var idx = 2
+                  while (true) { val cand = "${stem}_дубль$idx.pdf"; if (!checkExists(resolver, relNoSlash, relSlash, cand, null)) return cand; idx++ }
               }
 
-              private fun saveViaLegacyFile(context: Context, cleanBase: String, targetSubRel: String, fileName: String, sourceFile: File, fallbackUri: String, result: WaybillResult): SaveOutcome {
+              private fun saveViaLegacyFile(context: Context, cleanBase: String, targetSubRel: String, fileName: String, sourceFile: File, result: WaybillResult): SaveOutcome {
                   val downloads = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
                   val targetDir = File(downloads, targetSubRel).apply { mkdirs() }
                   val safeDoc = result.docNumber.replace(Regex("[^0-9A-Za-zА-Яа-я-]"), "")
-                  val isDuplicate = targetDir.listFiles()?.any {
-                      it.name.equals(fileName, true) || (safeDoc.length >= 5 && it.name.contains("_${safeDoc}_"))
-                  } == true
-
-                  val actualSubRel = if (isDuplicate) "$cleanBase/_Дубляжи" else targetSubRel
+                  val isDup = targetDir.listFiles()?.any { it.name.equals(fileName, true) || (safeDoc.length >= 5 && it.name.contains("_${safeDoc}_")) } == true
+                  val actualSubRel = if (isDup) "$cleanBase/_Дубляжи" else targetSubRel
                   val actualDir = File(downloads, actualSubRel).apply { mkdirs() }
-                  var targetFile = File(actualDir, fileName)
-                  if (targetFile.exists()) {
-                      val stem = fileName.removeSuffix(".pdf")
-                      var idx = 2
-                      while (targetFile.exists()) { targetFile = File(actualDir, "${stem}_дубль${idx++}.pdf") }
-                  }
+                  var targetFile = File(actualDir, fileName); var idx = 2
+                  while (targetFile.exists()) targetFile = File(actualDir, "${fileName.removeSuffix(".pdf")}_дубль${idx++}.pdf")
                   sourceFile.copyTo(targetFile, overwrite = true)
-                  val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", sourceFile).toString()
-                  return SaveOutcome("Download/$actualSubRel/${targetFile.name}", uri, sourceFile.absolutePath, isDuplicate)
+                  return SaveOutcome("Download/$actualSubRel/${targetFile.name}", FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", sourceFile).toString(), sourceFile.absolutePath, isDup)
               }
           }
           EOF_16
-          cat << 'EOF_17' > app/src/main/java/ru/telecom/bsscanner/PdfBatchProcessor.kt
+          cat << 'EOF_17' > app/src/main/java/ru/telecom/bsscanner/AppUpdater.kt
+          package ru.telecom.bsscanner
+
+          import android.app.Activity
+          import android.content.Context
+          import android.content.Intent
+          import android.net.Uri
+          import android.os.Build
+          import android.provider.Settings
+          import android.widget.Toast
+          import androidx.appcompat.app.AlertDialog
+          import androidx.core.content.FileProvider
+          import kotlinx.coroutines.Dispatchers
+          import kotlinx.coroutines.withContext
+          import org.json.JSONObject
+          import java.io.File
+          import java.net.HttpURLConnection
+          import java.net.URL
+
+          object AppUpdater {
+              private const val REPO_API = "https://api.github.com/repos/bogdanmujik-prog/Project-t2sclad/releases/latest"
+
+              fun currentVersionCode(context: Context): Long {
+                  val pi = context.packageManager.getPackageInfo(context.packageName, 0)
+                  return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) pi.longVersionCode else @Suppress("DEPRECATION") pi.versionCode.toLong()
+              }
+
+              suspend fun checkForUpdate(context: Context, onStatus: (String) -> Unit) {
+                  val current = currentVersionCode(context)
+                  val info = withContext(Dispatchers.IO) {
+                      var conn: HttpURLConnection? = null
+                      try {
+                          conn = (URL(REPO_API).openConnection() as HttpURLConnection).apply {
+                              connectTimeout = 10000; readTimeout = 10000
+                              setRequestProperty("Accept", "application/vnd.github+json")
+                              setRequestProperty("User-Agent", "BSScanner/$current")
+                          }
+                          if (conn.responseCode != 200) return@withContext null
+                          val json = JSONObject(conn.inputStream.bufferedReader().use { it.readText() })
+                          val tag = json.optString("tag_name", "")
+                          val remoteCode = Regex("\\d+").find(tag)?.value?.toLongOrNull() ?: 0L
+                          val assets = json.optJSONArray("assets") ?: return@withContext null
+                          var apkUrl = ""
+                          for (i in 0 until assets.length()) {
+                              val a = assets.getJSONObject(i)
+                              if (a.optString("name", "").endsWith(".apk", true)) { apkUrl = a.optString("browser_download_url", ""); break }
+                          }
+                          if (apkUrl.isNotEmpty()) Triple(remoteCode, tag, apkUrl) else null
+                      } catch (_: Exception) { null } finally { conn?.disconnect() }
+                  }
+                  if (info == null) { onStatus("Нет связи с GitHub или релиз ещё не опубликован"); return }
+                  val (remoteCode, tag, apkUrl) = info
+                  if (remoteCode <= current) {
+                      Toast.makeText(context, "У вас актуальная версия (v$current)", Toast.LENGTH_SHORT).show()
+                      onStatus("Актуальная версия: v$current"); return
+                  }
+                  AlertDialog.Builder(context).setTitle("Доступно обновление $tag")
+                      .setMessage("Текущая версия: v$current\nНовая версия: $tag\nСкачать и установить поверх текущей?")
+                      .setPositiveButton("Обновить") { _, _ -> downloadAndInstall(context, apkUrl, onStatus) }
+                      .setNegativeButton("Позже", null).show()
+              }
+
+              private fun downloadAndInstall(context: Context, apkUrl: String, onStatus: (String) -> Unit) {
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !context.packageManager.canRequestPackageInstalls()) {
+                      Toast.makeText(context, "Разрешите установку и нажмите «Обновить» ещё раз", Toast.LENGTH_LONG).show()
+                      context.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}")))
+                      return
+                  }
+                  onStatus("Скачивание обновления...")
+                  Thread {
+                      var conn: HttpURLConnection? = null
+                      try {
+                          val apkFile = File(context.cacheDir, "update.apk")
+                          conn = (URL(apkUrl).openConnection() as HttpURLConnection).apply { instanceFollowRedirects = true; connectTimeout = 15000; readTimeout = 60000 }
+                          if (conn.responseCode !in 200..299) throw RuntimeException("HTTP ${conn.responseCode}")
+                          conn.inputStream.use { inp -> apkFile.outputStream().use { out -> inp.copyTo(out) } }
+                          val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", apkFile)
+                          val intent = Intent(Intent.ACTION_VIEW).apply {
+                              setDataAndType(uri, "application/vnd.android.package-archive")
+                              addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+                          }
+                          (context as? Activity)?.runOnUiThread { context.startActivity(intent) } ?: context.startActivity(intent)
+                      } catch (e: Exception) {
+                          (context as? Activity)?.runOnUiThread { onStatus("Ошибка загрузки: ${e.message}") }
+                      } finally { conn?.disconnect() }
+                  }.start()
+              }
+          }
+          EOF_17
+          cat << 'EOF_18' > app/src/main/java/ru/telecom/bsscanner/PdfBatchProcessor.kt
           package ru.telecom.bsscanner
 
           import android.content.Context
@@ -569,6 +687,7 @@ jobs:
           import android.graphics.Canvas
           import android.graphics.Color
           import android.graphics.Matrix
+          import android.graphics.Rect
           import android.graphics.pdf.PdfDocument
           import android.graphics.pdf.PdfRenderer
           import android.net.Uri
@@ -587,47 +706,75 @@ jobs:
               fun init(context: Context) = PDFBoxResourceLoader.init(context.applicationContext)
 
               suspend fun convertImagesToPdfAndProcess(
-                  context: Context, imageFiles: List<File>, baseFolderName: String,
+                  context: Context, imageFiles: List<File>, baseFolderName: String, splitMultiDoc: Boolean,
                   onProgressText: suspend (String) -> Unit, onSubDocProcessed: suspend (WaybillResult) -> Unit
               ) = withContext(Dispatchers.IO) {
                   if (imageFiles.isEmpty()) return@withContext
-                  onProgressText("Конвертация фото (${imageFiles.size} стр.) в PDF...")
-                  val pdfDoc = PdfDocument()
-                  val tempPdf = File(context.cacheDir, "photo_scan_${System.currentTimeMillis()}.pdf")
+                  val uprightFiles = mutableListOf<File>()
+                  val pageOutputs = mutableListOf<OcrPageOutput>()
+                  val stamp = System.currentTimeMillis() % 100000
                   try {
                       for ((idx, imgFile) in imageFiles.withIndex()) {
-                          val bmp = loadNormalizedBitmap(imgFile) ?: continue
-                          val pageInfo = PdfDocument.PageInfo.Builder(bmp.width, bmp.height, idx + 1).create()
-                          val page = pdfDoc.startPage(pageInfo)
-                          page.canvas.drawBitmap(bmp, 0f, 0f, null)
-                          pdfDoc.finishPage(page)
-                          bmp.recycle()
+                          onProgressText("Анализ и поворот фото ${idx + 1} из ${imageFiles.size}...")
+                          val rawBmp = loadNormalizedBitmap(imgFile) ?: continue
+                          val ocr = OcrEngine.recognizeBitmapWithAutoRotate(rawBmp)
+                          val upright = if (ocr.bestAngle == 0f) rawBmp else {
+                              val r = Bitmap.createBitmap(rawBmp, 0, 0, rawBmp.width, rawBmp.height, Matrix().apply { postRotate(ocr.bestAngle) }, true)
+                              rawBmp.recycle(); r
+                          }
+                          val saved = File(context.cacheDir, "up_${System.nanoTime()}.jpg")
+                          saved.outputStream().use { upright.compress(Bitmap.CompressFormat.JPEG, 88, it) }
+                          upright.recycle(); uprightFiles.add(saved); pageOutputs.add(ocr)
                       }
-                      tempPdf.outputStream().use { pdfDoc.writeTo(it) }
-                      pdfDoc.close()
-                      processPdfFile(context, tempPdf, "Фото_${System.currentTimeMillis() % 100000}.pdf", baseFolderName, false, onProgressText, onSubDocProcessed)
-                  } finally {
-                      tempPdf.delete()
-                  }
+                      if (uprightFiles.isEmpty()) return@withContext
+
+                      for ((startIdx, endIdx) in buildGroups(pageOutputs, splitMultiDoc)) {
+                          val combinedText = (startIdx..endIdx).joinToString("\n") { pageOutputs[it].fullText }
+                          val label = if (startIdx == endIdx) "стр. ${startIdx + 1}" else "стр. ${startIdx + 1}-${endIdx + 1}"
+                          var parsed = WaybillParser.parseText("Скан_${stamp}_${startIdx + 1}.pdf", label, combinedText, pageOutputs[startIdx].topMarginText)
+                          val outPdf = File(context.cacheDir, "out_${System.nanoTime()}.pdf")
+                          val pdfDoc = PdfDocument()
+                          try {
+                              for ((pi, p) in (startIdx..endIdx).withIndex()) {
+                                  val bmp = BitmapFactory.decodeFile(uprightFiles[p].absolutePath) ?: continue
+                                  val landscape = bmp.width > bmp.height
+                                  val pw = if (landscape) 1754 else 1240; val ph = if (landscape) 1240 else 1754
+                                  val page = pdfDoc.startPage(PdfDocument.PageInfo.Builder(pw, ph, pi + 1).create())
+                                  page.canvas.drawColor(Color.WHITE)
+                                  val scale = minOf(pw.toFloat() / bmp.width, ph.toFloat() / bmp.height)
+                                  val dw = (bmp.width * scale).toInt(); val dh = (bmp.height * scale).toInt()
+                                  page.canvas.drawBitmap(bmp, null, Rect((pw - dw) / 2, (ph - dh) / 2, (pw + dw) / 2, (ph + dh) / 2), null)
+                                  pdfDoc.finishPage(page); bmp.recycle()
+                              }
+                              outPdf.outputStream().use { pdfDoc.writeTo(it) }; pdfDoc.close()
+                              val out = FolderOrganizer.savePdfToDownloads(context, baseFolderName, outPdf, parsed)
+                              parsed = parsed.copy(savedRelativePath = out.relativePath, savedUriString = out.uriString, localFilePath = out.localPath, isDuplicate = out.isDuplicate, saveError = out.error)
+                          } finally { outPdf.delete() }
+                          onSubDocProcessed(parsed)
+                      }
+                  } finally { uprightFiles.forEach { it.delete() } }
+              }
+
+              private fun buildGroups(pageOutputs: List<OcrPageOutput>, splitMultiDoc: Boolean): List<Pair<Int, Int>> {
+                  val n = pageOutputs.size
+                  if (!splitMultiDoc || n <= 1) return listOf(0 to (n - 1))
+                  val groups = mutableListOf<Pair<Int, Int>>(); var start = 0
+                  for (i in 1 until n) if (WaybillParser.isNewDocumentHeader(pageOutputs[i].fullText)) { groups.add(start to (i - 1)); start = i }
+                  groups.add(start to (n - 1)); return groups
               }
 
               private fun loadNormalizedBitmap(file: File): Bitmap? {
                   val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                   BitmapFactory.decodeFile(file.absolutePath, opts)
-                  var sample = 1
-                  while (opts.outWidth / sample > 2200 || opts.outHeight / sample > 2200) sample *= 2
+                  var sample = 1; while (opts.outWidth / sample > 2200 || opts.outHeight / sample > 2200) sample *= 2
                   val raw = BitmapFactory.decodeFile(file.absolutePath, BitmapFactory.Options().apply { inSampleSize = sample }) ?: return null
                   val exif = try { ExifInterface(file.absolutePath) } catch (_: Exception) { null }
                   val deg = when (exif?.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)) {
-                      ExifInterface.ORIENTATION_ROTATE_90 -> 90f
-                      ExifInterface.ORIENTATION_ROTATE_180 -> 180f
-                      ExifInterface.ORIENTATION_ROTATE_270 -> 270f
-                      else -> 0f
+                      ExifInterface.ORIENTATION_ROTATE_90 -> 90f; ExifInterface.ORIENTATION_ROTATE_180 -> 180f; ExifInterface.ORIENTATION_ROTATE_270 -> 270f; else -> 0f
                   }
                   if (deg == 0f) return raw
                   val rot = Bitmap.createBitmap(raw, 0, 0, raw.width, raw.height, Matrix().apply { postRotate(deg) }, true)
-                  raw.recycle()
-                  return rot
+                  raw.recycle(); return rot
               }
 
               suspend fun processSingleUri(
@@ -640,16 +787,12 @@ jobs:
                   try {
                       context.contentResolver.openInputStream(uri)?.use { inp -> tempInput.outputStream().use { out -> inp.copyTo(out) } }
                       if (!tempInput.exists() || tempInput.length() == 0L) return@withContext
-                      if (mime.startsWith("image/") || sourceName.lowercase().matches(Regex(".*\\.(jpg|jpeg|png|webp)$"))) {
-                          convertImagesToPdfAndProcess(context, listOf(tempInput), baseFolderName, onProgressText, onSubDocProcessed)
-                      } else {
-                          processPdfFile(context, tempInput, sourceName, baseFolderName, splitMultiDocPdf, onProgressText, onSubDocProcessed)
-                      }
+                      if (mime.startsWith("image/") || sourceName.lowercase().matches(Regex(".*\\.(jpg|jpeg|png|webp)$")))
+                          convertImagesToPdfAndProcess(context, listOf(tempInput), baseFolderName, splitMultiDocPdf, onProgressText, onSubDocProcessed)
+                      else processPdfFile(context, tempInput, sourceName, baseFolderName, splitMultiDocPdf, onProgressText, onSubDocProcessed)
                   } catch (e: Exception) {
                       onSubDocProcessed(WaybillResult(sourceName, "—", "_Нераспознанное", "—", DocCategory.UNKNOWN, "—", "—", "—", "—", "—", "—", saveError = "Ошибка: ${e.message}"))
-                  } finally {
-                      tempInput.delete()
-                  }
+                  } finally { tempInput.delete() }
               }
 
               private suspend fun processPdfFile(
@@ -657,55 +800,35 @@ jobs:
                   onProgressText: suspend (String) -> Unit, onSubDocProcessed: suspend (WaybillResult) -> Unit
               ) {
                   PDDocument.load(pdfFile).use { fullDoc ->
-                      val totalPages = fullDoc.numberOfPages
-                      if (totalPages == 0) return@use
+                      val totalPages = fullDoc.numberOfPages; if (totalPages == 0) return@use
                       val pageOutputs = ArrayList<OcrPageOutput>(totalPages)
                       val stripper = PDFTextStripper().apply { sortByPosition = true }
-                      var pfd: ParcelFileDescriptor? = null
-                      var renderer: PdfRenderer? = null
+                      var pfd: ParcelFileDescriptor? = null; var renderer: PdfRenderer? = null
                       try {
                           for (pageIdx in 0 until totalPages) {
                               onProgressText("Распознавание: $sourceName (стр. ${pageIdx + 1} из $totalPages)...")
                               stripper.startPage = pageIdx + 1; stripper.endPage = pageIdx + 1
                               val txt = try { stripper.getText(fullDoc) ?: "" } catch (_: Exception) { "" }
                               val pageOut = if (txt.trim().length < 40) {
-                                  if (renderer == null) {
-                                      pfd = ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY)
-                                      renderer = PdfRenderer(pfd!!)
-                                  }
+                                  if (renderer == null) { pfd = ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY); renderer = PdfRenderer(pfd!!) }
                                   renderPageAndOcr(renderer!!, pageIdx)
-                              } else {
-                                  OcrPageOutput(txt, txt.lines().take(6).joinToString(" "))
-                              }
+                              } else OcrPageOutput(txt, txt.lines().take(6).joinToString(" "))
                               pageOutputs.add(pageOut)
                           }
                       } finally { renderer?.close(); pfd?.close() }
 
-                      val groups = mutableListOf<Pair<Int, Int>>()
-                      if (!splitMultiDocPdf || totalPages == 1) groups.add(0 to (totalPages - 1))
-                      else {
-                          var start = 0
-                          for (i in 1 until totalPages) {
-                              if (WaybillParser.isNewDocumentHeader(pageOutputs[i].fullText)) { groups.add(start to (i - 1)); start = i }
-                          }
-                          groups.add(start to (totalPages - 1))
-                      }
-
+                      val groups = buildGroups(pageOutputs, splitMultiDocPdf)
                       val singlePages = Splitter().split(fullDoc)
                       try {
                           for ((startIdx, endIdx) in groups) {
                               val combinedText = (startIdx..endIdx).joinToString("\n") { pageOutputs[it].fullText }
-                              val topMargin = pageOutputs[startIdx].topMarginText
-                              val pageLabel = if (startIdx == endIdx) "стр. ${startIdx + 1}" else "стр. ${startIdx + 1}-${endIdx + 1}"
-                              var parsed = WaybillParser.parseText(sourceName, pageLabel, combinedText, topMargin)
+                              val label = if (startIdx == endIdx) "стр. ${startIdx + 1}" else "стр. ${startIdx + 1}-${endIdx + 1}"
+                              var parsed = WaybillParser.parseText(sourceName, label, combinedText, pageOutputs[startIdx].topMarginText)
                               val outTempPdf = File(context.cacheDir, "out_${System.nanoTime()}.pdf")
                               try {
-                                  PDDocument().use { partDoc ->
-                                      for (p in startIdx..endIdx) partDoc.addPage(singlePages[p].getPage(0))
-                                      partDoc.save(outTempPdf)
-                                  }
-                                  val outcome = FolderOrganizer.savePdfToDownloads(context, baseFolderName, outTempPdf, parsed)
-                                  parsed = parsed.copy(savedRelativePath = outcome.relativePath, savedUriString = outcome.uriString, localFilePath = outcome.localPath, isDuplicate = outcome.isDuplicate, saveError = outcome.error)
+                                  PDDocument().use { partDoc -> for (p in startIdx..endIdx) partDoc.addPage(singlePages[p].getPage(0)); partDoc.save(outTempPdf) }
+                                  val out = FolderOrganizer.savePdfToDownloads(context, baseFolderName, outTempPdf, parsed)
+                                  parsed = parsed.copy(savedRelativePath = out.relativePath, savedUriString = out.uriString, localFilePath = out.localPath, isDuplicate = out.isDuplicate, saveError = out.error)
                               } finally { outTempPdf.delete() }
                               onSubDocProcessed(parsed)
                           }
@@ -719,22 +842,20 @@ jobs:
                       Canvas(bitmap).drawColor(Color.WHITE)
                       page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
                       val res = OcrEngine.recognizeBitmapWithAutoRotate(bitmap)
-                      bitmap.recycle()
-                      res
+                      bitmap.recycle(); res
                   }
               } catch (_: Exception) { OcrPageOutput("", "") }
 
               private fun getFileName(context: Context, uri: Uri): String {
                   var name = "document.pdf"
-                  context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
-                      val idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-                      if (idx != -1 && cursor.moveToFirst()) name = cursor.getString(idx) ?: name
+                  context.contentResolver.query(uri, null, null, null, null)?.use { c ->
+                      val idx = c.getColumnIndex(OpenableColumns.DISPLAY_NAME); if (idx != -1 && c.moveToFirst()) name = c.getString(idx) ?: name
                   }
                   return name
               }
           }
-          EOF_17
-          cat << 'EOF_18' > app/src/main/java/ru/telecom/bsscanner/MainActivity.kt
+          EOF_18
+          cat << 'EOF_19' > app/src/main/java/ru/telecom/bsscanner/MainActivity.kt
           package ru.telecom.bsscanner
 
           import android.app.DownloadManager
@@ -745,6 +866,7 @@ jobs:
           import android.graphics.Color
           import android.net.Uri
           import android.os.Bundle
+          import android.provider.MediaStore
           import android.view.LayoutInflater
           import android.view.View
           import android.widget.EditText
@@ -752,6 +874,7 @@ jobs:
           import android.widget.ProgressBar
           import android.widget.TextView
           import android.widget.Toast
+          import androidx.activity.result.IntentSenderRequest
           import androidx.activity.result.contract.ActivityResultContracts
           import androidx.appcompat.app.AlertDialog
           import androidx.appcompat.app.AppCompatActivity
@@ -761,6 +884,9 @@ jobs:
           import com.google.android.material.button.MaterialButton
           import com.google.android.material.card.MaterialCardView
           import com.google.android.material.materialswitch.MaterialSwitch
+          import com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions
+          import com.google.mlkit.vision.documentscanner.GmsDocumentScanning
+          import com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult
           import kotlinx.coroutines.Dispatchers
           import kotlinx.coroutines.Job
           import kotlinx.coroutines.launch
@@ -781,27 +907,43 @@ jobs:
               private var pendingPhotoFile: File? = null
               private val prefs by lazy { getSharedPreferences("bs_scanner_prefs", Context.MODE_PRIVATE) }
 
-              private val takePictureLauncher = registerForActivityResult(ActivityResultContracts.TakePicture()) { success ->
-                  val file = pendingPhotoFile
-                  if (success && file != null && file.exists() && file.length() > 0L) {
-                      capturedPhotos.add(file)
-                      showAfterPhotoDialog()
-                  } else {
-                      file?.delete()
+              private val docScannerLauncher = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
+                  if (res.resultCode == RESULT_OK && res.data != null) {
+                      val scanResult = GmsDocumentScanningResult.fromActivityResultIntent(res.data)
+                      val pages = scanResult?.pages
+                      if (!pages.isNullOrEmpty()) {
+                          lifecycleScope.launch {
+                              val tempFiles = withContext(Dispatchers.IO) {
+                                  pages.mapNotNull { page ->
+                                      val f = File(cacheDir, "mlscan_${System.nanoTime()}.jpg")
+                                      try {
+                                          contentResolver.openInputStream(page.imageUri)?.use { inp -> f.outputStream().use { out -> inp.copyTo(out) } }
+                                          if (f.exists() && f.length() > 0L) f else null
+                                      } catch (_: Exception) { f.delete(); null }
+                                  }
+                              }
+                              if (tempFiles.isNotEmpty()) processScannedPhotos(tempFiles)
+                          }
+                      } else { scanResult?.pdf?.uri?.let { startBatchProcessing(listOf(it)) } }
                   }
               }
 
+              private val fallbackCameraLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
+                  val file = pendingPhotoFile
+                  if (res.resultCode == RESULT_OK && file != null && file.exists() && file.length() > 0L) {
+                      capturedPhotos.add(file); showAfterPhotoDialog()
+                  } else { file?.delete() }
+              }
+
               private val pickSourceDirLauncher = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
-                  if (uri != null) {
-                      lifecycleScope.launch {
-                          val uris = withContext(Dispatchers.IO) {
-                              DocumentFile.fromTreeUri(this@MainActivity, uri)?.listFiles()
-                                  ?.filter { it.isFile && (it.name?.lowercase()?.matches(Regex(".*\\.(pdf|jpg|jpeg|png)$")) == true) }
-                                  ?.map { it.uri } ?: emptyList()
-                          }
-                          if (uris.isEmpty()) Toast.makeText(this@MainActivity, "В папке нет PDF или фото", Toast.LENGTH_SHORT).show()
-                          else startBatchProcessing(uris)
+                  uri ?: return@registerForActivityResult
+                  lifecycleScope.launch {
+                      val uris = withContext(Dispatchers.IO) {
+                          DocumentFile.fromTreeUri(this@MainActivity, uri)?.listFiles()
+                              ?.filter { it.isFile && (it.name?.lowercase()?.matches(Regex(".*\\.(pdf|jpg|jpeg|png)$")) == true) }
+                              ?.map { it.uri } ?: emptyList()
                       }
+                      if (uris.isEmpty()) Toast.makeText(this@MainActivity, "В папке нет PDF или фото", Toast.LENGTH_SHORT).show() else startBatchProcessing(uris)
                   }
               }
 
@@ -817,19 +959,24 @@ jobs:
                   tvTargetFolder = findViewById(R.id.tvTargetFolder); tvStatus = findViewById(R.id.tvStatus)
                   progressBar = findViewById(R.id.progressBar); resultsContainer = findViewById(R.id.resultsContainer)
                   btnCopySummary = findViewById(R.id.btnCopySummary); switchSplitMultiDoc = findViewById(R.id.switchSplitMultiDoc)
+                  findViewById<TextView>(R.id.tvAppTitle).text = "БС Сортировщик v${AppUpdater.currentVersionCode(this)}"
 
                   baseFolderName = prefs.getString("base_folder_name", "БС_Накладные") ?: "БС_Накладные"
                   updateTargetFolderLabel()
 
+                  findViewById<MaterialButton>(R.id.btnCheckUpdate).setOnClickListener {
+                      tvStatus.text = "Проверка обновлений..."
+                      lifecycleScope.launch { AppUpdater.checkForUpdate(this@MainActivity) { tvStatus.text = it } }
+                  }
                   findViewById<MaterialButton>(R.id.btnRenameFolder).setOnClickListener { showRenameFolderDialog() }
-                  findViewById<MaterialButton>(R.id.btnTakePhoto).setOnClickListener { capturedPhotos.clear(); launchCameraCapture() }
+                  findViewById<MaterialButton>(R.id.btnTakePhoto).setOnClickListener { launchDocumentScanner() }
                   findViewById<MaterialButton>(R.id.btnPickSourceFolder).setOnClickListener { pickSourceDirLauncher.launch(null) }
                   findViewById<MaterialButton>(R.id.btnPickFiles).setOnClickListener { pickMultipleFilesLauncher.launch(arrayOf("application/pdf", "image/*")) }
                   findViewById<MaterialButton>(R.id.btnSaveAllToFolders).setOnClickListener { saveAllLoadedDocuments() }
-
                   findViewById<MaterialButton>(R.id.btnClear).setOnClickListener {
-                      currentJob?.cancel(); resultsList.clear(); resultsContainer.removeAllViews(); progressBar.visibility = View.GONE; btnCopySummary.visibility = View.GONE
-                      tvStatus.text = "Сделайте фото или выберите PDF — раскладка идёт автоматически."
+                      currentJob?.cancel(); resultsList.clear(); resultsContainer.removeAllViews()
+                      progressBar.visibility = View.GONE; btnCopySummary.visibility = View.GONE
+                      tvStatus.text = "Нажмите «Сканер накладных» или выберите PDF."
                   }
                   btnCopySummary.setOnClickListener {
                       val report = resultsList.joinToString("\n") { "${it.rootFolder} | ${it.category.title} | №${it.docNumber} от ${it.docDate} (${it.tmcCondition})" }
@@ -841,69 +988,82 @@ jobs:
 
               override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); handleIncomingIntent(intent) }
 
-              private fun launchCameraCapture() {
+              private fun launchDocumentScanner() {
+                  try {
+                      val options = GmsDocumentScannerOptions.Builder()
+                          .setGalleryImportAllowed(true).setPageLimit(50)
+                          .setResultFormats(GmsDocumentScannerOptions.RESULT_FORMAT_JPEG, GmsDocumentScannerOptions.RESULT_FORMAT_PDF)
+                          .setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_FULL).build()
+                      GmsDocumentScanning.getClient(options).getStartScanIntent(this)
+                          .addOnSuccessListener { sender -> docScannerLauncher.launch(IntentSenderRequest.Builder(sender).build()) }
+                          .addOnFailureListener {
+                              Toast.makeText(this, "Сканер недоступен, открываю основную камеру", Toast.LENGTH_SHORT).show()
+                              capturedPhotos.clear(); launchFallbackRearCamera()
+                          }
+                  } catch (_: Exception) { capturedPhotos.clear(); launchFallbackRearCamera() }
+              }
+
+              private fun launchFallbackRearCamera() {
                   try {
                       val photoFile = File(cacheDir, "cam_${System.nanoTime()}.jpg")
                       pendingPhotoFile = photoFile
                       val photoUri = FileProvider.getUriForFile(this, "${packageName}.fileprovider", photoFile)
-                      takePictureLauncher.launch(photoUri)
-                  } catch (e: Exception) {
-                      Toast.makeText(this, "Ошибка камеры: ${e.message}", Toast.LENGTH_SHORT).show()
-                  }
+                      val intent = Intent(MediaStore.ACTION_IMAGE_CAPTURE).apply {
+                          putExtra(MediaStore.EXTRA_OUTPUT, photoUri)
+                          putExtra("android.intent.extras.CAMERA_FACING", 0)
+                          putExtra("android.intent.extras.LENS_FACING_FRONT", 0)
+                          putExtra("android.intent.extras.USE_FRONT_CAMERA", false)
+                          putExtra("com.google.assistant.extra.USE_FRONT_CAMERA", false)
+                          addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                      }
+                      fallbackCameraLauncher.launch(intent)
+                  } catch (e: Exception) { Toast.makeText(this, "Ошибка камеры: ${e.message}", Toast.LENGTH_SHORT).show() }
               }
 
               private fun showAfterPhotoDialog() {
-                  AlertDialog.Builder(this)
-                      .setTitle("Снято листов: ${capturedPhotos.size}")
-                      .setMessage("Собрать в PDF и сразу разложить по папкам или сфотографировать следующий лист этой накладной?")
-                      .setPositiveButton("В PDF и разложить") { _, _ ->
-                          val photosToProcess = capturedPhotos.toList()
-                          capturedPhotos.clear()
-                          lifecycleScope.launch {
-                              progressBar.visibility = View.VISIBLE; progressBar.max = 1; progressBar.progress = 0
-                              val beforeSize = resultsList.size
-                              PdfBatchProcessor.convertImagesToPdfAndProcess(this@MainActivity, photosToProcess, baseFolderName,
-                                  onProgressText = { msg -> withContext(Dispatchers.Main) { tvStatus.text = msg } },
-                                  onSubDocProcessed = { item -> withContext(Dispatchers.Main) { resultsList.add(0, item); addCardToUi(item); btnCopySummary.visibility = View.VISIBLE } }
-                              )
-                              photosToProcess.forEach { it.delete() }
-                              progressBar.visibility = View.GONE
-                              val newDocs = resultsList.size - beforeSize
-                              if (newDocs > 0) showSortedCompleteDialog(newDocs, resultsList.take(newDocs).count { it.isDuplicate })
-                          }
-                      }
-                      .setNeutralButton("Ещё лист (+1)") { _, _ -> launchCameraCapture() }
+                  AlertDialog.Builder(this).setTitle("Снято листов: ${capturedPhotos.size}")
+                      .setMessage("Разделить по накладным в PDF и разложить, или снять ещё?")
+                      .setPositiveButton("В PDF и разложить") { _, _ -> val list = capturedPhotos.toList(); capturedPhotos.clear(); processScannedPhotos(list) }
+                      .setNeutralButton("Ещё лист (+1)") { _, _ -> launchFallbackRearCamera() }
                       .setNegativeButton("Отмена") { _, _ -> capturedPhotos.forEach { it.delete() }; capturedPhotos.clear() }
-                      .setCancelable(false)
-                      .show()
+                      .setCancelable(false).show()
               }
 
-              private fun updateTargetFolderLabel() {
-                  tvTargetFolder.text = "Папка: Download/$baseFolderName"
+              private fun processScannedPhotos(photoFiles: List<File>) {
+                  val splitMode = switchSplitMultiDoc.isChecked
+                  lifecycleScope.launch {
+                      progressBar.visibility = View.VISIBLE; progressBar.max = photoFiles.size; progressBar.progress = 0
+                      val before = resultsList.size
+                      PdfBatchProcessor.convertImagesToPdfAndProcess(this@MainActivity, photoFiles, baseFolderName, splitMode,
+                          onProgressText = { msg -> withContext(Dispatchers.Main) { tvStatus.text = msg } },
+                          onSubDocProcessed = { item -> withContext(Dispatchers.Main) { resultsList.add(0, item); addCardToUi(item); btnCopySummary.visibility = View.VISIBLE } }
+                      )
+                      photoFiles.forEach { it.delete() }; progressBar.visibility = View.GONE
+                      val newDocs = resultsList.size - before; val dupCount = resultsList.take(newDocs).count { it.isDuplicate }
+                      tvStatus.text = "Готово! Создано PDF: $newDocs (дубляжей: $dupCount)"
+                      if (newDocs > 0) showSortedCompleteDialog(newDocs, dupCount)
+                  }
               }
+
+              private fun updateTargetFolderLabel() { tvTargetFolder.text = "Папка: Download/$baseFolderName" }
 
               private fun showRenameFolderDialog() {
                   val input = EditText(this).apply { setText(baseFolderName); setSelection(text.length) }
-                  AlertDialog.Builder(this)
-                      .setTitle("Имя папки в Загрузках (Download)")
-                      .setView(input)
+                  AlertDialog.Builder(this).setTitle("Имя папки в Download").setView(input)
                       .setPositiveButton("Сохранить") { _, _ ->
-                          val newName = input.text.toString().trim().replace(Regex("[\\\\/:*?\"<>|]"), "_").ifBlank { "БС_Накладные" }
-                          baseFolderName = newName; prefs.edit().putString("base_folder_name", newName).apply(); updateTargetFolderLabel()
+                          baseFolderName = input.text.toString().trim().replace(Regex("[\\\\/:*?\"<>|]"), "_").ifBlank { "БС_Накладные" }
+                          prefs.edit().putString("base_folder_name", baseFolderName).apply(); updateTargetFolderLabel()
                           if (resultsList.isNotEmpty()) saveAllLoadedDocuments()
-                      }
-                      .setNegativeButton("Отмена", null).show()
+                      }.setNegativeButton("Отмена", null).show()
               }
 
               private fun saveAllLoadedDocuments() {
-                  if (resultsList.isEmpty()) { Toast.makeText(this, "Сначала загрузите PDF или сделайте фото", Toast.LENGTH_SHORT).show(); return }
+                  if (resultsList.isEmpty()) { Toast.makeText(this, "Сначала загрузите PDF или отсканируйте листы", Toast.LENGTH_SHORT).show(); return }
                   lifecycleScope.launch {
                       progressBar.visibility = View.VISIBLE; progressBar.max = resultsList.size; progressBar.progress = 0
-                      var savedOk = 0; var dupCount = 0
-                      val updated = mutableListOf<WaybillResult>()
+                      var ok = 0; var dup = 0; val updated = mutableListOf<WaybillResult>()
                       for ((idx, item) in resultsList.withIndex()) {
-                          progressBar.progress = idx + 1
-                          tvStatus.text = "Раскладка: ${idx + 1} из ${resultsList.size}..."
+                          progressBar.progress = idx + 1; tvStatus.text = "Раскладка: ${idx + 1} из ${resultsList.size}..."
                           val res = withContext(Dispatchers.IO) {
                               val f = File(item.localFilePath)
                               if (f.exists()) {
@@ -911,15 +1071,12 @@ jobs:
                                   item.copy(savedRelativePath = out.relativePath, savedUriString = out.uriString, isDuplicate = out.isDuplicate, saveError = out.error)
                               } else item
                           }
-                          if (res.saveError.isEmpty()) savedOk++
-                          if (res.isDuplicate) dupCount++
-                          updated.add(res)
+                          if (res.saveError.isEmpty()) ok++; if (res.isDuplicate) dup++; updated.add(res)
                       }
                       resultsList.clear(); resultsList.addAll(updated); resultsContainer.removeAllViews()
                       for (item in resultsList.asReversed()) addCardToUi(item)
-                      progressBar.visibility = View.GONE
-                      tvStatus.text = "Разложено: $savedOk из ${resultsList.size} (дубляжей: $dupCount)"
-                      showSortedCompleteDialog(savedOk, dupCount)
+                      progressBar.visibility = View.GONE; tvStatus.text = "Разложено: $ok из ${resultsList.size} (дубляжей: $dup)"
+                      showSortedCompleteDialog(ok, dup)
                   }
               }
 
@@ -927,27 +1084,23 @@ jobs:
                   if (isFinishing || isDestroyed) return
                   val latest = resultsList.firstOrNull { it.savedUriString.isNotBlank() }
                   val dupText = if (dupCount > 0) "\nПовторы отправлены в _Дубляжи: $dupCount шт." else ""
-                  AlertDialog.Builder(this)
-                      .setTitle("Раскладка завершена")
-                      .setMessage("Разложено файлов: $savedCount\nПапка: Download/$baseFolderName$dupText")
+                  AlertDialog.Builder(this).setTitle("Раскладка завершена")
+                      .setMessage("Разложено PDF: $savedCount\nПапка: Download/$baseFolderName$dupText")
                       .setPositiveButton("Перейти к сформированному") { _, _ -> openSortedLocation(latest) }
                       .setNegativeButton("Закрыть", null).show()
               }
 
               private fun openSortedLocation(latestItem: WaybillResult?) {
                   try {
-                      val encodedPath = Uri.encode("Download/$baseFolderName")
-                      val treeUri = Uri.parse("content://com.android.externalstorage.documents/document/primary%3A$encodedPath")
-                      startActivity(Intent(Intent.ACTION_VIEW).apply { setDataAndType(treeUri, "vnd.android.document/directory"); addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION) })
-                      return
+                      val uri = Uri.parse("content://com.android.externalstorage.documents/document/primary%3A${Uri.encode("Download/$baseFolderName")}")
+                      startActivity(Intent(Intent.ACTION_VIEW).apply { setDataAndType(uri, "vnd.android.document/directory"); addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION) }); return
                   } catch (_: Exception) {}
                   try { startActivity(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS)); return } catch (_: Exception) {}
-                  if (latestItem != null) openPdfUri(latestItem.savedUriString)
+                  latestItem?.let { openPdfUri(it.savedUriString) }
               }
 
               private fun handleIncomingIntent(intent: Intent?) {
-                  intent ?: return
-                  val uris = mutableListOf<Uri>()
+                  intent ?: return; val uris = mutableListOf<Uri>()
                   when (intent.action) {
                       Intent.ACTION_VIEW -> intent.data?.let { uris.add(it) }
                       Intent.ACTION_SEND -> @Suppress("DEPRECATION") intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)?.let { uris.add(it) }
@@ -957,11 +1110,10 @@ jobs:
               }
 
               private fun startBatchProcessing(uris: List<Uri>) {
-                  currentJob?.cancel()
-                  val splitMode = switchSplitMultiDoc.isChecked
+                  currentJob?.cancel(); val splitMode = switchSplitMultiDoc.isChecked
                   currentJob = lifecycleScope.launch {
                       progressBar.visibility = View.VISIBLE; progressBar.max = uris.size; progressBar.progress = 0
-                      val beforeSize = resultsList.size; var count = 0
+                      val before = resultsList.size; var count = 0
                       for (uri in uris) {
                           count++; progressBar.progress = count
                           PdfBatchProcessor.processSingleUri(this@MainActivity, uri, baseFolderName, splitMode,
@@ -970,55 +1122,37 @@ jobs:
                           )
                       }
                       progressBar.visibility = View.GONE
-                      val newDocs = resultsList.size - beforeSize
-                      val okCount = resultsList.take(newDocs).count { it.saveError.isEmpty() }
-                      val dupCount = resultsList.take(newDocs).count { it.isDuplicate }
-                      tvStatus.text = "Готово! Обработано: $newDocs, разложено: $okCount (дубляжей: $dupCount)"
-                      if (newDocs > 0) showSortedCompleteDialog(okCount, dupCount)
+                      val newDocs = resultsList.size - before; val ok = resultsList.take(newDocs).count { it.saveError.isEmpty() }; val dup = resultsList.take(newDocs).count { it.isDuplicate }
+                      tvStatus.text = "Готово! Обработано: $newDocs, разложено: $ok (дубляжей: $dup)"
+                      if (newDocs > 0) showSortedCompleteDialog(ok, dup)
                   }
               }
 
               private fun showEditBsDialog(index: Int) {
                   val item = resultsList.getOrNull(index) ?: return
-                  val input = EditText(this).apply {
-                      hint = "Номер БС (например: 0145 или RO0145)"
-                      setText(item.rootFolder.removePrefix("БС_").removePrefix("RO"))
-                  }
-                  val categories = arrayOf("Получение (М-15)", "Возврат целого (М-15)", "Возврат БУ/битого (М-15)", "Сдача / Демонтаж (М-35)")
-                  val catEnums = arrayOf(DocCategory.RECEIVE_M15, DocCategory.RETURN_NEW_M15, DocCategory.RETURN_BROKEN_M15, DocCategory.RETURN_M35)
-                  var selectedCat = catEnums.indexOf(item.category).coerceAtLeast(0)
-
-                  AlertDialog.Builder(this)
-                      .setTitle("Уточнить БС и операцию")
-                      .setSingleChoiceItems(categories, selectedCat) { _, which -> selectedCat = which }
-                      .setView(input)
+                  val input = EditText(this).apply { hint = "Номер БС (например: 0145)"; setText(item.rootFolder.removePrefix("БС_").removePrefix("RO")) }
+                  val cats = arrayOf("Получение (М-15)", "Возврат целого (М-15)", "Возврат БУ/битого (М-15)", "Сдача / Демонтаж (М-35)")
+                  val enums = arrayOf(DocCategory.RECEIVE_M15, DocCategory.RETURN_NEW_M15, DocCategory.RETURN_BROKEN_M15, DocCategory.RETURN_M35)
+                  var sel = enums.indexOf(item.category).coerceAtLeast(0)
+                  AlertDialog.Builder(this).setTitle("Уточнить БС и операцию").setSingleChoiceItems(cats, sel) { _, w -> sel = w }.setView(input)
                       .setPositiveButton("Переложить") { _, _ ->
-                          val rawBs = input.text.toString().trim().uppercase().removePrefix("БС_").removePrefix("BS_")
-                          val cleanDigits = rawBs.replace(Regex("[^0-9]"), "")
-                          val newRoot = if (cleanDigits.isNotEmpty()) "БС_RO${cleanDigits.padStart(4, '0')}" else item.rootFolder
-                          val newCat = catEnums[selectedCat]
+                          val digits = input.text.toString().replace(Regex("[^0-9]"), "")
+                          val newRoot = if (digits.isNotEmpty()) "БС_RO${digits.padStart(4, '0')}" else item.rootFolder
                           lifecycleScope.launch {
-                              val updatedItem = withContext(Dispatchers.IO) {
-                                  val base = item.copy(rootFolder = newRoot, category = newCat, sppElement = "Ручн. $cleanDigits")
+                              val upd = withContext(Dispatchers.IO) {
+                                  val base = item.copy(rootFolder = newRoot, category = enums[sel], sppElement = if (digits.isNotEmpty()) "Ручн. $digits" else item.sppElement)
                                   val f = File(item.localFilePath)
-                                  if (f.exists()) {
-                                      val out = FolderOrganizer.savePdfToDownloads(this@MainActivity, baseFolderName, f, base)
-                                      base.copy(savedRelativePath = out.relativePath, savedUriString = out.uriString, isDuplicate = out.isDuplicate, saveError = out.error)
-                                  } else base
+                                  if (f.exists()) { val out = FolderOrganizer.savePdfToDownloads(this@MainActivity, baseFolderName, f, base); base.copy(savedRelativePath = out.relativePath, savedUriString = out.uriString, isDuplicate = out.isDuplicate, saveError = out.error) } else base
                               }
-                              resultsList[index] = updatedItem
-                              resultsContainer.removeAllViews()
-                              for (it in resultsList.asReversed()) addCardToUi(it)
-                              Toast.makeText(this@MainActivity, "Переложено: ${updatedItem.savedRelativePath}", Toast.LENGTH_SHORT).show()
+                              resultsList[index] = upd; resultsContainer.removeAllViews(); for (it in resultsList.asReversed()) addCardToUi(it)
+                              Toast.makeText(this@MainActivity, "Переложено: ${upd.savedRelativePath}", Toast.LENGTH_SHORT).show()
                           }
-                      }
-                      .setNegativeButton("Отмена", null).show()
+                      }.setNegativeButton("Отмена", null).show()
               }
 
               private fun addCardToUi(item: WaybillResult) {
                   val view = LayoutInflater.from(this).inflate(R.layout.item_waybill_card, resultsContainer, false)
-                  val card = view.findViewById<MaterialCardView>(R.id.cardRoot); val badge = view.findViewById<TextView>(R.id.tvOperationBadge)
-                  val tvPath = view.findViewById<TextView>(R.id.tvFileName)
+                  val card = view.findViewById<MaterialCardView>(R.id.cardRoot); val badge = view.findViewById<TextView>(R.id.tvOperationBadge); val tvPath = view.findViewById<TextView>(R.id.tvFileName)
                   val color = if (item.isDuplicate) Color.parseColor("#7C3AED") else Color.parseColor(item.category.badgeColorHex)
                   card.strokeColor = color; badge.setBackgroundColor(color)
                   view.findViewById<TextView>(R.id.tvBsNumber).text = item.rootFolder
@@ -1028,10 +1162,7 @@ jobs:
                   else if (item.isDuplicate) { tvPath.setTextColor(Color.parseColor("#7C3AED")); tvPath.text = "В дубляжи: ${item.savedRelativePath}" }
                   else { tvPath.setTextColor(Color.parseColor("#1B873F")); tvPath.text = "Сохранено: ${item.savedRelativePath}" }
                   view.findViewById<MaterialButton>(R.id.btnOpenPdf).setOnClickListener { openPdfUri(item.savedUriString) }
-                  view.findViewById<MaterialButton>(R.id.btnEditBs).setOnClickListener {
-                      val idx = resultsList.indexOf(item)
-                      if (idx != -1) showEditBsDialog(idx)
-                  }
+                  view.findViewById<MaterialButton>(R.id.btnEditBs).setOnClickListener { val idx = resultsList.indexOf(item); if (idx != -1) showEditBsDialog(idx) }
                   view.findViewById<MaterialButton>(R.id.btnSharePdf).setOnClickListener { sharePdfUri(item) }
                   card.setOnClickListener { openPdfUri(item.savedUriString) }
                   resultsContainer.addView(view, 0)
@@ -1049,7 +1180,7 @@ jobs:
                   catch (e: Exception) { Toast.makeText(this, "Ошибка: ${e.message}", Toast.LENGTH_SHORT).show() }
               }
           }
-          EOF_18
+          EOF_19
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -1068,5 +1199,15 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: BS-Scanner-M15-M35-v10-apk
+          name: BS-Scanner-M15-M35-v11-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v11
+          name: BS Scanner v11
+          files: app/build/outputs/apk/debug/app-debug.apk
+          make_latest: 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
