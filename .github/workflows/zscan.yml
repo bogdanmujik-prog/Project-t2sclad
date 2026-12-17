@@ -104,8 +104,8 @@ jobs:
                   applicationId = "ru.telecom.bsscanner"
                   minSdk = 26
                   targetSdk = 34
-                  versionCode = 12
-                  versionName = "12.0"
+                  versionCode = 13
+                  versionName = "13.0"
               }
               signingConfigs {
                   create("fixedDebug") {
@@ -115,15 +115,8 @@ jobs:
                       keyPassword = "bsscanner123"
                   }
               }
-              buildTypes {
-                  getByName("debug") {
-                      signingConfig = signingConfigs.getByName("fixedDebug")
-                  }
-              }
-              compileOptions {
-                  sourceCompatibility = JavaVersion.VERSION_17
-                  targetCompatibility = JavaVersion.VERSION_17
-              }
+              buildTypes { getByName("debug") { signingConfig = signingConfigs.getByName("fixedDebug") } }
+              compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
               kotlinOptions { jvmTarget = "17" }
               packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
           }
@@ -152,7 +145,7 @@ jobs:
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
               android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
               <path android:fillColor="#1E3A8A" android:pathData="M0,0h108v108h-108z" />
-              <path android:fillColor="#1D4ED8" android:pathData="M0,0L108,0L108,68L0,92Z" />
+              <path android:fillColor="#2563EB" android:pathData="M0,0L108,0L108,68L0,92Z" />
           </vector>
           EOF_6
           cat << 'EOF_7' > app/src/main/res/drawable/ic_launcher_foreground.xml
@@ -161,10 +154,10 @@ jobs:
               android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
               <path android:strokeColor="#FFFFFF" android:strokeWidth="3.2" android:strokeLineCap="round" android:strokeLineJoin="round" android:fillColor="#00000000"
                   android:pathData="M38,34 L27,82 M38,34 L49,82 M30,68 L46,68 M33,54 L43,54 M38,27 L38,82" />
-              <path android:strokeColor="#60A5FA" android:strokeWidth="2.8" android:strokeLineCap="round" android:fillColor="#00000000"
+              <path android:strokeColor="#93C5FD" android:strokeWidth="2.8" android:strokeLineCap="round" android:fillColor="#00000000"
                   android:pathData="M29,25 C25,29 25,36 29,40 M47,25 C51,29 51,36 47,40 M23,20 C17,27 17,38 23,45 M53,20 C59,27 59,38 53,45" />
               <path android:fillColor="#FFFFFF" android:pathData="M56,42 L78,42 L84,48 L84,80 L56,80 Z" />
-              <path android:fillColor="#93C5FD" android:pathData="M78,42 L78,48 L84,48 Z" />
+              <path android:fillColor="#BFDBFE" android:pathData="M78,42 L78,48 L84,48 Z" />
               <path android:strokeColor="#1D4ED8" android:strokeWidth="2.4" android:strokeLineCap="round"
                   android:pathData="M61,54 L76,54 M61,61 L78,61 M61,68 L71,68" />
               <path android:fillColor="#16A34A" android:pathData="M78,74 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0" />
@@ -186,7 +179,83 @@ jobs:
               <foreground android:drawable="@drawable/ic_launcher_foreground" />
           </adaptive-icon>
           EOF_9
-          cat << 'EOF_10' > app/src/main/AndroidManifest.xml
+          cat << 'EOF_10' > app/src/main/res/drawable/bg_header.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android">
+              <gradient android:startColor="#1E3A8A" android:centerColor="#1D4ED8" android:endColor="#3B82F6" android:angle="315" />
+              <corners android:bottomLeftRadius="28dp" android:bottomRightRadius="28dp" />
+          </shape>
+          EOF_10
+          cat << 'EOF_11' > app/src/main/res/drawable/bg_pill_glass.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android">
+              <solid android:color="#2EFFFFFF" />
+              <corners android:radius="999dp" />
+              <stroke android:width="1dp" android:color="#40FFFFFF" />
+          </shape>
+          EOF_11
+          cat << 'EOF_12' > app/src/main/res/drawable/bg_meta_box.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android">
+              <solid android:color="#F4F6FB" />
+              <corners android:radius="14dp" />
+          </shape>
+          EOF_12
+          cat << 'EOF_13' > app/src/main/res/drawable/ic_cam.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#FFFFFF" android:pathData="M9,3L7.17,5H4C2.9,5 2,5.9 2,7v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V7c0,-1.1 -0.9,-2 -2,-2h-3.17L15,3H9zM12,18c-2.76,0 -5,-2.24 -5,-5s2.24,-5 5,-5 5,2.24 5,5 -2.24,5 -5,5zM12,10c-1.66,0 -3,1.34 -3,3s1.34,3 3,3 3,-1.34 3,-3 -1.34,-3 -3,-3z" />
+          </vector>
+          EOF_13
+          cat << 'EOF_14' > app/src/main/res/drawable/ic_folder.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#1E3A8A" android:pathData="M10,4H4C2.9,4 2,4.9 2,6v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V8c0,-1.1 -0.9,-2 -2,-2h-8l-2,-2z" />
+          </vector>
+          EOF_14
+          cat << 'EOF_15' > app/src/main/res/drawable/ic_file_add.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#1E3A8A" android:pathData="M14,2H6C4.9,2 4,2.9 4,4v16c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V8l-6,-6zM13,9V3.5L18.5,9H13zM13,13v2h2v2h-2v2h-2v-2H9v-2h2v-2h2z" />
+          </vector>
+          EOF_15
+          cat << 'EOF_16' > app/src/main/res/drawable/ic_sort.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#FFFFFF" android:pathData="M9,16.17L4.83,12l-1.42,1.41L9,19 21,7l-1.41,-1.41L9,16.17z" />
+          </vector>
+          EOF_16
+          cat << 'EOF_17' > app/src/main/res/drawable/ic_open.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#1D4ED8" android:pathData="M12,4.5C7,4.5 2.73,7.61 1,12c1.73,4.39 6,7.5 11,7.5s9.27,-3.11 11,-7.5c-1.73,-4.39 -6,-7.5 -11,-7.5zM12,17c-2.76,0 -5,-2.24 -5,-5s2.24,-5 5,-5 5,2.24 5,5 -2.24,5 -5,5zM12,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3 3,-1.34 3,-3 -1.34,-3 -3,-3z" />
+          </vector>
+          EOF_17
+          cat << 'EOF_18' > app/src/main/res/drawable/ic_edit.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#334155" android:pathData="M3,17.25V21h3.75L17.81,9.94l-3.75,-3.75L3,17.25zM20.71,7.04c0.39,-0.39 0.39,-1.02 0,-1.41l-2.34,-2.34c-0.39,-0.39 -1.02,-0.39 -1.41,0l-1.83,1.83 3.75,3.75 1.83,-1.83z" />
+          </vector>
+          EOF_18
+          cat << 'EOF_19' > app/src/main/res/drawable/ic_send.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#1D4ED8" android:pathData="M18,16.08c-0.76,0 -1.44,0.3 -1.96,0.77L8.91,12.7c0.05,-0.23 0.09,-0.46 0.09,-0.7s-0.04,-0.47 -0.09,-0.7l7.05,-4.11c0.54,0.5 1.25,0.81 2.04,0.81 1.66,0 3,-1.34 3,-3s-1.34,-3 -3,-3 -3,1.34 -3,3c0,0.24 0.04,0.47 0.09,0.7L8.04,9.81C7.5,9.31 6.79,9 6,9c-1.66,0 -3,1.34 -3,3s1.34,3 3,3c0.79,0 1.5,-0.31 2.04,-0.81l7.12,4.16c-0.05,0.21 -0.08,0.43 -0.08,0.65 0,1.61 1.31,2.92 2.92,2.92s2.92,-1.31 2.92,-2.92 -1.31,-2.92 -2.92,-2.92z" />
+          </vector>
+          EOF_19
+          cat << 'EOF_20' > app/src/main/res/drawable/ic_refresh.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#FFFFFF" android:pathData="M17.65,6.35C16.2,4.9 14.21,4 12,4c-4.42,0 -7.99,3.58 -7.99,8s3.57,8 7.99,8c3.73,0 6.84,-2.55 7.73,-6h-2.08c-0.82,2.33 -3.04,4 -5.65,4 -3.31,0 -6,-2.69 -6,-6s2.69,-6 6,-6c1.66,0 3.14,0.69 4.22,1.78L13,11h7V4l-2.35,2.35z" />
+          </vector>
+          EOF_20
+          cat << 'EOF_21' > app/src/main/res/drawable/ic_sparkle.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+              <path android:fillColor="#2563EB" android:pathData="M12,2L14.4,8.6L21,11L14.4,13.4L12,20L9.6,13.4L3,11L9.6,8.6L12,2z" />
+          </vector>
+          EOF_21
+          cat << 'EOF_22' > app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
@@ -195,9 +264,10 @@ jobs:
               <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
               <application
                   android:allowBackup="true"
+                  android:largeHeap="true"
                   android:icon="@mipmap/ic_launcher"
                   android:roundIcon="@mipmap/ic_launcher_round"
-                  android:label="БС Сортировщик М15/М35"
+                  android:label="БС Сортировщик"
                   android:supportsRtl="true"
                   android:theme="@style/Theme.BSScanner">
                   <provider
@@ -208,106 +278,203 @@ jobs:
                       <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
                   </provider>
                   <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop">
-                      <intent-filter>
-                          <action android:name="android.intent.action.MAIN" />
-                          <category android:name="android.intent.category.LAUNCHER" />
-                      </intent-filter>
-                      <intent-filter>
-                          <action android:name="android.intent.action.VIEW" />
-                          <category android:name="android.intent.category.DEFAULT" />
-                          <category android:name="android.intent.category.BROWSABLE" />
-                          <data android:mimeType="application/pdf" />
-                          <data android:mimeType="image/*" />
-                      </intent-filter>
-                      <intent-filter>
-                          <action android:name="android.intent.action.SEND" />
-                          <category android:name="android.intent.category.DEFAULT" />
-                          <data android:mimeType="application/pdf" />
-                          <data android:mimeType="image/*" />
-                          <data android:mimeType="application/zip" />
-                          <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
-                          <data android:mimeType="application/vnd.oasis.opendocument.text" />
-                      </intent-filter>
-                      <intent-filter>
-                          <action android:name="android.intent.action.SEND_MULTIPLE" />
-                          <category android:name="android.intent.category.DEFAULT" />
-                          <data android:mimeType="application/pdf" />
-                          <data android:mimeType="image/*" />
-                          <data android:mimeType="application/zip" />
-                          <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
-                          <data android:mimeType="application/vnd.oasis.opendocument.text" />
-                      </intent-filter>
+                      <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+                      <intent-filter><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" /><data android:mimeType="application/pdf" /><data android:mimeType="image/*" /></intent-filter>
+                      <intent-filter><action android:name="android.intent.action.SEND" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="application/pdf" /><data android:mimeType="image/*" /><data android:mimeType="application/zip" /><data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" /><data android:mimeType="application/vnd.oasis.opendocument.text" /></intent-filter>
+                      <intent-filter><action android:name="android.intent.action.SEND_MULTIPLE" /><category android:name="android.intent.category.DEFAULT" /><data android:mimeType="application/pdf" /><data android:mimeType="image/*" /><data android:mimeType="application/zip" /><data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" /><data android:mimeType="application/vnd.oasis.opendocument.text" /></intent-filter>
                   </activity>
               </application>
           </manifest>
-          EOF_10
-          cat << 'EOF_11' > app/src/main/res/values/themes.xml
+          EOF_22
+          cat << 'EOF_23' > app/src/main/res/values/themes.xml
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
               <style name="Theme.BSScanner" parent="Theme.Material3.Light.NoActionBar">
                   <item name="colorPrimary">#1D4ED8</item>
                   <item name="colorOnPrimary">#FFFFFF</item>
+                  <item name="colorPrimaryContainer">#DBEAFE</item>
+                  <item name="colorOnPrimaryContainer">#1E3A8A</item>
+                  <item name="colorSecondaryContainer">#E0E7FF</item>
+                  <item name="colorOnSecondaryContainer">#1E3A8A</item>
+                  <item name="android:statusBarColor">#1E3A8A</item>
+                  <item name="android:navigationBarColor">#F1F5F9</item>
+                  <item name="android:windowLightNavigationBar">true</item>
               </style>
           </resources>
-          EOF_11
-          cat << 'EOF_12' > app/src/main/res/layout/item_waybill_card.xml
+          EOF_23
+          cat << 'EOF_24' > app/src/main/res/layout/item_waybill_card.xml
           <?xml version="1.0" encoding="utf-8"?>
           <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
               xmlns:app="http://schemas.android.com/apk/res-auto"
               android:id="@+id/cardRoot" android:layout_width="match_parent" android:layout_height="wrap_content"
-              android:layout_marginBottom="10dp" app:cardBackgroundColor="#FFFFFF" app:cardCornerRadius="12dp" app:cardElevation="2dp" app:strokeWidth="2dp">
-              <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+              android:layout_marginBottom="12dp" app:cardBackgroundColor="#FFFFFF" app:cardCornerRadius="22dp"
+              app:cardElevation="2dp" app:strokeWidth="1.5dp" app:rippleColor="#1A1D4ED8">
+              <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
                   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
-                      <TextView android:id="@+id/tvBsNumber" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="#111827" android:textSize="18sp" android:textStyle="bold" />
-                      <TextView android:id="@+id/tvOperationBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="8dp" android:paddingVertical="4dp" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
+                      <TextView android:id="@+id/tvBsNumber" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="#0F172A" android:textSize="19sp" android:textStyle="bold" />
+                      <TextView android:id="@+id/tvOperationBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="12dp" android:paddingVertical="5dp" android:textColor="#FFFFFF" android:textSize="11sp" android:textStyle="bold" />
                   </LinearLayout>
-                  <TextView android:id="@+id/tvDetails" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:lineSpacingExtra="2dp" android:textColor="#374151" android:textSize="13sp" />
-                  <TextView android:id="@+id/tvFileName" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="#1B873F" android:textSize="12sp" android:textStyle="bold" />
-                  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
-                      <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenPdf" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:text="Открыть" android:textSize="12sp" app:cornerRadius="8dp" />
-                      <com.google.android.material.button.MaterialButton android:id="@+id/btnEditBs" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginStart="6dp" android:layout_weight="1" android:text="БС / Тип" android:textSize="12sp" app:cornerRadius="8dp" />
-                      <com.google.android.material.button.MaterialButton android:id="@+id/btnSharePdf" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="38dp" android:layout_marginStart="6dp" android:layout_weight="1" android:text="Отправить" android:textSize="12sp" app:cornerRadius="8dp" />
+                  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:background="@drawable/bg_meta_box" android:orientation="vertical" android:paddingHorizontal="12dp" android:paddingVertical="9dp">
+                      <TextView android:id="@+id/tvDetails" android:layout_width="match_parent" android:layout_height="wrap_content" android:lineSpacingExtra="3dp" android:textColor="#334155" android:textSize="12.5sp" />
+                      <TextView android:id="@+id/tvFileName" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="#15803D" android:textSize="11.5sp" android:textStyle="bold" />
+                  </LinearLayout>
+                  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+                      <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenPdf" style="@style/Widget.Material3.Button.TonalButton"
+                          android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp"
+                          android:paddingHorizontal="8dp" android:text="Открыть" android:textSize="12sp" app:cornerRadius="999dp"
+                          app:icon="@drawable/ic_open" app:iconGravity="textStart" app:iconPadding="5dp" app:iconSize="16dp" app:iconTint="#1D4ED8"
+                          app:backgroundTint="#EFF6FF" android:textColor="#1D4ED8" />
+                      <com.google.android.material.button.MaterialButton android:id="@+id/btnEditBs" style="@style/Widget.Material3.Button.TonalButton"
+                          android:layout_width="0dp" android:layout_height="40dp" android:layout_marginStart="6dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp"
+                          android:paddingHorizontal="8dp" android:text="БС / Тип" android:textSize="12sp" app:cornerRadius="999dp"
+                          app:icon="@drawable/ic_edit" app:iconGravity="textStart" app:iconPadding="5dp" app:iconSize="15dp" app:iconTint="#334155"
+                          app:backgroundTint="#F1F5F9" android:textColor="#334155" />
+                      <com.google.android.material.button.MaterialButton android:id="@+id/btnSharePdf" style="@style/Widget.Material3.Button.TonalButton"
+                          android:layout_width="0dp" android:layout_height="40dp" android:layout_marginStart="6dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp"
+                          android:paddingHorizontal="8dp" android:text="Отправ." android:textSize="12sp" app:cornerRadius="999dp"
+                          app:icon="@drawable/ic_send" app:iconGravity="textStart" app:iconPadding="5dp" app:iconSize="15dp" app:iconTint="#1D4ED8"
+                          app:backgroundTint="#EFF6FF" android:textColor="#1D4ED8" />
                   </LinearLayout>
               </LinearLayout>
           </com.google.android.material.card.MaterialCardView>
-          EOF_12
-          cat << 'EOF_13' > app/src/main/res/layout/activity_main.xml
+          EOF_24
+          cat << 'EOF_25' > app/src/main/res/layout/activity_main.xml
           <?xml version="1.0" encoding="utf-8"?>
-          <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+          <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
               xmlns:app="http://schemas.android.com/apk/res-auto"
-              android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F3F4F6" android:orientation="vertical" android:padding="14dp">
-              <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
-                  <TextView android:id="@+id/tvAppTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="БС Сортировщик v12" android:textColor="#111827" android:textSize="20sp" android:textStyle="bold" />
-                  <com.google.android.material.button.MaterialButton android:id="@+id/btnCheckUpdate" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Обновить" android:textSize="12sp" />
+              android:layout_width="match_parent" android:layout_height="match_parent"
+              android:background="#F1F5F9" android:fillViewport="true">
+              <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="24dp">
+
+                  <!-- Современная скруглённая шапка -->
+                  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_header" android:orientation="vertical" android:paddingHorizontal="18dp" android:paddingTop="18dp" android:paddingBottom="20dp">
+                      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                          <ImageView android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/bg_pill_glass" android:padding="4dp" android:src="@mipmap/ic_launcher_round" android:contentDescription="Logo" />
+                          <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+                              <TextView android:id="@+id/tvAppTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="БС Сортировщик" android:textColor="#FFFFFF" android:textSize="20sp" android:textStyle="bold" />
+                              <TextView android:id="@+id/tvVersionBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Версия 13 • HD 300 DPI" android:textColor="#DBEAFE" android:textSize="11.5sp" />
+                          </LinearLayout>
+                          <com.google.android.material.button.MaterialButton android:id="@+id/btnCheckUpdate" style="@style/Widget.Material3.Button.TonalButton"
+                              android:layout_width="wrap_content" android:layout_height="36dp"
+                              android:insetTop="0dp" android:insetBottom="0dp" android:minWidth="0dp" android:paddingHorizontal="12dp"
+                              android:text="Обновить" android:textColor="#FFFFFF" android:textSize="11.5sp"
+                              app:backgroundTint="#33FFFFFF" app:strokeColor="#55FFFFFF" app:strokeWidth="1dp" app:cornerRadius="999dp"
+                              app:icon="@drawable/ic_refresh" app:iconSize="15dp" app:iconPadding="4dp" app:iconTint="#FFFFFF" />
+                      </LinearLayout>
+
+                      <!-- Мини-статистика в круглых плашках -->
+                      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="horizontal">
+                          <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@drawable/bg_pill_glass" android:gravity="center" android:orientation="vertical" android:paddingVertical="8dp">
+                              <TextView android:id="@+id/tvStatTotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold" />
+                              <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Всего" android:textColor="#DBEAFE" android:textSize="10.5sp" />
+                          </LinearLayout>
+                          <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:background="@drawable/bg_pill_glass" android:gravity="center" android:orientation="vertical" android:paddingVertical="8dp">
+                              <TextView android:id="@+id/tvStatOk" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#BBF7D0" android:textSize="18sp" android:textStyle="bold" />
+                              <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Разложено" android:textColor="#DBEAFE" android:textSize="10.5sp" />
+                          </LinearLayout>
+                          <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:background="@drawable/bg_pill_glass" android:gravity="center" android:orientation="vertical" android:paddingVertical="8dp">
+                              <TextView android:id="@+id/tvStatDup" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#FDE68A" android:textSize="18sp" android:textStyle="bold" />
+                              <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Дубли" android:textColor="#DBEAFE" android:textSize="10.5sp" />
+                          </LinearLayout>
+                      </LinearLayout>
+                  </LinearLayout>
+
+                  <!-- Основная зона -->
+                  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="14dp" android:paddingTop="12dp">
+
+                      <!-- Карточка папки назначения -->
+                      <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" app:cardBackgroundColor="#FFFFFF" app:cardCornerRadius="999dp" app:cardElevation="1dp" app:strokeColor="#E2E8F0" app:strokeWidth="1dp">
+                          <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingStart="16dp" android:paddingEnd="6dp" android:paddingVertical="5dp">
+                              <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_folder" app:tint="#16A34A" android:contentDescription="Folder" />
+                              <TextView android:id="@+id/tvTargetFolder" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:layout_weight="1" android:ellipsize="middle" android:singleLine="true" android:text="Download/БС_Накладные" android:textColor="#15803D" android:textSize="13sp" android:textStyle="bold" />
+                              <com.google.android.material.button.MaterialButton android:id="@+id/btnOpenFolder" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="32dp" android:insetTop="0dp" android:insetBottom="0dp" android:minWidth="0dp" android:paddingHorizontal="10dp" android:text="Папка" android:textColor="#1D4ED8" android:textSize="11.5sp" app:cornerRadius="999dp" />
+                              <com.google.android.material.button.MaterialButton android:id="@+id/btnRenameFolder" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="wrap_content" android:layout_height="32dp" android:insetTop="0dp" android:insetBottom="0dp" android:minWidth="0dp" android:paddingHorizontal="12dp" android:text="Изм." android:textColor="#334155" android:textSize="11.5sp" app:backgroundTint="#F1F5F9" app:cornerRadius="999dp" />
+                          </LinearLayout>
+                      </com.google.android.material.card.MaterialCardView>
+
+                      <!-- Главная круглая кнопка сканера -->
+                      <com.google.android.material.button.MaterialButton android:id="@+id/btnTakePhoto"
+                          android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="12dp"
+                          android:text="Сканер накладных (камера)" android:textColor="#FFFFFF" android:textSize="15sp" android:textStyle="bold"
+                          app:backgroundTint="#2563EB" app:cornerRadius="28dp" app:elevation="3dp"
+                          app:icon="@drawable/ic_cam" app:iconGravity="textStart" app:iconPadding="10dp" app:iconSize="22dp" app:iconTint="#FFFFFF" />
+
+                      <!-- Ряд двух аккуратных круглых кнопок -->
+                      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="horizontal">
+                          <com.google.android.material.button.MaterialButton android:id="@+id/btnPickSourceFolder" style="@style/Widget.Material3.Button.TonalButton"
+                              android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp"
+                              android:text="Из папки" android:textColor="#1E3A8A" android:textSize="13sp" android:textStyle="bold"
+                              app:backgroundTint="#DBEAFE" app:cornerRadius="24dp" app:icon="@drawable/ic_folder" app:iconGravity="textStart" app:iconPadding="7dp" app:iconSize="18dp" app:iconTint="#1E3A8A" />
+                          <com.google.android.material.button.MaterialButton android:id="@+id/btnPickFiles" style="@style/Widget.Material3.Button.TonalButton"
+                              android:layout_width="0dp" android:layout_height="48dp" android:layout_marginStart="10dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp"
+                              android:text="PDF / Фото / ZIP" android:textColor="#1E3A8A" android:textSize="13sp" android:textStyle="bold"
+                              app:backgroundTint="#FFFFFF" app:cornerRadius="24dp" app:strokeColor="#BFDBFE" app:strokeWidth="1.5dp"
+                              app:icon="@drawable/ic_file_add" app:iconGravity="textStart" app:iconPadding="7dp" app:iconSize="18dp" app:iconTint="#1D4ED8" />
+                      </LinearLayout>
+
+                      <!-- Зелёная кнопка-пилюля раскладки -->
+                      <com.google.android.material.button.MaterialButton android:id="@+id/btnSaveAllToFolders"
+                          android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="10dp"
+                          android:text="Разложить по папкам" android:textColor="#FFFFFF" android:textSize="14.5sp" android:textStyle="bold"
+                          app:backgroundTint="#16A34A" app:cornerRadius="25dp" app:elevation="2dp"
+                          app:icon="@drawable/ic_sort" app:iconGravity="textStart" app:iconPadding="8dp" app:iconSize="20dp" app:iconTint="#FFFFFF" />
+
+                      <!-- Карточка настроек -->
+                      <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:cardBackgroundColor="#FFFFFF" app:cardCornerRadius="20dp" app:cardElevation="0dp" app:strokeColor="#E2E8F0" app:strokeWidth="1dp">
+                          <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="14dp" android:paddingVertical="8dp">
+                              <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchSplitMultiDoc" android:layout_width="match_parent" android:layout_height="wrap_content" android:checked="true" android:text="Разделять каждый документ в отдельный PDF" android:textColor="#1E293B" android:textSize="12.5sp" />
+                              <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchAutoCrop" android:layout_width="match_parent" android:layout_height="wrap_content" android:checked="true" android:text="Автообрезка и выравнивание фото/сканов" android:textColor="#1E293B" android:textSize="12.5sp" />
+                              <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchMaxQuality" android:layout_width="match_parent" android:layout_height="wrap_content" android:checked="true" android:text="Макс. качество (300 DPI + тени + резкость)" android:textColor="#1D4ED8" android:textSize="12.5sp" android:textStyle="bold" />
+                          </LinearLayout>
+                      </com.google.android.material.card.MaterialCardView>
+
+                      <!-- Статус и скруглённый прогресс -->
+                      <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" app:cardBackgroundColor="#EFF6FF" app:cardCornerRadius="16dp" app:cardElevation="0dp" app:strokeColor="#BFDBFE" app:strokeWidth="1dp">
+                          <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="14dp" android:paddingVertical="10dp">
+                              <TextView android:id="@+id/tvStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Готово! Выберите файлы или нажмите «Сканер накладных»." android:textColor="#1E40AF" android:textSize="12.5sp" />
+                              <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progressBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:visibility="gone" app:indicatorColor="#2563EB" app:trackColor="#DBEAFE" app:trackCornerRadius="8dp" app:trackThickness="7dp" />
+                          </LinearLayout>
+                      </com.google.android.material.card.MaterialCardView>
+
+                      <!-- Кнопки сводки и очистки -->
+                      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center_vertical" android:orientation="horizontal">
+                          <com.google.android.material.button.MaterialButton android:id="@+id/btnCopySummary" style="@style/Widget.Material3.Button.TonalButton"
+                              android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:insetTop="0dp" android:insetBottom="0dp"
+                              android:text="Скопировать сводку" android:textColor="#1E3A8A" android:textSize="12sp" android:visibility="gone"
+                              app:backgroundTint="#E0E7FF" app:cornerRadius="999dp" />
+                          <com.google.android.material.button.MaterialButton android:id="@+id/btnClear" style="@style/Widget.Material3.Button.TonalButton"
+                              android:layout_width="wrap_content" android:layout_height="38dp" android:layout_marginStart="8dp" android:insetTop="0dp" android:insetBottom="0dp"
+                              android:text="Очистить" android:textColor="#DC2626" android:textSize="12sp"
+                              app:backgroundTint="#FEE2E2" app:cornerRadius="999dp" />
+                      </LinearLayout>
+
+                      <!-- Круглые фильтры по категориям -->
+                      <HorizontalScrollView android:id="@+id/filterScroll" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:scrollbars="none" android:visibility="gone">
+                          <com.google.android.material.chip.ChipGroup android:id="@+id/chipGroupFilter" android:layout_width="wrap_content" android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" app:selectionRequired="true">
+                              <com.google.android.material.chip.Chip android:id="@+id/chipAll" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="Все" app:chipCornerRadius="999dp" />
+                              <com.google.android.material.chip.Chip android:id="@+id/chipReceive" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Получение" app:chipCornerRadius="999dp" />
+                              <com.google.android.material.chip.Chip android:id="@+id/chipReturn" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Возврат М-15" app:chipCornerRadius="999dp" />
+                              <com.google.android.material.chip.Chip android:id="@+id/chipM35" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="М-35" app:chipCornerRadius="999dp" />
+                              <com.google.android.material.chip.Chip android:id="@+id/chipDup" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Дубли" app:chipCornerRadius="999dp" />
+                              <com.google.android.material.chip.Chip android:id="@+id/chipUnknown" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Проверить" app:chipCornerRadius="999dp" />
+                          </com.google.android.material.chip.ChipGroup>
+                      </HorizontalScrollView>
+
+                      <!-- Красивое пустое состояние -->
+                      <com.google.android.material.card.MaterialCardView android:id="@+id/emptyStateCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" app:cardBackgroundColor="#FFFFFF" app:cardCornerRadius="22dp" app:cardElevation="0dp" app:strokeColor="#E2E8F0" app:strokeWidth="1dp">
+                          <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical" android:padding="26dp">
+                              <ImageView android:layout_width="42dp" android:layout_height="42dp" android:src="@drawable/ic_sparkle" android:contentDescription="Empty" />
+                              <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="Пока нет документов" android:textColor="#0F172A" android:textSize="16sp" android:textStyle="bold" />
+                              <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center" android:text="Отсканируйте накладные или загрузите PDF, фото или архив — качество улучшится до 300 DPI, тени уйдут, а файлы разложатся по БС." android:textColor="#64748B" android:textSize="12.5sp" />
+                          </LinearLayout>
+                      </com.google.android.material.card.MaterialCardView>
+
+                      <LinearLayout android:id="@+id/resultsContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:orientation="vertical" />
+                  </LinearLayout>
               </LinearLayout>
-              <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
-                  <TextView android:id="@+id/tvTargetFolder" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="#1B873F" android:textSize="13sp" android:textStyle="bold" />
-                  <com.google.android.material.button.MaterialButton android:id="@+id/btnRenameFolder" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="32dp" android:text="Изменить" android:textSize="12sp" />
-              </LinearLayout>
-              <com.google.android.material.button.MaterialButton
-                  android:id="@+id/btnTakePhoto" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="4dp"
-                  android:backgroundTint="#1D4ED8" android:text="Сканер накладных (обрезка + PDF)" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" app:cornerRadius="10dp" />
-              <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
-                  <com.google.android.material.button.MaterialButton android:id="@+id/btnPickSourceFolder" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:text="Пачка из папки" android:textSize="12sp" app:cornerRadius="10dp" />
-                  <com.google.android.material.button.MaterialButton android:id="@+id/btnPickFiles" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="44dp" android:layout_marginStart="8dp" android:layout_weight="1" android:text="PDF / Фото / Архив" android:textSize="12sp" app:cornerRadius="10dp" />
-              </LinearLayout>
-              <com.google.android.material.button.MaterialButton
-                  android:id="@+id/btnSaveAllToFolders" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="6dp"
-                  android:backgroundTint="#1B873F" android:text="Разложить по папкам (Download)" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" app:cornerRadius="10dp" />
-              <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchSplitMultiDoc" android:layout_width="match_parent" android:layout_height="wrap_content" android:checked="true" android:text="Разделять каждый документ в отдельный PDF" android:textColor="#374151" android:textSize="12sp" />
-              <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchAutoCrop" android:layout_width="match_parent" android:layout_height="wrap_content" android:checked="true" android:text="Автообрезка и выравнивание фото/сканов" android:textColor="#374151" android:textSize="12sp" />
-              <ProgressBar android:id="@+id/progressBar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
-              <TextView android:id="@+id/tvStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Выберите PDF, фото, DOCX/ZIP или нажмите «Сканер накладных»." android:textColor="#4B5563" android:textSize="12sp" />
-              <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                  <com.google.android.material.button.MaterialButton android:id="@+id/btnCopySummary" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="Скопировать сводку" android:visibility="gone" app:cornerRadius="10dp" />
-                  <com.google.android.material.button.MaterialButton android:id="@+id/btnClear" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Очистить" />
-              </LinearLayout>
-              <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="2dp">
-                  <LinearLayout android:id="@+id/resultsContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
-              </ScrollView>
-          </LinearLayout>
-          EOF_13
-          cat << 'EOF_14' > app/src/main/java/ru/telecom/bsscanner/DocumentCropper.kt
+          </androidx.core.widget.NestedScrollView>
+          EOF_25
+          cat << 'EOF_26' > app/src/main/java/ru/telecom/bsscanner/DocumentCropper.kt
           package ru.telecom.bsscanner
 
           import android.graphics.Bitmap
@@ -322,6 +489,7 @@ jobs:
           import kotlin.math.hypot
           import kotlin.math.max
           import kotlin.math.min
+          import kotlin.math.pow
           import kotlin.math.sin
 
           data class CropResult(val bitmap: Bitmap, val wasCropped: Boolean, val enhanced: Boolean)
@@ -329,204 +497,205 @@ jobs:
           object DocumentCropper {
               private data class Pt(val x: Float, val y: Float)
 
-              fun needsCrop(src: Bitmap): Boolean {
+              // True если вокруг листа есть фон ИЛИ бумага серая/желтоватая/с тенями (нужно улучшение до HD)
+              fun needsEnhanceOrCrop(src: Bitmap): Boolean {
                   val w = src.width; val h = src.height
                   if (w < 40 || h < 40) return false
                   val scale = min(1f, 160f / max(w, h))
                   val sw = max(20, (w * scale).toInt()); val sh = max(20, (h * scale).toInt())
                   val small = Bitmap.createScaledBitmap(src, sw, sh, true)
-                  val px = IntArray(sw * sh)
-                  small.getPixels(px, 0, sw, 0, 0, sw, sh)
+                  val px = IntArray(sw * sh); small.getPixels(px, 0, sw, 0, 0, sw, sh)
                   if (small !== src) small.recycle()
+
                   var totalB = 0; var whiteB = 0
+                  val hist = IntArray(256)
                   for (y in 0 until sh) {
                       for (x in 0 until sw) {
+                          val c = px[y * sw + x]
+                          val r = (c shr 16) and 0xFF; val g = (c shr 8) and 0xFF; val b = c and 0xFF
+                          val lum = (299 * r + 587 * g + 114 * b) / 1000
+                          val sat = max(r, max(g, b)) - min(r, min(g, b))
+                          hist[lum]++
                           if (y < 3 || y >= sh - 3 || x < 3 || x >= sw - 3) {
-                              totalB++
-                              val c = px[y * sw + x]
-                              val r = (c shr 16) and 0xFF; val g = (c shr 8) and 0xFF; val b = c and 0xFF
-                              val lum = (299 * r + 587 * g + 114 * b) / 1000
-                              val sat = max(r, max(g, b)) - min(r, min(g, b))
-                              if (lum > 220 && sat < 28) whiteB++
+                              totalB++; if (lum > 224 && sat < 24) whiteB++
                           }
                       }
                   }
-                  return totalB > 0 && (whiteB.toFloat() / totalB) < 0.78f
+                  if (totalB > 0 && (whiteB.toFloat() / totalB) < 0.86f) return true
+                  // Если 85-й перцентиль бумаги тусклее чистого белого (< 246), значит это скан/фото
+                  val p85 = pct(hist, px.size, 0.85)
+                  val p50 = pct(hist, px.size, 0.50)
+                  return p85 < 246 || p50 < 238
               }
 
-              // Не вызывает recycle() на src!
-              fun cropAndEnhance(src: Bitmap, allowWarp: Boolean): CropResult {
+              // Никогда не вызывает recycle() на src!
+              fun cropAndEnhance(src: Bitmap, allowWarp: Boolean, maxQuality: Boolean): CropResult {
                   var working = src; var cropped = false
                   if (allowWarp && src.width >= 120 && src.height >= 120) {
                       val quad = detectSheetQuad(src)
                       if (quad != null) {
-                          val warped = warpPerspective(src, quad)
+                          val warped = warpPerspective(src, quad, if (maxQuality) 3508f else 2480f)
                           if (warped != null) { working = warped; cropped = true }
                       }
                   }
-                  val enh = enhancePaperSoftly(working)
+                  // Если скан/фото маленькие и включено макс. качество — аккуратно апскейлим перед резкостью
+                  if (maxQuality && max(working.width, working.height) in 500..2100) {
+                      val targetMax = 2480f
+                      val f = targetMax / max(working.width, working.height).toFloat()
+                      val nw = (working.width * f).toInt().coerceAtLeast(100)
+                      val nh = (working.height * f).toInt().coerceAtLeast(100)
+                      try {
+                          val up = Bitmap.createScaledBitmap(working, nw, nh, true)
+                          if (working !== src && working !== up) working.recycle()
+                          working = up
+                      } catch (_: OutOfMemoryError) {}
+                  }
+
+                  val enh = if (maxQuality) enhanceIlluminationAndSharpen(working) else enhanceSoftLevels(working)
                   return if (enh != null) {
                       if (working !== src) working.recycle()
                       CropResult(enh, cropped, true)
                   } else CropResult(working, cropped, false)
               }
 
-              private fun detectSheetQuad(src: Bitmap): Array<Pt>? {
+              // Построчная нормализация освещения (убирает тени) + гамма-кривая (чёрный текст, живой синий) + 3x3 Unsharp Mask
+              private fun enhanceIlluminationAndSharpen(src: Bitmap): Bitmap? {
                   val w = src.width; val h = src.height
-                  val scale = min(1f, 240f / max(w, h))
-                  val sw = max(24, (w * scale).toInt()); val sh = max(24, (h * scale).toInt())
-                  val small = Bitmap.createScaledBitmap(src, sw, sh, true)
-                  val total = sw * sh; val px = IntArray(total)
-                  small.getPixels(px, 0, sw, 0, 0, sw, sh)
+                  if (w < 64 || h < 64) return null
+
+                  // 1. Строим грубую карту фона (32x42) с помощью max-фильтра (удаляет буквы/печати) и размытия
+                  val bw = 32; val bh = max(24, min(48, (32f * h / w).toInt()))
+                  val small = Bitmap.createScaledBitmap(src, bw, bh, true)
+                  val smPx = IntArray(bw * bh); small.getPixels(smPx, 0, bw, 0, 0, bw, bh)
                   if (small !== src) small.recycle()
 
-                  val lum = IntArray(total); val sat = IntArray(total); val hist = IntArray(256)
-                  val borderLums = ArrayList<Int>(sw * 6 + sh * 6); var whiteB = 0
-                  for (y in 0 until sh) {
-                      val ro = y * sw
-                      for (x in 0 until sw) {
-                          val i = ro + x; val c = px[i]
-                          val r = (c shr 16) and 0xFF; val g = (c shr 8) and 0xFF; val b = c and 0xFF
-                          val l = (299 * r + 587 * g + 114 * b) / 1000
-                          val s = max(r, max(g, b)) - min(r, min(g, b))
-                          lum[i] = l; sat[i] = s; hist[l]++
-                          if (y < 3 || y >= sh - 3 || x < 3 || x >= sw - 3) {
-                              borderLums.add(l); if (l > 220 && s < 28) whiteB++
-                          }
-                      }
-                  }
-                  if (borderLums.isEmpty() || whiteB.toFloat() / borderLums.size > 0.80f) return null
-
-                  var sumAll = 0.0
-                  for (t in 0..255) sumAll += (t * hist[t]).toDouble()
-                  var sumB = 0.0; var wB = 0; var maxVar = -1.0; var otsu = 140
-                  for (t in 0..255) {
-                      wB += hist[t]; if (wB == 0) continue
-                      val wF = total - wB; if (wF == 0) break
-                      sumB += (t * hist[t]).toDouble()
-                      val mB = sumB / wB; val mF = (sumAll - sumB) / wF
-                      val v = wB.toDouble() * wF * (mB - mF) * (mB - mF)
-                      if (v > maxVar) { maxVar = v; otsu = t }
-                  }
-                  borderLums.sort()
-                  val bgMed = borderLums[borderLums.size / 2]
-                  val thresh = (otsu - 12).coerceIn(90, 210)
-
-                  val mask = BooleanArray(total)
-                  for (i in 0 until total) mask[i] = (lum[i] >= thresh && sat[i] <= 80) || (lum[i] >= bgMed + 35 && sat[i] <= 65)
-
-                  val eroded = BooleanArray(total)
-                  for (y in 1 until sh - 1) {
-                      for (x in 1 until sw - 1) {
-                          var all = true
-                          for (dy in -1..1) { val ro = (y + dy) * sw; for (dx in -1..1) if (!mask[ro + x + dx]) { all = false; break }; if (!all) break }
-                          eroded[y * sw + x] = all
-                      }
-                  }
-                  val opened = BooleanArray(total)
-                  for (y in 1 until sh - 1) {
-                      for (x in 1 until sw - 1) {
-                          var any = false
-                          for (dy in -1..1) { val ro = (y + dy) * sw; for (dx in -1..1) if (eroded[ro + x + dx]) { any = true; break }; if (any) break }
-                          opened[y * sw + x] = any
-                      }
+                  val smLum = IntArray(bw * bh)
+                  var whiteCount = 0
+                  for (i in 0 until bw * bh) {
+                      val c = smPx[i]
+                      val l = (299 * ((c shr 16) and 0xFF) + 587 * ((c shr 8) and 0xFF) + 114 * (c and 0xFF)) / 1000
+                      smLum[i] = l; if (l > 246) whiteCount++
                   }
 
-                  val visited = BooleanArray(total); val qx = IntArray(total); val qy = IntArray(total); val tmp = IntArray(total)
-                  var bestPts = IntArray(0); var bestSz = 0
-                  for (y in 0 until sh) {
-                      for (x in 0 until sw) {
-                          val st = y * sw + x
-                          if (opened[st] && !visited[st]) {
-                              var hd = 0; var tl = 0
-                              visited[st] = true; qx[tl] = x; qy[tl] = y; tmp[tl] = st; tl++
-                              while (hd < tl) {
-                                  val cx = qx[hd]; val cy = qy[hd]; hd++
-                                  if (cx + 1 < sw) { val ni = cy * sw + cx + 1; if (opened[ni] && !visited[ni]) { visited[ni] = true; qx[tl] = cx + 1; qy[tl] = cy; tmp[tl] = ni; tl++ } }
-                                  if (cx - 1 >= 0) { val ni = cy * sw + cx - 1; if (opened[ni] && !visited[ni]) { visited[ni] = true; qx[tl] = cx - 1; qy[tl] = cy; tmp[tl] = ni; tl++ } }
-                                  if (cy + 1 < sh) { val ni = (cy + 1) * sw + cx; if (opened[ni] && !visited[ni]) { visited[ni] = true; qx[tl] = cx; qy[tl] = cy + 1; tmp[tl] = ni; tl++ } }
-                                  if (cy - 1 >= 0) { val ni = (cy - 1) * sw + cx; if (opened[ni] && !visited[ni]) { visited[ni] = true; qx[tl] = cx; qy[tl] = cy - 1; tmp[tl] = ni; tl++ } }
+                  var bgR = IntArray(bw * bh); var bgG = IntArray(bw * bh); var bgB = IntArray(bw * bh)
+                  for (i in 0 until bw * bh) {
+                      val c = smPx[i]; bgR[i] = (c shr 16) and 0xFF; bgG[i] = (c shr 8) and 0xFF; bgB[i] = c and 0xFF
+                  }
+
+                  // 2 прохода 3x3 max по яркости (подавляет текст и печати, оставляет цвет бумаги)
+                  repeat(2) {
+                      val nR = IntArray(bw * bh); val nG = IntArray(bw * bh); val nB = IntArray(bw * bh); val nL = IntArray(bw * bh)
+                      for (y in 0 until bh) {
+                          for (x in 0 until bw) {
+                              var bestI = y * bw + x; var bestL = smLum[bestI]
+                              for (dy in -1..1) {
+                                  val ny = (y + dy).coerceIn(0, bh - 1)
+                                  for (dx in -1..1) {
+                                      val nx = (x + dx).coerceIn(0, bw - 1)
+                                      val ni = ny * bw + nx
+                                      if (smLum[ni] > bestL) { bestL = smLum[ni]; bestI = ni }
+                                  }
                               }
-                              if (tl > bestSz) { bestSz = tl; bestPts = tmp.copyOf(tl) }
+                              val oi = y * bw + x
+                              nR[oi] = bgR[bestI]; nG[oi] = bgG[bestI]; nB[oi] = bgB[bestI]; nL[oi] = bestL
                           }
                       }
-                  }
-                  if (bestSz < (0.14 * total).toInt()) return null
-
-                  val inBest = BooleanArray(total)
-                  for (i in bestPts) inBest[i] = true
-                  val boundary = ArrayList<Pt>(bestSz / 4)
-                  for (i in bestPts) {
-                      val bx = i % sw; val by = i / sw
-                      if (bx == 0 || bx == sw - 1 || by == 0 || by == sh - 1 || !inBest[i - 1] || !inBest[i + 1] || !inBest[i - sw] || !inBest[i + sw]) {
-                          boundary.add(Pt(bx.toFloat(), by.toFloat()))
-                      }
-                  }
-                  val hull = convexHull(boundary)
-                  if (hull.size < 4) return null
-
-                  var bestArea = Double.MAX_VALUE; var bestAng = 0.0
-                  for (deg in 0 until 90 step 3) {
-                      val rad = deg * PI / 180.0; val ca = cos(rad); val sa = sin(rad)
-                      var mnX = Double.MAX_VALUE; var mxX = -Double.MAX_VALUE; var mnY = Double.MAX_VALUE; var mxY = -Double.MAX_VALUE
-                      for (p in hull) {
-                          val rx = p.x * ca - p.y * sa; val ry = p.x * sa + p.y * ca
-                          if (rx < mnX) mnX = rx; if (rx > mxX) mxX = rx; if (ry < mnY) mnY = ry; if (ry > mxY) mxY = ry
-                      }
-                      val a = (mxX - mnX) * (mxY - mnY)
-                      if (a < bestArea) { bestArea = a; bestAng = rad }
+                      bgR = nR; bgG = nG; bgB = nB
+                      for (i in 0 until bw * bh) smLum[i] = nL[i]
                   }
 
-                  val ca = cos(bestAng); val sa = sin(bestAng)
-                  var tlP = hull[0]; var trP = hull[0]; var brP = hull[0]; var blP = hull[0]
-                  var minS = Double.MAX_VALUE; var maxS = -Double.MAX_VALUE; var minD = Double.MAX_VALUE; var maxD = -Double.MAX_VALUE
-                  for (p in hull) {
-                      val rx = p.x * ca - p.y * sa; val ry = p.x * sa + p.y * ca
-                      val s = rx + ry; val d = rx - ry
-                      if (s < minS) { minS = s; tlP = p }; if (s > maxS) { maxS = s; brP = p }
-                      if (d > maxD) { maxD = d; trP = p }; if (d < minD) { minD = d; blP = p }
+                  // 2 прохода box blur 3x3 для плавного перехода теней
+                  repeat(2) {
+                      bgR = boxBlur3(bgR, bw, bh); bgG = boxBlur3(bgG, bw, bh); bgB = boxBlur3(bgB, bw, bh)
                   }
-                  val rawQ = listOf(Pt(tlP.x / scale, tlP.y / scale), Pt(trP.x / scale, trP.y / scale), Pt(brP.x / scale, brP.y / scale), Pt(blP.x / scale, blP.y / scale))
-                  val cx = rawQ.sumOf { it.x.toDouble() }.toFloat() / 4f
-                  val cy = rawQ.sumOf { it.y.toDouble() }.toFloat() / 4f
-                  val cw = rawQ.sortedBy { atan2((it.y - cy).toDouble(), (it.x - cx).toDouble()) }
-                  var tlIdx = 0; var minSum = Float.MAX_VALUE
-                  for (i in 0..3) { val sm = cw[i].x + cw[i].y; if (sm < minSum) { minSum = sm; tlIdx = i } }
-                  val ord = Array(4) { i ->
-                      val p = cw[(tlIdx + i) % 4]
-                      Pt((cx + (p.x - cx) * 1.03f).coerceIn(0f, w - 1f), (cy + (p.y - cy) * 1.03f).coerceIn(0f, h - 1f))
+                  // Защита: если документ уже почти целиком идеально белый — слегка смягчаем коррекцию, но всё равно повышаем резкость!
+                  val isNearlyPureWhite = whiteCount.toFloat() / (bw * bh) > 0.88f
+                  for (i in 0 until bw * bh) {
+                      bgR[i] = bgR[i].coerceIn(if (isNearlyPureWhite) 235 else 95, 255)
+                      bgG[i] = bgG[i].coerceIn(if (isNearlyPureWhite) 235 else 95, 255)
+                      bgB[i] = bgB[i].coerceIn(if (isNearlyPureWhite) 235 else 95, 255)
                   }
 
-                  val area = polygonArea(ord); val imgArea = w.toDouble() * h.toDouble()
-                  if (area < 0.16 * imgArea || area > 0.94 * imgArea) return null
-                  val tW = dist(ord[0], ord[1]); val bW = dist(ord[3], ord[2]); val lH = dist(ord[0], ord[3]); val rH = dist(ord[1], ord[2])
-                  if (min(min(tW, bW), min(lH, rH)) < 0.22f * min(w, h)) return null
-                  if (max(tW, bW) / max(1f, min(tW, bW)) > 1.85f || max(lH, rH) / max(1f, min(lH, rH)) > 1.85f) return null
-                  return ord
-              }
-
-              private fun warpPerspective(src: Bitmap, q: Array<Pt>): Bitmap? {
-                  var outW = max(dist(q[0], q[1]), dist(q[3], q[2])).toInt().coerceAtLeast(100)
-                  var outH = max(dist(q[0], q[3]), dist(q[1], q[2])).toInt().coerceAtLeast(100)
-                  val ratio = outW.toFloat() / outH.toFloat()
-                  if (ratio < 0.42f || ratio > 2.4f) return null
-                  if (max(outW, outH) > 2200) {
-                      val s = 2200f / max(outW, outH)
-                      outW = (outW * s).toInt().coerceAtLeast(100); outH = (outH * s).toInt().coerceAtLeast(100)
+                  // Таблица гамма-кривой (0..255): 232+ -> 255, текст заметно темнее, синие печати остаются сочными
+                  val gammaLut = IntArray(256)
+                  for (i in 0..255) {
+                      val t = ((i - 15f) / 217f).coerceIn(0f, 1f)
+                      gammaLut[i] = (t.pow(1.50f) * 255f).toInt().coerceIn(0, 255)
                   }
+
                   return try {
-                      val dstBmp = Bitmap.createBitmap(outW, outH, Bitmap.Config.ARGB_8888)
-                      val canvas = Canvas(dstBmp); canvas.drawColor(Color.WHITE)
-                      val m = Matrix()
-                      val sp = floatArrayOf(q[0].x, q[0].y, q[1].x, q[1].y, q[2].x, q[2].y, q[3].x, q[3].y)
-                      val dp = floatArrayOf(0f, 0f, outW.toFloat(), 0f, outW.toFloat(), outH.toFloat(), 0f, outH.toFloat())
-                      if (!m.setPolyToPoly(sp, 0, dp, 0, 4)) { dstBmp.recycle(); return null }
-                      canvas.drawBitmap(src, m, Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
-                      dstBmp
-                  } catch (_: Exception) { null }
+                      val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+                      val rawRow = IntArray(w)
+                      // Скользящее окно из 3 нормализованных строк (R, G, B упакованы в Int) — ~60 КБ ОЗУ даже на 300 DPI!
+                      var rPrev = IntArray(w); var rCur = IntArray(w); var rNext = IntArray(w)
+                      val outRow = IntArray(w)
+
+                      fun flattenRow(y: Int, dst: IntArray) {
+                          src.getPixels(rawRow, 0, w, 0, y, w, 1)
+                          val fy = y.toFloat() * (bh - 1) / max(1, h - 1)
+                          val y0 = fy.toInt().coerceIn(0, bh - 1); val y1 = min(bh - 1, y0 + 1); val wy = fy - y0
+                          val ry0 = y0 * bw; val ry1 = y1 * bw
+                          for (x in 0 until w) {
+                              val fx = x.toFloat() * (bw - 1) / max(1, w - 1)
+                              val x0 = fx.toInt().coerceIn(0, bw - 1); val x1 = min(bw - 1, x0 + 1); val wx = fx - x0
+                              val w00 = (1f - wx) * (1f - wy); val w10 = wx * (1f - wy); val w01 = (1f - wx) * wy; val w11 = wx * wy
+                              val lrBg = bgR[ry0 + x0] * w00 + bgR[ry0 + x1] * w10 + bgR[ry1 + x0] * w01 + bgR[ry1 + x1] * w11
+                              val lgBg = bgG[ry0 + x0] * w00 + bgG[ry0 + x1] * w10 + bgG[ry1 + x0] * w01 + bgG[ry1 + x1] * w11
+                              val lbBg = bgB[ry0 + x0] * w00 + bgB[ry0 + x1] * w10 + bgB[ry1 + x0] * w01 + bgB[ry1 + x1] * w11
+                              val c = rawRow[x]
+                              val nr = gammaLut[(((c shr 16) and 0xFF) * 252f / lrBg).toInt().coerceIn(0, 255)]
+                              val ng = gammaLut[(((c shr 8) and 0xFF) * 252f / lgBg).toInt().coerceIn(0, 255)]
+                              val nb = gammaLut[((c and 0xFF) * 252f / lbBg).toInt().coerceIn(0, 255)]
+                              dst[x] = (nr shl 16) or (ng shl 8) or nb
+                          }
+                      }
+
+                      flattenRow(0, rPrev); flattenRow(0, rCur)
+                      if (h > 1) flattenRow(1, rNext) else flattenRow(0, rNext)
+
+                      val sharpAmt = if (isNearlyPureWhite) 0.45f else 0.65f
+                      for (y in 0 until h) {
+                          for (x in 0 until w) {
+                              val c = rCur[x]
+                              val cr = (c shr 16) and 0xFF; val cg = (c shr 8) and 0xFF; val cb = c and 0xFF
+                              val xm = if (x > 0) x - 1 else 0; val xp = if (x + 1 < w) x + 1 else w - 1
+                              val cL = rCur[xm]; val cR = rCur[xp]; val cU = rPrev[x]; val cD = rNext[x]
+                              val avgR = (((cL shr 16) and 0xFF) + ((cR shr 16) and 0xFF) + ((cU shr 16) and 0xFF) + ((cD shr 16) and 0xFF)) * 0.25f
+                              val avgG = (((cL shr 8) and 0xFF) + ((cR shr 8) and 0xFF) + ((cU shr 8) and 0xFF) + ((cD shr 8) and 0xFF)) * 0.25f
+                              val avgB = ((cL and 0xFF) + (cR and 0xFF) + (cU and 0xFF) + (cD and 0xFF)) * 0.25f
+                              val sr = (cr + sharpAmt * (cr - avgR)).toInt().coerceIn(0, 255)
+                              val sg = (cg + sharpAmt * (cg - avgG)).toInt().coerceIn(0, 255)
+                              val sb = (cb + sharpAmt * (cb - avgB)).toInt().coerceIn(0, 255)
+                              outRow[x] = (0xFF shl 24) or (sr shl 16) or (sg shl 8) or sb
+                          }
+                          out.setPixels(outRow, 0, w, 0, y, w, 1)
+                          val tmp = rPrev; rPrev = rCur; rCur = rNext; rNext = tmp
+                          val nextY = y + 2
+                          if (nextY < h) flattenRow(nextY, rNext) else System.arraycopy(rCur, 0, rNext, 0, w)
+                      }
+                      out
+                  } catch (_: OutOfMemoryError) { null }
               }
 
-              private fun enhancePaperSoftly(src: Bitmap): Bitmap? {
+              private fun boxBlur3(src: IntArray, w: Int, h: Int): IntArray {
+                  val dst = IntArray(w * h)
+                  for (y in 0 until h) {
+                      for (x in 0 until w) {
+                          var sum = 0; var cnt = 0
+                          for (dy in -1..1) {
+                              val ny = y + dy; if (ny !in 0 until h) continue
+                              for (dx in -1..1) {
+                                  val nx = x + dx; if (nx !in 0 until w) continue
+                                  sum += src[ny * w + nx]; cnt++
+                              }
+                          }
+                          dst[y * w + x] = sum / max(1, cnt)
+                      }
+                  }
+                  return dst
+              }
+
+              private fun enhanceSoftLevels(src: Bitmap): Bitmap? {
                   val w = src.width; val h = src.height
                   val sScale = min(1f, 200f / max(w, h))
                   val sw = max(16, (w * sScale).toInt()); val sh = max(16, (h * sScale).toInt())
@@ -537,7 +706,7 @@ jobs:
                   for (c in spx) { rH[(c shr 16) and 0xFF]++; gH[(c shr 8) and 0xFF]++; bH[c and 0xFF]++ }
                   val pR = pct(rH, spx.size, 0.85); val pG = pct(gH, spx.size, 0.85); val pB = pct(bH, spx.size, 0.85)
                   val avgP = (pR + pG + pB) / 3
-                  if ((avgP >= 235 && max(pR, max(pG, pB)) - min(pR, min(pG, pB)) <= 10) || avgP < 120) return null
+                  if ((avgP >= 238 && max(pR, max(pG, pB)) - min(pR, min(pG, pB)) <= 10) || avgP < 120) return null
                   val lr = lut(pR.coerceIn(130, 250)); val lg = lut(pG.coerceIn(130, 250)); val lb = lut(pB.coerceIn(130, 250))
                   return try {
                       val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888); val row = IntArray(w)
@@ -550,21 +719,118 @@ jobs:
                           out.setPixels(row, 0, w, 0, y, w, 1)
                       }
                       out
-                  } catch (_: Exception) { null }
+                  } catch (_: OutOfMemoryError) { null }
+              }
+
+              private fun detectSheetQuad(src: Bitmap): Array<Pt>? {
+                  val w = src.width; val h = src.height
+                  val scale = min(1f, 240f / max(w, h))
+                  val sw = max(24, (w * scale).toInt()); val sh = max(24, (h * scale).toInt())
+                  val small = Bitmap.createScaledBitmap(src, sw, sh, true)
+                  val total = sw * sh; val px = IntArray(total); small.getPixels(px, 0, sw, 0, 0, sw, sh)
+                  if (small !== src) small.recycle()
+                  val lum = IntArray(total); val sat = IntArray(total); val hist = IntArray(256)
+                  val borderLums = ArrayList<Int>(sw * 6 + sh * 6); var whiteB = 0
+                  for (y in 0 until sh) {
+                      val ro = y * sw
+                      for (x in 0 until sw) {
+                          val i = ro + x; val c = px[i]
+                          val r = (c shr 16) and 0xFF; val g = (c shr 8) and 0xFF; val b = c and 0xFF
+                          val l = (299 * r + 587 * g + 114 * b) / 1000
+                          val s = max(r, max(g, b)) - min(r, min(g, b))
+                          lum[i] = l; sat[i] = s; hist[l]++
+                          if (y < 3 || y >= sh - 3 || x < 3 || x >= sw - 3) { borderLums.add(l); if (l > 220 && s < 28) whiteB++ }
+                      }
+                  }
+                  if (borderLums.isEmpty() || whiteB.toFloat() / borderLums.size > 0.80f) return null
+                  var sumAll = 0.0; for (t in 0..255) sumAll += (t * hist[t]).toDouble()
+                  var sumB = 0.0; var wB = 0; var maxVar = -1.0; var otsu = 140
+                  for (t in 0..255) {
+                      wB += hist[t]; if (wB == 0) continue; val wF = total - wB; if (wF == 0) break
+                      sumB += (t * hist[t]).toDouble(); val mB = sumB / wB; val mF = (sumAll - sumB) / wF
+                      val v = wB.toDouble() * wF * (mB - mF) * (mB - mF); if (v > maxVar) { maxVar = v; otsu = t }
+                  }
+                  borderLums.sort(); val bgMed = borderLums[borderLums.size / 2]; val thresh = (otsu - 12).coerceIn(90, 210)
+                  val mask = BooleanArray(total) { i -> (lum[i] >= thresh && sat[i] <= 80) || (lum[i] >= bgMed + 35 && sat[i] <= 65) }
+                  val eroded = BooleanArray(total)
+                  for (y in 1 until sh - 1) for (x in 1 until sw - 1) {
+                      var all = true; for (dy in -1..1) { val ro = (y + dy) * sw; for (dx in -1..1) if (!mask[ro + x + dx]) { all = false; break }; if (!all) break }; eroded[y * sw + x] = all
+                  }
+                  val opened = BooleanArray(total)
+                  for (y in 1 until sh - 1) for (x in 1 until sw - 1) {
+                      var any = false; for (dy in -1..1) { val ro = (y + dy) * sw; for (dx in -1..1) if (eroded[ro + x + dx]) { any = true; break }; if (any) break }; opened[y * sw + x] = any
+                  }
+                  val visited = BooleanArray(total); val qx = IntArray(total); val qy = IntArray(total); val tmp = IntArray(total)
+                  var bestPts = IntArray(0); var bestSz = 0
+                  for (y in 0 until sh) for (x in 0 until sw) {
+                      val st = y * sw + x
+                      if (opened[st] && !visited[st]) {
+                          var hd = 0; var tl = 0; visited[st] = true; qx[tl] = x; qy[tl] = y; tmp[tl] = st; tl++
+                          while (hd < tl) {
+                              val cx = qx[hd]; val cy = qy[hd]; hd++
+                              if (cx + 1 < sw) { val ni = cy * sw + cx + 1; if (opened[ni] && !visited[ni]) { visited[ni] = true; qx[tl] = cx + 1; qy[tl] = cy; tmp[tl] = ni; tl++ } }
+                              if (cx - 1 >= 0) { val ni = cy * sw + cx - 1; if (opened[ni] && !visited[ni]) { visited[ni] = true; qx[tl] = cx - 1; qy[tl] = cy; tmp[tl] = ni; tl++ } }
+                              if (cy + 1 < sh) { val ni = (cy + 1) * sw + cx; if (opened[ni] && !visited[ni]) { visited[ni] = true; qx[tl] = cx; qy[tl] = cy + 1; tmp[tl] = ni; tl++ } }
+                              if (cy - 1 >= 0) { val ni = (cy - 1) * sw + cx; if (opened[ni] && !visited[ni]) { visited[ni] = true; qx[tl] = cx; qy[tl] = cy - 1; tmp[tl] = ni; tl++ } }
+                          }
+                          if (tl > bestSz) { bestSz = tl; bestPts = tmp.copyOf(tl) }
+                      }
+                  }
+                  if (bestSz < (0.14 * total).toInt()) return null
+                  val inBest = BooleanArray(total); for (i in bestPts) inBest[i] = true
+                  val boundary = ArrayList<Pt>(bestSz / 4)
+                  for (i in bestPts) {
+                      val bx = i % sw; val by = i / sw
+                      if (bx == 0 || bx == sw - 1 || by == 0 || by == sh - 1 || !inBest[i - 1] || !inBest[i + 1] || !inBest[i - sw] || !inBest[i + sw]) boundary.add(Pt(bx.toFloat(), by.toFloat()))
+                  }
+                  val hull = convexHull(boundary); if (hull.size < 4) return null
+                  var bestArea = Double.MAX_VALUE; var bestAng = 0.0
+                  for (deg in 0 until 90 step 3) {
+                      val rad = deg * PI / 180.0; val ca = cos(rad); val sa = sin(rad)
+                      var mnX = Double.MAX_VALUE; var mxX = -Double.MAX_VALUE; var mnY = Double.MAX_VALUE; var mxY = -Double.MAX_VALUE
+                      for (p in hull) { val rx = p.x * ca - p.y * sa; val ry = p.x * sa + p.y * ca; if (rx < mnX) mnX = rx; if (rx > mxX) mxX = rx; if (ry < mnY) mnY = ry; if (ry > mxY) mxY = ry }
+                      val a = (mxX - mnX) * (mxY - mnY); if (a < bestArea) { bestArea = a; bestAng = rad }
+                  }
+                  val ca = cos(bestAng); val sa = sin(bestAng)
+                  var tlP = hull[0]; var trP = hull[0]; var brP = hull[0]; var blP = hull[0]
+                  var minS = Double.MAX_VALUE; var maxS = -Double.MAX_VALUE; var minD = Double.MAX_VALUE; var maxD = -Double.MAX_VALUE
+                  for (p in hull) {
+                      val rx = p.x * ca - p.y * sa; val ry = p.x * sa + p.y * ca; val s = rx + ry; val d = rx - ry
+                      if (s < minS) { minS = s; tlP = p }; if (s > maxS) { maxS = s; brP = p }; if (d > maxD) { maxD = d; trP = p }; if (d < minD) { minD = d; blP = p }
+                  }
+                  val rawQ = listOf(Pt(tlP.x / scale, tlP.y / scale), Pt(trP.x / scale, trP.y / scale), Pt(brP.x / scale, brP.y / scale), Pt(blP.x / scale, blP.y / scale))
+                  val cx = rawQ.sumOf { it.x.toDouble() }.toFloat() / 4f; val cy = rawQ.sumOf { it.y.toDouble() }.toFloat() / 4f
+                  val cw = rawQ.sortedBy { atan2((it.y - cy).toDouble(), (it.x - cx).toDouble()) }
+                  var tlIdx = 0; var minSum = Float.MAX_VALUE; for (i in 0..3) { val sm = cw[i].x + cw[i].y; if (sm < minSum) { minSum = sm; tlIdx = i } }
+                  val ord = Array(4) { i -> val p = cw[(tlIdx + i) % 4]; Pt((cx + (p.x - cx) * 1.03f).coerceIn(0f, w - 1f), (cy + (p.y - cy) * 1.03f).coerceIn(0f, h - 1f)) }
+                  val area = polygonArea(ord); val imgArea = w.toDouble() * h.toDouble()
+                  if (area < 0.16 * imgArea || area > 0.94 * imgArea) return null
+                  val tW = dist(ord[0], ord[1]); val bW = dist(ord[3], ord[2]); val lH = dist(ord[0], ord[3]); val rH = dist(ord[1], ord[2])
+                  if (min(min(tW, bW), min(lH, rH)) < 0.22f * min(w, h) || max(tW, bW) / max(1f, min(tW, bW)) > 1.85f || max(lH, rH) / max(1f, min(lH, rH)) > 1.85f) return null
+                  return ord
+              }
+
+              private fun warpPerspective(src: Bitmap, q: Array<Pt>, maxDim: Float): Bitmap? {
+                  var outW = max(dist(q[0], q[1]), dist(q[3], q[2])).toInt().coerceAtLeast(100)
+                  var outH = max(dist(q[0], q[3]), dist(q[1], q[2])).toInt().coerceAtLeast(100)
+                  val ratio = outW.toFloat() / outH.toFloat(); if (ratio < 0.42f || ratio > 2.4f) return null
+                  if (max(outW, outH) > maxDim) { val s = maxDim / max(outW, outH); outW = (outW * s).toInt().coerceAtLeast(100); outH = (outH * s).toInt().coerceAtLeast(100) }
+                  return try {
+                      val dstBmp = Bitmap.createBitmap(outW, outH, Bitmap.Config.ARGB_8888)
+                      val canvas = Canvas(dstBmp); canvas.drawColor(Color.WHITE)
+                      val m = Matrix()
+                      val sp = floatArrayOf(q[0].x, q[0].y, q[1].x, q[1].y, q[2].x, q[2].y, q[3].x, q[3].y)
+                      val dp = floatArrayOf(0f, 0f, outW.toFloat(), 0f, outW.toFloat(), outH.toFloat(), 0f, outH.toFloat())
+                      if (!m.setPolyToPoly(sp, 0, dp, 0, 4)) { dstBmp.recycle(); return null }
+                      canvas.drawBitmap(src, m, Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG or Paint.DITHER_FLAG))
+                      dstBmp
+                  } catch (_: OutOfMemoryError) { null }
               }
 
               private fun pct(hist: IntArray, total: Int, p: Double): Int {
-                  val t = (total * p).toInt(); var acc = 0
-                  for (i in 0..255) { acc += hist[i]; if (acc >= t) return i }
-                  return 255
+                  val t = (total * p).toInt(); var acc = 0; for (i in 0..255) { acc += hist[i]; if (acc >= t) return i }; return 255
               }
-
-              private fun lut(whitePt: Int): IntArray {
-                  val a = IntArray(256); val s = 246f / whitePt.toFloat()
-                  for (i in 0..255) a[i] = (((i * s - 18f) * 255f) / 237f).toInt().coerceIn(0, 255)
-                  return a
-              }
-
+              private fun lut(whitePt: Int): IntArray = IntArray(256) { i -> (((i * (248f / whitePt) - 18f) * 255f) / 237f).toInt().coerceIn(0, 255) }
               private fun convexHull(points: List<Pt>): List<Pt> {
                   if (points.size <= 3) return points
                   val sorted = points.sortedWith(compareBy({ it.x }, { it.y }))
@@ -573,27 +839,22 @@ jobs:
                   for (i in sorted.indices.reversed()) { val p = sorted[i]; while (hi.size >= 2 && cross(hi[hi.size - 2], hi[hi.size - 1], p) <= 0f) hi.removeAt(hi.size - 1); hi.add(p) }
                   lo.removeAt(lo.size - 1); hi.removeAt(hi.size - 1); lo.addAll(hi); return lo
               }
-
               private fun cross(o: Pt, a: Pt, b: Pt): Float = (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x)
               private fun dist(a: Pt, b: Pt): Float = hypot((a.x - b.x).toDouble(), (a.y - b.y).toDouble()).toFloat()
-              private fun polygonArea(q: Array<Pt>): Double {
-                  var s = 0.0
-                  for (i in 0..3) { val j = (i + 1) % 4; s += (q[i].x * q[j].y - q[j].x * q[i].y).toDouble() }
-                  return abs(s) * 0.5
-              }
+              private fun polygonArea(q: Array<Pt>): Double { var s = 0.0; for (i in 0..3) { val j = (i + 1) % 4; s += (q[i].x * q[j].y - q[j].x * q[i].y).toDouble() }; return abs(s) * 0.5 }
           }
-          EOF_14
-          cat << 'EOF_15' > app/src/main/java/ru/telecom/bsscanner/WaybillParser.kt
+          EOF_26
+          cat << 'EOF_27' > app/src/main/java/ru/telecom/bsscanner/WaybillParser.kt
           package ru.telecom.bsscanner
 
           import java.util.Locale
 
           enum class DocCategory(val title: String, val folderName: String, val badgeColorHex: String) {
-              RECEIVE_M15("ПОЛУЧЕНИЕ (М-15)", "Получение", "#1B873F"),
+              RECEIVE_M15("ПОЛУЧЕНИЕ (М-15)", "Получение", "#16A34A"),
               RETURN_NEW_M15("ВОЗВРАТ ЦЕЛОГО (М-15)", "Возврат_целого", "#0284C7"),
               RETURN_BROKEN_M15("ВОЗВРАТ БИТОГО/БУ (М-15)", "Возврат_БУ", "#D97706"),
               RETURN_M35("СДАЧА / ДЕМОНТАЖ (М-35)", "Сдача_М35", "#DC2626"),
-              UNKNOWN("НЕ РАСПОЗНАНО", "_Нераспознанное", "#6B7280")
+              UNKNOWN("НЕ РАСПОЗНАНО", "_Нераспознанное", "#64748B")
           }
 
           data class WaybillResult(
@@ -666,11 +927,9 @@ jobs:
                   val hwBs = extractHandwrittenBs(topMarginText)
 
                   var sppElement = "—"; var rootFolder = "_Нераспознанное"
-                  if (sppTok != null && sppTok != "9999") {
-                      val d = sppTok.trimStart('0').padStart(4, '0'); sppElement = "СПП .$d"; rootFolder = "БС_RO$d"
-                  } else if (siteWord != null) {
-                      val d = siteWord.trimStart('0').padStart(4, '0'); sppElement = "Сайт RO$d"; rootFolder = "БС_RO$d"
-                  } else if (directRo != null) {
+                  if (sppTok != null && sppTok != "9999") { val d = sppTok.trimStart('0').padStart(4, '0'); sppElement = "СПП .$d"; rootFolder = "БС_RO$d" }
+                  else if (siteWord != null) { val d = siteWord.trimStart('0').padStart(4, '0'); sppElement = "Сайт RO$d"; rootFolder = "БС_RO$d" }
+                  else if (directRo != null) {
                       val r = translit(directRo.groupValues[1]); val d = directRo.groupValues[2].trimStart('0').padStart(4, '0')
                       if (d != "2400" && d != "2610" && d != "9999") { sppElement = "Сайт $r$d"; rootFolder = "БС_${r}$d" }
                   }
@@ -712,8 +971,8 @@ jobs:
 
               private fun translit(c: String): String = c.replace('Р','R').replace('О','O').replace('0','O').replace('К','K').replace('М','M').replace('С','C').replace('В','B').replace('А','A')
           }
-          EOF_15
-          cat << 'EOF_16' > app/src/main/java/ru/telecom/bsscanner/OcrEngine.kt
+          EOF_27
+          cat << 'EOF_28' > app/src/main/java/ru/telecom/bsscanner/OcrEngine.kt
           package ru.telecom.bsscanner
 
           import android.graphics.Bitmap
@@ -726,17 +985,25 @@ jobs:
           import kotlinx.coroutines.suspendCancellableCoroutine
           import kotlinx.coroutines.withContext
           import kotlin.coroutines.resume
+          import kotlin.math.max
+          import kotlin.math.min
 
           data class OcrPageOutput(val fullText: String, val topMarginText: String, val bestAngle: Float = 0f, val croppedJpgPath: String? = null)
 
           object OcrEngine {
               suspend fun recognizeBitmapWithAutoRotate(bitmap: Bitmap): OcrPageOutput = withContext(Dispatchers.IO) {
+                  // Для скорости OCR прогоняем уменьшенную копию (max 1800px), а в PDF идёт полный 300 DPI оригинал!
+                  val ocrBmp = if (max(bitmap.width, bitmap.height) > 1800) {
+                      val s = 1800f / max(bitmap.width, bitmap.height).toFloat()
+                      Bitmap.createScaledBitmap(bitmap, max(1, (bitmap.width * s).toInt()), max(1, (bitmap.height * s).toInt()), true)
+                  } else bitmap
+
                   val angles = listOf(0f, 270f, 90f, 180f)
                   var bestScore = -1
                   var bestOutput = OcrPageOutput("", "", 0f)
                   for (angle in angles) {
-                      val targetBmp = if (angle == 0f) bitmap else Bitmap.createBitmap(
-                          bitmap, 0, 0, bitmap.width, bitmap.height, Matrix().apply { postRotate(angle) }, true
+                      val targetBmp = if (angle == 0f) ocrBmp else Bitmap.createBitmap(
+                          ocrBmp, 0, 0, ocrBmp.width, ocrBmp.height, Matrix().apply { postRotate(angle) }, true
                       )
                       val vt = runMlKit(targetBmp)
                       if (vt != null) {
@@ -746,6 +1013,7 @@ jobs:
                       if (angle != 0f) targetBmp.recycle()
                       if (bestScore >= 24) break
                   }
+                  if (ocrBmp !== bitmap) ocrBmp.recycle()
                   bestOutput
               }
 
@@ -757,8 +1025,7 @@ jobs:
                   if (u.contains("30.10.97") || u.contains("7743895280") || u.contains("7707049388")) score += 8
                   if (u.contains(".61.") || u.contains("NON-SITE") || u.contains("24002") || u.contains("221142")) score += 6
                   if (Regex("\\b2610[\\s.][A-Z0-9]{3,5}\\b").containsMatchIn(u) || u.contains("1012")) score += 4
-                  var horiz = 0
-                  for (b in vt.textBlocks) { val box = b.boundingBox ?: continue; if (box.width() > box.height() * 1.3) horiz++ }
+                  var horiz = 0; for (b in vt.textBlocks) { val box = b.boundingBox ?: continue; if (box.width() > box.height() * 1.3) horiz++ }
                   if (horiz >= 5) score += 4
                   return score
               }
@@ -772,12 +1039,11 @@ jobs:
 
               private suspend fun runMlKit(b: Bitmap): Text? = suspendCancellableCoroutine { cont ->
                   TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS).process(InputImage.fromBitmap(b, 0))
-                      .addOnSuccessListener { cont.resume(it) }
-                      .addOnFailureListener { cont.resume(null) }
+                      .addOnSuccessListener { cont.resume(it) }.addOnFailureListener { cont.resume(null) }
               }
           }
-          EOF_16
-          cat << 'EOF_17' > app/src/main/java/ru/telecom/bsscanner/FolderOrganizer.kt
+          EOF_28
+          cat << 'EOF_29' > app/src/main/java/ru/telecom/bsscanner/FolderOrganizer.kt
           package ru.telecom.bsscanner
 
           import android.content.ContentValues
@@ -799,36 +1065,29 @@ jobs:
                   sourcePdfFile.copyTo(localFile, overwrite = true)
                   val localUri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", localFile).toString()
                   val targetSubRel = if (result.rootFolder == "_Нераспознанное") "$cleanBase/_Нераспознанное" else "$cleanBase/${result.rootFolder}/${result.category.folderName}"
-
                   return try {
                       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) saveViaMediaStore(context, cleanBase, targetSubRel, finalFileName, localFile, localUri, result)
                       else saveViaLegacyFile(context, cleanBase, targetSubRel, finalFileName, localFile, result)
-                  } catch (e: Exception) {
-                      SaveOutcome("Память программы/${result.rootFolder}/${localFile.name}", localUri, localFile.absolutePath, false, "Ошибка: ${e.message}")
-                  }
+                  } catch (e: Exception) { SaveOutcome("Память программы/${result.rootFolder}/${localFile.name}", localUri, localFile.absolutePath, false, "Ошибка: ${e.message}") }
               }
 
               @androidx.annotation.RequiresApi(Build.VERSION_CODES.Q)
               private fun saveViaMediaStore(context: Context, cleanBase: String, targetSubRel: String, fileName: String, sourceFile: File, fallbackUri: String, result: WaybillResult): SaveOutcome {
                   val resolver = context.contentResolver
                   val relSlash = "${Environment.DIRECTORY_DOWNLOADS}/$targetSubRel/"
-                  val relNoSlash = relSlash.trimEnd('/')
                   val safeDoc = result.docNumber.replace(Regex("[^0-9A-Za-zА-Яа-я-]"), "")
-                  val isDup = if (result.rootFolder != "_Нераспознанное" && safeDoc.length >= 5) checkExists(resolver, relNoSlash, relSlash, fileName, "_${safeDoc}_")
-                              else checkExists(resolver, relNoSlash, relSlash, fileName, null)
-
+                  val isDup = if (result.rootFolder != "_Нераспознанное" && safeDoc.length >= 5) checkExists(resolver, relSlash.trimEnd('/'), relSlash, fileName, "_${safeDoc}_")
+                              else checkExists(resolver, relSlash.trimEnd('/'), relSlash, fileName, null)
                   val actualSubRel = if (isDup) "$cleanBase/_Дубляжи" else targetSubRel
                   val actualRelSlash = "${Environment.DIRECTORY_DOWNLOADS}/$actualSubRel/"
                   val actualName = if (isDup) makeUniqueDup(resolver, actualRelSlash.trimEnd('/'), actualRelSlash, fileName) else fileName
-
                   val values = ContentValues().apply {
                       put(MediaStore.MediaColumns.DISPLAY_NAME, actualName)
                       put(MediaStore.MediaColumns.MIME_TYPE, "application/pdf")
                       put(MediaStore.MediaColumns.RELATIVE_PATH, actualRelSlash)
                       put(MediaStore.MediaColumns.IS_PENDING, 1)
                   }
-                  val targetUri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
-                      ?: return SaveOutcome("", fallbackUri, sourceFile.absolutePath, isDup, "Не удалось создать файл в Download")
+                  val targetUri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: return SaveOutcome("", fallbackUri, sourceFile.absolutePath, isDup, "Не удалось создать файл в Download")
                   resolver.openOutputStream(targetUri, "w")?.use { out -> sourceFile.inputStream().use { it.copyTo(out) } }
                   resolver.update(targetUri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
                   return SaveOutcome("Download/$actualSubRel/$actualName", targetUri.toString(), sourceFile.absolutePath, isDup)
@@ -837,10 +1096,7 @@ jobs:
               @androidx.annotation.RequiresApi(Build.VERSION_CODES.Q)
               private fun checkExists(resolver: android.content.ContentResolver, relNoSlash: String, relSlash: String, exactName: String, docPat: String?): Boolean {
                   resolver.query(MediaStore.Downloads.EXTERNAL_CONTENT_URI, arrayOf(MediaStore.MediaColumns.DISPLAY_NAME), "${MediaStore.MediaColumns.RELATIVE_PATH} = ? OR ${MediaStore.MediaColumns.RELATIVE_PATH} = ?", arrayOf(relNoSlash, relSlash), null)?.use { c ->
-                      while (c.moveToNext()) {
-                          val ex = c.getString(0) ?: continue
-                          if (ex.equals(exactName, true) || (docPat != null && ex.contains(docPat))) return true
-                      }
+                      while (c.moveToNext()) { val ex = c.getString(0) ?: continue; if (ex.equals(exactName, true) || (docPat != null && ex.contains(docPat))) return true }
                   }
                   return false
               }
@@ -865,8 +1121,8 @@ jobs:
                   return SaveOutcome("Download/$actualSubRel/${targetFile.name}", FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", sourceFile).toString(), sourceFile.absolutePath, isDup)
               }
           }
-          EOF_17
-          cat << 'EOF_18' > app/src/main/java/ru/telecom/bsscanner/AppUpdater.kt
+          EOF_29
+          cat << 'EOF_30' > app/src/main/java/ru/telecom/bsscanner/AppUpdater.kt
           package ru.telecom.bsscanner
 
           import android.app.Activity
@@ -909,19 +1165,13 @@ jobs:
                           val remoteCode = Regex("\\d+").find(tag)?.value?.toLongOrNull() ?: 0L
                           val assets = json.optJSONArray("assets") ?: return@withContext null
                           var apkUrl = ""
-                          for (i in 0 until assets.length()) {
-                              val a = assets.getJSONObject(i)
-                              if (a.optString("name", "").endsWith(".apk", true)) { apkUrl = a.optString("browser_download_url", ""); break }
-                          }
+                          for (i in 0 until assets.length()) { val a = assets.getJSONObject(i); if (a.optString("name", "").endsWith(".apk", true)) { apkUrl = a.optString("browser_download_url", ""); break } }
                           if (apkUrl.isNotEmpty()) Triple(remoteCode, tag, apkUrl) else null
                       } catch (_: Exception) { null } finally { conn?.disconnect() }
                   }
                   if (info == null) { onStatus("Нет связи с GitHub или релиз ещё не опубликован"); return }
                   val (remoteCode, tag, apkUrl) = info
-                  if (remoteCode <= current) {
-                      Toast.makeText(context, "У вас актуальная версия (v$current)", Toast.LENGTH_SHORT).show()
-                      onStatus("Актуальная версия: v$current"); return
-                  }
+                  if (remoteCode <= current) { Toast.makeText(context, "У вас актуальная версия (v$current)", Toast.LENGTH_SHORT).show(); onStatus("Актуальная версия: v$current"); return }
                   AlertDialog.Builder(context).setTitle("Доступно обновление $tag")
                       .setMessage("Текущая версия: v$current\nНовая версия: $tag\nСкачать и установить поверх текущей?")
                       .setPositiveButton("Обновить") { _, _ -> downloadAndInstall(context, apkUrl, onStatus) }
@@ -931,8 +1181,7 @@ jobs:
               private fun downloadAndInstall(context: Context, apkUrl: String, onStatus: (String) -> Unit) {
                   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !context.packageManager.canRequestPackageInstalls()) {
                       Toast.makeText(context, "Разрешите установку и нажмите «Обновить» ещё раз", Toast.LENGTH_LONG).show()
-                      context.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}")))
-                      return
+                      context.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}"))); return
                   }
                   onStatus("Скачивание обновления...")
                   Thread {
@@ -943,19 +1192,14 @@ jobs:
                           if (conn.responseCode !in 200..299) throw RuntimeException("HTTP ${conn.responseCode}")
                           conn.inputStream.use { inp -> apkFile.outputStream().use { out -> inp.copyTo(out) } }
                           val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", apkFile)
-                          val intent = Intent(Intent.ACTION_VIEW).apply {
-                              setDataAndType(uri, "application/vnd.android.package-archive")
-                              addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-                          }
+                          val intent = Intent(Intent.ACTION_VIEW).apply { setDataAndType(uri, "application/vnd.android.package-archive"); addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK) }
                           (context as? Activity)?.runOnUiThread { context.startActivity(intent) } ?: context.startActivity(intent)
-                      } catch (e: Exception) {
-                          (context as? Activity)?.runOnUiThread { onStatus("Ошибка загрузки: ${e.message}") }
-                      } finally { conn?.disconnect() }
+                      } catch (e: Exception) { (context as? Activity)?.runOnUiThread { onStatus("Ошибка загрузки: ${e.message}") } } finally { conn?.disconnect() }
                   }.start()
               }
           }
-          EOF_18
-          cat << 'EOF_19' > app/src/main/java/ru/telecom/bsscanner/PdfBatchProcessor.kt
+          EOF_30
+          cat << 'EOF_31' > app/src/main/java/ru/telecom/bsscanner/PdfBatchProcessor.kt
           package ru.telecom.bsscanner
 
           import android.content.Context
@@ -965,8 +1209,6 @@ jobs:
           import android.graphics.Color
           import android.graphics.ImageDecoder
           import android.graphics.Matrix
-          import android.graphics.Rect
-          import android.graphics.pdf.PdfDocument
           import android.graphics.pdf.PdfRenderer
           import android.net.Uri
           import android.os.Build
@@ -976,6 +1218,10 @@ jobs:
           import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
           import com.tom_roush.pdfbox.multipdf.Splitter
           import com.tom_roush.pdfbox.pdmodel.PDDocument
+          import com.tom_roush.pdfbox.pdmodel.PDPage
+          import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
+          import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
+          import com.tom_roush.pdfbox.pdmodel.graphics.image.JPEGFactory
           import com.tom_roush.pdfbox.text.PDFTextStripper
           import kotlinx.coroutines.Dispatchers
           import kotlinx.coroutines.withContext
@@ -991,27 +1237,30 @@ jobs:
 
               suspend fun convertImagesToPdfAndProcess(
                   context: Context, imageFiles: List<File>, baseFolderName: String,
-                  splitMultiDoc: Boolean, autoCrop: Boolean,
+                  splitMultiDoc: Boolean, autoCrop: Boolean, maxQuality: Boolean,
                   onProgressText: suspend (String) -> Unit, onSubDocProcessed: suspend (WaybillResult) -> Unit
               ) = withContext(Dispatchers.IO) {
                   if (imageFiles.isEmpty()) return@withContext
                   val uprightFiles = mutableListOf<File>()
                   val pageOutputs = mutableListOf<OcrPageOutput>()
                   val stamp = System.currentTimeMillis() % 100000
+                  val maxSide = if (maxQuality) 3508 else 2480
+                  val jpgQ = if (maxQuality) 96 else 90
                   try {
                       for ((idx, imgFile) in imageFiles.withIndex()) {
-                          onProgressText("Обрезка и анализ фото ${idx + 1} из ${imageFiles.size}...")
-                          val rawBmp = loadNormalizedBitmap(imgFile) ?: continue
-                          val cropRes = DocumentCropper.cropAndEnhance(rawBmp, allowWarp = autoCrop)
+                          onProgressText("HD-обработка фото ${idx + 1} из ${imageFiles.size}...")
+                          val rawBmp = loadNormalizedBitmap(imgFile, maxSide) ?: continue
+                          val cropRes = DocumentCropper.cropAndEnhance(rawBmp, allowWarp = autoCrop, maxQuality = maxQuality)
                           val cleanBmp = cropRes.bitmap
                           if (cleanBmp !== rawBmp) rawBmp.recycle()
+
                           val ocr = OcrEngine.recognizeBitmapWithAutoRotate(cleanBmp)
                           val upright = if (ocr.bestAngle == 0f) cleanBmp else {
                               val r = Bitmap.createBitmap(cleanBmp, 0, 0, cleanBmp.width, cleanBmp.height, Matrix().apply { postRotate(ocr.bestAngle) }, true)
                               cleanBmp.recycle(); r
                           }
                           val saved = File(context.cacheDir, "up_${System.nanoTime()}.jpg")
-                          saved.outputStream().use { upright.compress(Bitmap.CompressFormat.JPEG, 90, it) }
+                          saved.outputStream().use { upright.compress(Bitmap.CompressFormat.JPEG, jpgQ, it) }
                           upright.recycle(); uprightFiles.add(saved); pageOutputs.add(ocr.copy(croppedJpgPath = saved.absolutePath))
                       }
                       if (uprightFiles.isEmpty()) return@withContext
@@ -1022,7 +1271,8 @@ jobs:
                           var parsed = WaybillParser.parseText("Скан_${stamp}_${startIdx + 1}.pdf", label, combinedText, pageOutputs[startIdx].topMarginText)
                           val outPdf = File(context.cacheDir, "out_${System.nanoTime()}.pdf")
                           try {
-                              writeJpgsToPdf((startIdx..endIdx).map { uprightFiles[it].absolutePath }, outPdf)
+                              // Встраиваем готовый 96% JPEG напрямую в PDFBox (БЕЗ двойного пересжатия!) на стандартный лист A4 (300 DPI)
+                              writeJpgsLosslessToPdfA4((startIdx..endIdx).map { uprightFiles[it].absolutePath }, outPdf)
                               val out = FolderOrganizer.savePdfToDownloads(context, baseFolderName, outPdf, parsed)
                               parsed = parsed.copy(savedRelativePath = out.relativePath, savedUriString = out.uriString, localFilePath = out.localPath, isDuplicate = out.isDuplicate, saveError = out.error)
                           } finally { outPdf.delete() }
@@ -1031,23 +1281,27 @@ jobs:
                   } finally { uprightFiles.forEach { it.delete() } }
               }
 
-              private fun writeJpgsToPdf(jpgPaths: List<String>, outPdf: File) {
-                  val pdfDoc = PdfDocument()
-                  try {
-                      for ((pi, path) in jpgPaths.withIndex()) {
-                          val bmp = BitmapFactory.decodeFile(path) ?: continue
-                          val landscape = bmp.width > bmp.height
-                          val pw = if (landscape) 1754 else 1240; val ph = if (landscape) 1240 else 1754
-                          val page = pdfDoc.startPage(PdfDocument.PageInfo.Builder(pw, ph, pi + 1).create())
-                          page.canvas.drawColor(Color.WHITE)
-                          val pad = 16f
-                          val scale = minOf((pw - pad * 2) / bmp.width, (ph - pad * 2) / bmp.height)
-                          val dw = (bmp.width * scale).toInt(); val dh = (bmp.height * scale).toInt()
-                          page.canvas.drawBitmap(bmp, null, Rect((pw - dw) / 2, (ph - dh) / 2, (pw + dw) / 2, (ph + dh) / 2), null)
-                          pdfDoc.finishPage(page); bmp.recycle()
+              private fun writeJpgsLosslessToPdfA4(jpgPaths: List<String>, outPdf: File) {
+                  PDDocument().use { pdDoc ->
+                      for (path in jpgPaths) {
+                          val f = File(path); if (!f.exists()) continue
+                          val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                          BitmapFactory.decodeFile(path, opts)
+                          val w = opts.outWidth; val h = opts.outHeight
+                          if (w <= 0 || h <= 0) continue
+                          val pageRect = if (w > h) PDRectangle(PDRectangle.A4.height, PDRectangle.A4.width) else PDRectangle.A4
+                          val page = PDPage(pageRect)
+                          pdDoc.addPage(page)
+                          val pdImg = f.inputStream().use { JPEGFactory.createFromStream(pdDoc, it) }
+                          PDPageContentStream(pdDoc, page).use { cs ->
+                              val pad = 10f
+                              val scale = minOf((pageRect.width - pad * 2f) / w.toFloat(), (pageRect.height - pad * 2f) / h.toFloat())
+                              val dw = w * scale; val dh = h * scale
+                              cs.drawImage(pdImg, (pageRect.width - dw) / 2f, (pageRect.height - dh) / 2f, dw, dh)
+                          }
                       }
-                      outPdf.outputStream().use { pdfDoc.writeTo(it) }
-                  } finally { pdfDoc.close() }
+                      pdDoc.save(outPdf)
+                  }
               }
 
               private fun buildGroups(pageOutputs: List<OcrPageOutput>, splitMultiDoc: Boolean): List<Pair<Int, Int>> {
@@ -1058,14 +1312,13 @@ jobs:
                   for (i in 1 until n) {
                       val pDoc = WaybillParser.extractDocNumberQuick(pageOutputs[i].fullText)
                       val newByNum = pDoc != null && curDoc != null && pDoc != curDoc
-                      if (WaybillParser.isNewDocumentHeader(pageOutputs[i].fullText) || newByNum) {
-                          groups.add(start to (i - 1)); start = i; curDoc = pDoc
-                      } else if (curDoc == null && pDoc != null) curDoc = pDoc
+                      if (WaybillParser.isNewDocumentHeader(pageOutputs[i].fullText) || newByNum) { groups.add(start to (i - 1)); start = i; curDoc = pDoc }
+                      else if (curDoc == null && pDoc != null) curDoc = pDoc
                   }
                   groups.add(start to (n - 1)); return groups
               }
 
-              private fun loadNormalizedBitmap(file: File): Bitmap? {
+              private fun loadNormalizedBitmap(file: File, maxSide: Int): Bitmap? {
                   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                       try {
                           val src = ImageDecoder.createSource(file)
@@ -1073,28 +1326,33 @@ jobs:
                               decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
                               decoder.isMutableRequired = true
                               val ms = max(info.size.width, info.size.height)
-                              if (ms > 2200) {
-                                  val f = 2200f / ms
+                              if (ms > maxSide) {
+                                  val f = maxSide.toFloat() / ms
                                   decoder.setTargetSize((info.size.width * f).toInt().coerceAtLeast(1), (info.size.height * f).toInt().coerceAtLeast(1))
                               }
                           }
+                      } catch (_: OutOfMemoryError) {
+                          if (maxSide > 2480) return loadNormalizedBitmap(file, 2480)
                       } catch (_: Exception) {}
                   }
-                  val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-                  BitmapFactory.decodeFile(file.absolutePath, opts)
-                  var sample = 1; while (opts.outWidth / sample > 2200 || opts.outHeight / sample > 2200) sample *= 2
-                  val raw = BitmapFactory.decodeFile(file.absolutePath, BitmapFactory.Options().apply { inSampleSize = sample }) ?: return null
-                  val exif = try { ExifInterface(file.absolutePath) } catch (_: Exception) { null }
-                  val deg = when (exif?.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)) {
-                      ExifInterface.ORIENTATION_ROTATE_90 -> 90f; ExifInterface.ORIENTATION_ROTATE_180 -> 180f; ExifInterface.ORIENTATION_ROTATE_270 -> 270f; else -> 0f
+                  return try {
+                      val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                      BitmapFactory.decodeFile(file.absolutePath, opts)
+                      var sample = 1; while (opts.outWidth / sample > maxSide || opts.outHeight / sample > maxSide) sample *= 2
+                      val raw = BitmapFactory.decodeFile(file.absolutePath, BitmapFactory.Options().apply { inSampleSize = sample }) ?: return null
+                      val exif = try { ExifInterface(file.absolutePath) } catch (_: Exception) { null }
+                      val deg = when (exif?.getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)) {
+                          ExifInterface.ORIENTATION_ROTATE_90 -> 90f; ExifInterface.ORIENTATION_ROTATE_180 -> 180f; ExifInterface.ORIENTATION_ROTATE_270 -> 270f; else -> 0f
+                      }
+                      if (deg == 0f) raw else Bitmap.createBitmap(raw, 0, 0, raw.width, raw.height, Matrix().apply { postRotate(deg) }, true).also { raw.recycle() }
+                  } catch (_: OutOfMemoryError) {
+                      if (maxSide > 2480) loadNormalizedBitmap(file, 2480) else null
                   }
-                  if (deg == 0f) return raw
-                  val rot = Bitmap.createBitmap(raw, 0, 0, raw.width, raw.height, Matrix().apply { postRotate(deg) }, true)
-                  raw.recycle(); return rot
               }
 
               suspend fun processSingleUri(
-                  context: Context, uri: Uri, baseFolderName: String, splitMultiDocPdf: Boolean, autoCrop: Boolean,
+                  context: Context, uri: Uri, baseFolderName: String,
+                  splitMultiDocPdf: Boolean, autoCrop: Boolean, maxQuality: Boolean,
                   onProgressText: suspend (String) -> Unit, onSubDocProcessed: suspend (WaybillResult) -> Unit
               ) = withContext(Dispatchers.IO) {
                   val mime = context.contentResolver.getType(uri) ?: ""
@@ -1103,20 +1361,18 @@ jobs:
                   try {
                       context.contentResolver.openInputStream(uri)?.use { inp -> tempInput.outputStream().use { out -> inp.copyTo(out) } }
                       if (!tempInput.exists() || tempInput.length() == 0L) return@withContext
-                      val header = ByteArray(4)
-                      tempInput.inputStream().use { it.read(header) }
+                      val header = ByteArray(4); tempInput.inputStream().use { it.read(header) }
                       val isPdf = header[0] == '%'.code.toByte() && header[1] == 'P'.code.toByte() && header[2] == 'D'.code.toByte() && header[3] == 'F'.code.toByte()
                       val isZip = header[0] == 0x50.toByte() && header[1] == 0x4B.toByte() && header[2] == 0x03.toByte() && header[3] == 0x04.toByte()
-
                       when {
                           isPdf || mime == "application/pdf" || sourceName.endsWith(".pdf", true) ->
-                              processPdfFile(context, tempInput, sourceName, baseFolderName, splitMultiDocPdf, autoCrop, onProgressText, onSubDocProcessed)
+                              processPdfFile(context, tempInput, sourceName, baseFolderName, splitMultiDocPdf, autoCrop, maxQuality, onProgressText, onSubDocProcessed)
                           isZip || zipExtRegex.matches(sourceName) ->
-                              processArchiveFile(context, tempInput, sourceName, baseFolderName, splitMultiDocPdf, autoCrop, onProgressText, onSubDocProcessed)
+                              processArchiveFile(context, tempInput, sourceName, baseFolderName, splitMultiDocPdf, autoCrop, maxQuality, onProgressText, onSubDocProcessed)
                           mime.startsWith("image/") || imgExtRegex.matches(sourceName) ->
-                              convertImagesToPdfAndProcess(context, listOf(tempInput), baseFolderName, splitMultiDocPdf, autoCrop, onProgressText, onSubDocProcessed)
+                              convertImagesToPdfAndProcess(context, listOf(tempInput), baseFolderName, splitMultiDocPdf, autoCrop, maxQuality, onProgressText, onSubDocProcessed)
                           else ->
-                              convertImagesToPdfAndProcess(context, listOf(tempInput), baseFolderName, splitMultiDocPdf, autoCrop, onProgressText, onSubDocProcessed)
+                              convertImagesToPdfAndProcess(context, listOf(tempInput), baseFolderName, splitMultiDocPdf, autoCrop, maxQuality, onProgressText, onSubDocProcessed)
                       }
                   } catch (e: Exception) {
                       onSubDocProcessed(WaybillResult(sourceName, "—", "_Нераспознанное", "—", DocCategory.UNKNOWN, "—", "—", "—", "—", "—", "—", saveError = "Ошибка формата: ${e.message}"))
@@ -1125,12 +1381,11 @@ jobs:
 
               private suspend fun processArchiveFile(
                   context: Context, archiveFile: File, sourceName: String, baseFolderName: String,
-                  splitMultiDocPdf: Boolean, autoCrop: Boolean,
+                  splitMultiDocPdf: Boolean, autoCrop: Boolean, maxQuality: Boolean,
                   onProgressText: suspend (String) -> Unit, onSubDocProcessed: suspend (WaybillResult) -> Unit
               ) {
                   val unpackDir = File(context.cacheDir, "arc_${System.nanoTime()}").apply { mkdirs() }
-                  val extractedImgs = mutableListOf<Pair<String, File>>()
-                  val extractedPdfs = mutableListOf<Pair<String, File>>()
+                  val extractedImgs = mutableListOf<Pair<String, File>>(); val extractedPdfs = mutableListOf<Pair<String, File>>()
                   try {
                       onProgressText("Распаковка $sourceName...")
                       val buf = ByteArray(8192); var count = 0
@@ -1143,9 +1398,7 @@ jobs:
                                   if (isImg || isPdf) {
                                       val outF = File(unpackDir, "${count}_${en.replace(Regex("[^A-Za-z0-9._-]"), "_")}")
                                       var written = 0L
-                                      outF.outputStream().use { out ->
-                                          while (written < 50_000_000L) { val n = zis.read(buf); if (n <= 0) break; out.write(buf, 0, n); written += n }
-                                      }
+                                      outF.outputStream().use { out -> while (written < 50_000_000L) { val n = zis.read(buf); if (n <= 0) break; out.write(buf, 0, n); written += n } }
                                       if (written > 0L) { if (isPdf) extractedPdfs.add(en to outF) else extractedImgs.add(en to outF); count++ } else outF.delete()
                                   }
                               }
@@ -1153,21 +1406,19 @@ jobs:
                           }
                       }
                       val natCmp = compareBy<Pair<String, File>>({ Regex("\\d+").findAll(it.first).lastOrNull()?.value?.toIntOrNull() ?: 0 }, { it.first })
-                      extractedPdfs.sortedWith(natCmp).forEach { (n, f) ->
-                          processPdfFile(context, f, n, baseFolderName, splitMultiDocPdf, autoCrop, onProgressText, onSubDocProcessed)
-                      }
-                      if (extractedImgs.isNotEmpty()) {
-                          convertImagesToPdfAndProcess(context, extractedImgs.sortedWith(natCmp).map { it.second }, baseFolderName, splitMultiDocPdf, autoCrop, onProgressText, onSubDocProcessed)
-                      }
+                      extractedPdfs.sortedWith(natCmp).forEach { (n, f) -> processPdfFile(context, f, n, baseFolderName, splitMultiDocPdf, autoCrop, maxQuality, onProgressText, onSubDocProcessed) }
+                      if (extractedImgs.isNotEmpty()) convertImagesToPdfAndProcess(context, extractedImgs.sortedWith(natCmp).map { it.second }, baseFolderName, splitMultiDocPdf, autoCrop, maxQuality, onProgressText, onSubDocProcessed)
                   } finally { unpackDir.deleteRecursively() }
               }
 
               private suspend fun processPdfFile(
                   context: Context, pdfFile: File, sourceName: String, baseFolderName: String,
-                  splitMultiDocPdf: Boolean, autoCrop: Boolean,
+                  splitMultiDocPdf: Boolean, autoCrop: Boolean, maxQuality: Boolean,
                   onProgressText: suspend (String) -> Unit, onSubDocProcessed: suspend (WaybillResult) -> Unit
               ) {
                   val tempCropped = mutableListOf<File>()
+                  val targetPx = if (maxQuality) 3508f else 2480f
+                  val jpgQ = if (maxQuality) 96 else 90
                   try {
                       PDDocument.load(pdfFile).use { fullDoc ->
                           val totalPages = fullDoc.numberOfPages; if (totalPages == 0) return@use
@@ -1176,17 +1427,17 @@ jobs:
                           var pfd: ParcelFileDescriptor? = null; var renderer: PdfRenderer? = null
                           try {
                               for (pageIdx in 0 until totalPages) {
-                                  onProgressText("Анализ: $sourceName (стр. ${pageIdx + 1} из $totalPages)...")
+                                  onProgressText("HD-обработка: $sourceName (стр. ${pageIdx + 1} из $totalPages)...")
                                   stripper.startPage = pageIdx + 1; stripper.endPage = pageIdx + 1
                                   val txt = try { stripper.getText(fullDoc) ?: "" } catch (_: Exception) { "" }
                                   var needRender = txt.trim().length < 40
-                                  if (!needRender && autoCrop) {
+                                  if (!needRender && (autoCrop || maxQuality)) {
                                       if (renderer == null) { pfd = ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY); renderer = PdfRenderer(pfd!!) }
-                                      needRender = checkPdfPageNeedsCrop(renderer!!, pageIdx)
+                                      needRender = checkPdfPageNeedsEnhanceOrCrop(renderer!!, pageIdx)
                                   }
                                   val pageOut = if (needRender) {
                                       if (renderer == null) { pfd = ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY); renderer = PdfRenderer(pfd!!) }
-                                      val r = renderCropRotateAndSave(context, renderer!!, pageIdx, autoCrop)
+                                      val r = renderCropEnhanceAndSave(context, renderer!!, pageIdx, autoCrop, maxQuality, targetPx, jpgQ)
                                       r.croppedJpgPath?.let { tempCropped.add(File(it)) }; r
                                   } else OcrPageOutput(txt, txt.lines().take(6).joinToString(" "), 0f, null)
                                   pageOutputs.add(pageOut)
@@ -1212,11 +1463,11 @@ jobs:
                                                   if (ex != null) paths.add(ex)
                                                   else {
                                                       if (ren2 == null) { pfd2 = ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY); ren2 = PdfRenderer(pfd2!!) }
-                                                      renderPlainPageToJpg(context, ren2!!, p)?.let { extras.add(it); paths.add(it.absolutePath) }
+                                                      renderPlainPageToJpg(context, ren2!!, p, targetPx, jpgQ)?.let { extras.add(it); paths.add(it.absolutePath) }
                                                   }
                                               }
                                           } finally { ren2?.close(); pfd2?.close() }
-                                          writeJpgsToPdf(paths, outTempPdf); extras.forEach { it.delete() }
+                                          writeJpgsLosslessToPdfA4(paths, outTempPdf); extras.forEach { it.delete() }
                                       } else {
                                           PDDocument().use { partDoc -> for (p in startIdx..endIdx) partDoc.addPage(singlePages[p].getPage(0)); partDoc.save(outTempPdf) }
                                       }
@@ -1230,31 +1481,33 @@ jobs:
                   } finally { tempCropped.forEach { it.delete() } }
               }
 
-              private fun checkPdfPageNeedsCrop(renderer: PdfRenderer, pageIndex: Int): Boolean = try {
+              private fun checkPdfPageNeedsEnhanceOrCrop(renderer: PdfRenderer, pageIndex: Int): Boolean = try {
                   renderer.openPage(pageIndex).use { page ->
                       val s = 320f / max(page.width, page.height).coerceAtLeast(1)
                       val bmp = Bitmap.createBitmap((page.width * s).toInt().coerceAtLeast(24), (page.height * s).toInt().coerceAtLeast(24), Bitmap.Config.ARGB_8888)
-                      Canvas(bmp).drawColor(Color.WHITE); page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-                      val needs = DocumentCropper.needsCrop(bmp); bmp.recycle(); needs
+                      Canvas(bmp).drawColor(Color.WHITE); page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_PRINT)
+                      val needs = DocumentCropper.needsEnhanceOrCrop(bmp); bmp.recycle(); needs
                   }
               } catch (_: Exception) { false }
 
-              private fun renderPlainPageToJpg(context: Context, renderer: PdfRenderer, pageIndex: Int): File? = try {
+              private fun renderPlainPageToJpg(context: Context, renderer: PdfRenderer, pageIndex: Int, targetPx: Float, jpgQ: Int): File? = try {
                   renderer.openPage(pageIndex).use { page ->
-                      val s = minOf(2.0f, 2000f / max(page.width, page.height).coerceAtLeast(1))
+                      val s = minOf(4.2f, targetPx / max(page.width, page.height).coerceAtLeast(1))
                       val bmp = Bitmap.createBitmap((page.width * s).toInt().coerceAtLeast(100), (page.height * s).toInt().coerceAtLeast(100), Bitmap.Config.ARGB_8888)
-                      Canvas(bmp).drawColor(Color.WHITE); page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                      Canvas(bmp).drawColor(Color.WHITE); page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_PRINT)
                       val f = File(context.cacheDir, "pg_${System.nanoTime()}.jpg")
-                      f.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 90, it) }; bmp.recycle(); f
+                      f.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, jpgQ, it) }; bmp.recycle(); f
                   }
+              } catch (_: OutOfMemoryError) {
+                  if (targetPx > 2480f) renderPlainPageToJpg(context, renderer, pageIndex, 2480f, jpgQ) else null
               } catch (_: Exception) { null }
 
-              private suspend fun renderCropRotateAndSave(context: Context, renderer: PdfRenderer, pageIndex: Int, autoCrop: Boolean): OcrPageOutput = try {
+              private suspend fun renderCropEnhanceAndSave(context: Context, renderer: PdfRenderer, pageIndex: Int, autoCrop: Boolean, maxQuality: Boolean, targetPx: Float, jpgQ: Int): OcrPageOutput = try {
                   renderer.openPage(pageIndex).use { page ->
-                      val s = minOf(2.2f, 2000f / max(page.width, page.height).coerceAtLeast(1))
+                      val s = minOf(4.2f, targetPx / max(page.width, page.height).coerceAtLeast(1))
                       val raw = Bitmap.createBitmap((page.width * s).toInt().coerceAtLeast(100), (page.height * s).toInt().coerceAtLeast(100), Bitmap.Config.ARGB_8888)
-                      Canvas(raw).drawColor(Color.WHITE); page.render(raw, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-                      val cr = DocumentCropper.cropAndEnhance(raw, allowWarp = autoCrop)
+                      Canvas(raw).drawColor(Color.WHITE); page.render(raw, null, null, PdfRenderer.Page.RENDER_MODE_FOR_PRINT)
+                      val cr = DocumentCropper.cropAndEnhance(raw, allowWarp = autoCrop, maxQuality = maxQuality)
                       val clean = cr.bitmap; if (clean !== raw) raw.recycle()
                       val ocr = OcrEngine.recognizeBitmapWithAutoRotate(clean)
                       val up = if (ocr.bestAngle == 0f) clean else {
@@ -1262,9 +1515,12 @@ jobs:
                           clean.recycle(); r
                       }
                       val saved = File(context.cacheDir, "cp_${System.nanoTime()}.jpg")
-                      saved.outputStream().use { up.compress(Bitmap.CompressFormat.JPEG, 90, it) }; up.recycle()
+                      saved.outputStream().use { up.compress(Bitmap.CompressFormat.JPEG, jpgQ, it) }; up.recycle()
                       ocr.copy(croppedJpgPath = saved.absolutePath)
                   }
+              } catch (_: OutOfMemoryError) {
+                  if (targetPx > 2480f) renderCropEnhanceAndSave(context, renderer, pageIndex, autoCrop, maxQuality, 2480f, jpgQ)
+                  else OcrPageOutput("", "", 0f, null)
               } catch (_: Exception) { OcrPageOutput("", "", 0f, null) }
 
               private fun getFileName(context: Context, uri: Uri): String {
@@ -1275,8 +1531,8 @@ jobs:
                   return name
               }
           }
-          EOF_19
-          cat << 'EOF_20' > app/src/main/java/ru/telecom/bsscanner/MainActivity.kt
+          EOF_31
+          cat << 'EOF_32' > app/src/main/java/ru/telecom/bsscanner/MainActivity.kt
           package ru.telecom.bsscanner
 
           import android.app.DownloadManager
@@ -1285,14 +1541,15 @@ jobs:
           import android.content.Context
           import android.content.Intent
           import android.graphics.Color
+          import android.graphics.drawable.GradientDrawable
           import android.net.Uri
           import android.os.Bundle
           import android.provider.MediaStore
           import android.view.LayoutInflater
           import android.view.View
           import android.widget.EditText
+          import android.widget.HorizontalScrollView
           import android.widget.LinearLayout
-          import android.widget.ProgressBar
           import android.widget.TextView
           import android.widget.Toast
           import androidx.activity.result.IntentSenderRequest
@@ -1304,7 +1561,9 @@ jobs:
           import androidx.lifecycle.lifecycleScope
           import com.google.android.material.button.MaterialButton
           import com.google.android.material.card.MaterialCardView
+          import com.google.android.material.chip.ChipGroup
           import com.google.android.material.materialswitch.MaterialSwitch
+          import com.google.android.material.progressindicator.LinearProgressIndicator
           import com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions
           import com.google.mlkit.vision.documentscanner.GmsDocumentScanning
           import com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult
@@ -1317,12 +1576,21 @@ jobs:
           class MainActivity : AppCompatActivity() {
               private lateinit var tvTargetFolder: TextView
               private lateinit var tvStatus: TextView
-              private lateinit var progressBar: ProgressBar
+              private lateinit var tvStatTotal: TextView
+              private lateinit var tvStatOk: TextView
+              private lateinit var tvStatDup: TextView
+              private lateinit var progressBar: LinearProgressIndicator
               private lateinit var resultsContainer: LinearLayout
+              private lateinit var emptyStateCard: MaterialCardView
+              private lateinit var filterScroll: HorizontalScrollView
+              private lateinit var chipGroupFilter: ChipGroup
               private lateinit var btnCopySummary: MaterialButton
               private lateinit var switchSplitMultiDoc: MaterialSwitch
               private lateinit var switchAutoCrop: MaterialSwitch
+              private lateinit var switchMaxQuality: MaterialSwitch
+
               private var baseFolderName: String = "БС_Накладные"
+              private var activeFilterId: Int = R.id.chipAll
               private val resultsList = mutableListOf<WaybillResult>()
               private var currentJob: Job? = null
               private val capturedPhotos = mutableListOf<File>()
@@ -1345,6 +1613,7 @@ jobs:
                                       } catch (_: Exception) { f.delete(); null }
                                   }
                               }
+                              // Сканер Google уже обрезал края — отключаем повторный warp, НО оставляем HD-усиление/тени/резкость!
                               if (tempFiles.isNotEmpty()) processScannedPhotos(tempFiles, allowCrop = false)
                           }
                       } else { scanResult?.pdf?.uri?.let { startBatchProcessing(listOf(it)) } }
@@ -1380,12 +1649,15 @@ jobs:
                   setContentView(R.layout.activity_main)
 
                   tvTargetFolder = findViewById(R.id.tvTargetFolder); tvStatus = findViewById(R.id.tvStatus)
+                  tvStatTotal = findViewById(R.id.tvStatTotal); tvStatOk = findViewById(R.id.tvStatOk); tvStatDup = findViewById(R.id.tvStatDup)
                   progressBar = findViewById(R.id.progressBar); resultsContainer = findViewById(R.id.resultsContainer)
-                  btnCopySummary = findViewById(R.id.btnCopySummary)
+                  emptyStateCard = findViewById(R.id.emptyStateCard); filterScroll = findViewById(R.id.filterScroll)
+                  chipGroupFilter = findViewById(R.id.chipGroupFilter); btnCopySummary = findViewById(R.id.btnCopySummary)
                   switchSplitMultiDoc = findViewById(R.id.switchSplitMultiDoc)
                   switchAutoCrop = findViewById(R.id.switchAutoCrop)
-                  findViewById<TextView>(R.id.tvAppTitle).text = "БС Сортировщик v${AppUpdater.currentVersionCode(this)}"
+                  switchMaxQuality = findViewById(R.id.switchMaxQuality)
 
+                  findViewById<TextView>(R.id.tvVersionBadge).text = "Версия ${AppUpdater.currentVersionCode(this)} • HD 300 DPI"
                   baseFolderName = prefs.getString("base_folder_name", "БС_Накладные") ?: "БС_Накладные"
                   updateTargetFolderLabel()
 
@@ -1393,21 +1665,27 @@ jobs:
                       tvStatus.text = "Проверка обновлений..."
                       lifecycleScope.launch { AppUpdater.checkForUpdate(this@MainActivity) { tvStatus.text = it } }
                   }
+                  findViewById<MaterialButton>(R.id.btnOpenFolder).setOnClickListener { openSortedLocation(resultsList.firstOrNull()) }
                   findViewById<MaterialButton>(R.id.btnRenameFolder).setOnClickListener { showRenameFolderDialog() }
                   findViewById<MaterialButton>(R.id.btnTakePhoto).setOnClickListener { launchDocumentScanner() }
                   findViewById<MaterialButton>(R.id.btnPickSourceFolder).setOnClickListener { pickSourceDirLauncher.launch(null) }
                   findViewById<MaterialButton>(R.id.btnPickFiles).setOnClickListener { pickMultipleFilesLauncher.launch(arrayOf("*/*")) }
                   findViewById<MaterialButton>(R.id.btnSaveAllToFolders).setOnClickListener { saveAllLoadedDocuments() }
                   findViewById<MaterialButton>(R.id.btnClear).setOnClickListener {
-                      currentJob?.cancel(); resultsList.clear(); resultsContainer.removeAllViews()
-                      progressBar.visibility = View.GONE; btnCopySummary.visibility = View.GONE
-                      tvStatus.text = "Выберите PDF, фото, DOCX/ZIP или нажмите «Сканер накладных»."
+                      currentJob?.cancel(); resultsList.clear(); refreshListUi()
+                      progressBar.visibility = View.GONE
+                      tvStatus.text = "Список очищен. Готово к новым файлам."
                   }
                   btnCopySummary.setOnClickListener {
                       val report = resultsList.joinToString("\n") { "${it.rootFolder} | ${it.category.title} | №${it.docNumber} от ${it.docDate} (${it.tmcCondition})" }
                       (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("BS Report", report))
                       Toast.makeText(this, "Сводка (${resultsList.size} док.) скопирована", Toast.LENGTH_SHORT).show()
                   }
+                  chipGroupFilter.setOnCheckedStateChangeListener { _, checkedIds ->
+                      activeFilterId = checkedIds.firstOrNull() ?: R.id.chipAll
+                      refreshListUi()
+                  }
+                  refreshListUi()
                   handleIncomingIntent(intent)
               }
 
@@ -1447,7 +1725,7 @@ jobs:
 
               private fun showAfterPhotoDialog() {
                   AlertDialog.Builder(this).setTitle("Снято листов: ${capturedPhotos.size}")
-                      .setMessage("Обрезать по краям, разделить по накладным в PDF и разложить?")
+                      .setMessage("Улучшить качество до 300 DPI, обрезать, разделить в PDF и разложить?")
                       .setPositiveButton("В PDF и разложить") { _, _ -> val list = capturedPhotos.toList(); capturedPhotos.clear(); processScannedPhotos(list, allowCrop = switchAutoCrop.isChecked) }
                       .setNeutralButton("Ещё лист (+1)") { _, _ -> launchFallbackRearCamera() }
                       .setNegativeButton("Отмена") { _, _ -> capturedPhotos.forEach { it.delete() }; capturedPhotos.clear() }
@@ -1455,22 +1733,22 @@ jobs:
               }
 
               private fun processScannedPhotos(photoFiles: List<File>, allowCrop: Boolean) {
-                  val splitMode = switchSplitMultiDoc.isChecked
+                  val splitMode = switchSplitMultiDoc.isChecked; val maxQ = switchMaxQuality.isChecked
                   lifecycleScope.launch {
                       progressBar.visibility = View.VISIBLE; progressBar.max = photoFiles.size; progressBar.progress = 0
                       val before = resultsList.size
-                      PdfBatchProcessor.convertImagesToPdfAndProcess(this@MainActivity, photoFiles, baseFolderName, splitMode, allowCrop,
+                      PdfBatchProcessor.convertImagesToPdfAndProcess(this@MainActivity, photoFiles, baseFolderName, splitMode, allowCrop, maxQ,
                           onProgressText = { msg -> withContext(Dispatchers.Main) { tvStatus.text = msg } },
-                          onSubDocProcessed = { item -> withContext(Dispatchers.Main) { resultsList.add(0, item); addCardToUi(item); btnCopySummary.visibility = View.VISIBLE } }
+                          onSubDocProcessed = { item -> withContext(Dispatchers.Main) { resultsList.add(0, item); refreshListUi() } }
                       )
                       photoFiles.forEach { it.delete() }; progressBar.visibility = View.GONE
                       val newDocs = resultsList.size - before; val dupCount = resultsList.take(newDocs).count { it.isDuplicate }
-                      tvStatus.text = "Готово! Создано PDF: $newDocs (дубляжей: $dupCount)"
+                      tvStatus.text = "Готово! Создано HD PDF: $newDocs (дубляжей: $dupCount)"
                       if (newDocs > 0) showSortedCompleteDialog(newDocs, dupCount)
                   }
               }
 
-              private fun updateTargetFolderLabel() { tvTargetFolder.text = "Папка: Download/$baseFolderName" }
+              private fun updateTargetFolderLabel() { tvTargetFolder.text = "Download/$baseFolderName" }
 
               private fun showRenameFolderDialog() {
                   val input = EditText(this).apply { setText(baseFolderName); setSelection(text.length) }
@@ -1498,8 +1776,7 @@ jobs:
                           }
                           if (res.saveError.isEmpty()) ok++; if (res.isDuplicate) dup++; updated.add(res)
                       }
-                      resultsList.clear(); resultsList.addAll(updated); resultsContainer.removeAllViews()
-                      for (item in resultsList.asReversed()) addCardToUi(item)
+                      resultsList.clear(); resultsList.addAll(updated); refreshListUi()
                       progressBar.visibility = View.GONE; tvStatus.text = "Разложено: $ok из ${resultsList.size} (дубляжей: $dup)"
                       showSortedCompleteDialog(ok, dup)
                   }
@@ -1508,10 +1785,10 @@ jobs:
               private fun showSortedCompleteDialog(savedCount: Int, dupCount: Int) {
                   if (isFinishing || isDestroyed) return
                   val latest = resultsList.firstOrNull { it.savedUriString.isNotBlank() }
-                  val dupText = if (dupCount > 0) "\nПовторы отправлены в _Дубляжи: $dupCount шт." else ""
+                  val dupText = if (dupCount > 0) "\nПовторы в _Дубляжи: $dupCount шт." else ""
                   AlertDialog.Builder(this).setTitle("Раскладка завершена")
-                      .setMessage("Разложено PDF: $savedCount\nПапка: Download/$baseFolderName$dupText")
-                      .setPositiveButton("Перейти к сформированному") { _, _ -> openSortedLocation(latest) }
+                      .setMessage("Разложено HD PDF: $savedCount\nПапка: Download/$baseFolderName$dupText")
+                      .setPositiveButton("Перейти к файлам") { _, _ -> openSortedLocation(latest) }
                       .setNegativeButton("Закрыть", null).show()
               }
 
@@ -1535,22 +1812,46 @@ jobs:
               }
 
               private fun startBatchProcessing(uris: List<Uri>) {
-                  currentJob?.cancel(); val splitMode = switchSplitMultiDoc.isChecked; val autoCrop = switchAutoCrop.isChecked
+                  currentJob?.cancel()
+                  val splitMode = switchSplitMultiDoc.isChecked; val autoCrop = switchAutoCrop.isChecked; val maxQ = switchMaxQuality.isChecked
                   currentJob = lifecycleScope.launch {
                       progressBar.visibility = View.VISIBLE; progressBar.max = uris.size; progressBar.progress = 0
                       val before = resultsList.size; var count = 0
                       for (uri in uris) {
                           count++; progressBar.progress = count
-                          PdfBatchProcessor.processSingleUri(this@MainActivity, uri, baseFolderName, splitMode, autoCrop,
+                          PdfBatchProcessor.processSingleUri(this@MainActivity, uri, baseFolderName, splitMode, autoCrop, maxQ,
                               onProgressText = { msg -> withContext(Dispatchers.Main) { tvStatus.text = "[$count/${uris.size}] $msg" } },
-                              onSubDocProcessed = { item -> withContext(Dispatchers.Main) { resultsList.add(0, item); addCardToUi(item); btnCopySummary.visibility = View.VISIBLE } }
+                              onSubDocProcessed = { item -> withContext(Dispatchers.Main) { resultsList.add(0, item); refreshListUi() } }
                           )
                       }
                       progressBar.visibility = View.GONE
                       val newDocs = resultsList.size - before; val ok = resultsList.take(newDocs).count { it.saveError.isEmpty() }; val dup = resultsList.take(newDocs).count { it.isDuplicate }
-                      tvStatus.text = "Готово! Обработано: $newDocs, разложено: $ok (дубляжей: $dup)"
+                      tvStatus.text = "Готово! Обработано: $newDocs, разложено: $ok (дублей: $dup)"
                       if (newDocs > 0) showSortedCompleteDialog(ok, dup)
                   }
+              }
+
+              private fun refreshListUi() {
+                  val total = resultsList.size
+                  val okCount = resultsList.count { it.saveError.isEmpty() && !it.isDuplicate }
+                  val dupCount = resultsList.count { it.isDuplicate }
+                  tvStatTotal.text = total.toString(); tvStatOk.text = okCount.toString(); tvStatDup.text = dupCount.toString()
+                  emptyStateCard.visibility = if (total == 0) View.VISIBLE else View.GONE
+                  filterScroll.visibility = if (total == 0) View.GONE else View.VISIBLE
+                  btnCopySummary.visibility = if (total == 0) View.GONE else View.VISIBLE
+
+                  val filtered = resultsList.filter { item ->
+                      when (activeFilterId) {
+                          R.id.chipReceive -> item.category == DocCategory.RECEIVE_M15 && !item.isDuplicate
+                          R.id.chipReturn -> (item.category == DocCategory.RETURN_NEW_M15 || item.category == DocCategory.RETURN_BROKEN_M15) && !item.isDuplicate
+                          R.id.chipM35 -> item.category == DocCategory.RETURN_M35 && !item.isDuplicate
+                          R.id.chipDup -> item.isDuplicate
+                          R.id.chipUnknown -> item.category == DocCategory.UNKNOWN || item.saveError.isNotEmpty()
+                          else -> true
+                      }
+                  }
+                  resultsContainer.removeAllViews()
+                  for (item in filtered) addCardToUi(item)
               }
 
               private fun showEditBsDialog(index: Int) {
@@ -1569,7 +1870,7 @@ jobs:
                                   val f = File(item.localFilePath)
                                   if (f.exists()) { val out = FolderOrganizer.savePdfToDownloads(this@MainActivity, baseFolderName, f, base); base.copy(savedRelativePath = out.relativePath, savedUriString = out.uriString, isDuplicate = out.isDuplicate, saveError = out.error) } else base
                               }
-                              resultsList[index] = upd; resultsContainer.removeAllViews(); for (it in resultsList.asReversed()) addCardToUi(it)
+                              resultsList[index] = upd; refreshListUi()
                               Toast.makeText(this@MainActivity, "Переложено: ${upd.savedRelativePath}", Toast.LENGTH_SHORT).show()
                           }
                       }.setNegativeButton("Отмена", null).show()
@@ -1578,19 +1879,24 @@ jobs:
               private fun addCardToUi(item: WaybillResult) {
                   val view = LayoutInflater.from(this).inflate(R.layout.item_waybill_card, resultsContainer, false)
                   val card = view.findViewById<MaterialCardView>(R.id.cardRoot); val badge = view.findViewById<TextView>(R.id.tvOperationBadge); val tvPath = view.findViewById<TextView>(R.id.tvFileName)
-                  val color = if (item.isDuplicate) Color.parseColor("#7C3AED") else Color.parseColor(item.category.badgeColorHex)
-                  card.strokeColor = color; badge.setBackgroundColor(color)
+                  val color = Color.parseColor(if (item.isDuplicate) "#7C3AED" else item.category.badgeColorHex)
+                  val strokeColor = Color.parseColor(if (item.isDuplicate) "#DDD6FE" else when (item.category) {
+                      DocCategory.RECEIVE_M15 -> "#BBF7D0"; DocCategory.RETURN_NEW_M15 -> "#BAE6FD"
+                      DocCategory.RETURN_BROKEN_M15 -> "#FDE68A"; DocCategory.RETURN_M35 -> "#FECACA"; DocCategory.UNKNOWN -> "#CBD5E1"
+                  })
+                  card.strokeColor = strokeColor
+                  badge.background = GradientDrawable().apply { shape = GradientDrawable.RECTANGLE; cornerRadius = 999f; setColor(color) }
                   view.findViewById<TextView>(R.id.tvBsNumber).text = item.rootFolder
-                  badge.text = if (item.isDuplicate) "ДУБЛЯЖ • ${item.category.title}" else item.category.title
-                  view.findViewById<TextView>(R.id.tvDetails).text = "СПП/Сайт: ${item.sppElement} | Оп.: ${item.operationCode} | ТМЦ: ${item.tmcCondition}\nДокумент № ${item.docNumber} от ${item.docDate} (${item.pageRange})\nЗаявка: ${item.engineerRequest} | Заказ: ${item.transferOrder}"
+                  badge.text = if (item.isDuplicate) "ДУБЛЬ • ${item.category.title}" else item.category.title
+                  view.findViewById<TextView>(R.id.tvDetails).text = "СПП/Сайт: ${item.sppElement}  •  Оп.: ${item.operationCode}  •  ${item.tmcCondition}\nДокумент № ${item.docNumber} от ${item.docDate} (${item.pageRange})\nЗаявка: ${item.engineerRequest}  •  Заказ: ${item.transferOrder}"
                   if (item.saveError.isNotEmpty()) { tvPath.setTextColor(Color.parseColor("#DC2626")); tvPath.text = "Ошибка: ${item.saveError}" }
                   else if (item.isDuplicate) { tvPath.setTextColor(Color.parseColor("#7C3AED")); tvPath.text = "В дубляжи: ${item.savedRelativePath}" }
-                  else { tvPath.setTextColor(Color.parseColor("#1B873F")); tvPath.text = "Сохранено: ${item.savedRelativePath}" }
+                  else { tvPath.setTextColor(Color.parseColor("#15803D")); tvPath.text = "✓ ${item.savedRelativePath}" }
                   view.findViewById<MaterialButton>(R.id.btnOpenPdf).setOnClickListener { openPdfUri(item.savedUriString) }
                   view.findViewById<MaterialButton>(R.id.btnEditBs).setOnClickListener { val idx = resultsList.indexOf(item); if (idx != -1) showEditBsDialog(idx) }
                   view.findViewById<MaterialButton>(R.id.btnSharePdf).setOnClickListener { sharePdfUri(item) }
                   card.setOnClickListener { openPdfUri(item.savedUriString) }
-                  resultsContainer.addView(view, 0)
+                  resultsContainer.addView(view)
               }
 
               private fun openPdfUri(uriStr: String) {
@@ -1605,7 +1911,7 @@ jobs:
                   catch (e: Exception) { Toast.makeText(this, "Ошибка: ${e.message}", Toast.LENGTH_SHORT).show() }
               }
           }
-          EOF_20
+          EOF_32
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -1624,16 +1930,15 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: BS-Scanner-M15-M35-v12-apk
+          name: BS-Scanner-M15-M35-v13-apk
           path: app/build/outputs/apk/debug/app-debug.apk
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v12
-          name: BS Scanner v12
+          tag_name: v13
+          name: BS Scanner v13
           files: app/build/outputs/apk/debug/app-debug.apk
           make_latest: 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
