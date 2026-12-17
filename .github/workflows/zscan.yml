@@ -104,8 +104,8 @@ jobs:
                   applicationId = "ru.telecom.bsscanner"
                   minSdk = 26
                   targetSdk = 34
-                  versionCode = 11
-                  versionName = "11.0"
+                  versionCode = 12
+                  versionName = "12.0"
               }
               signingConfigs {
                   create("fixedDebug") {
@@ -217,18 +217,25 @@ jobs:
                           <category android:name="android.intent.category.DEFAULT" />
                           <category android:name="android.intent.category.BROWSABLE" />
                           <data android:mimeType="application/pdf" />
+                          <data android:mimeType="image/*" />
                       </intent-filter>
                       <intent-filter>
                           <action android:name="android.intent.action.SEND" />
                           <category android:name="android.intent.category.DEFAULT" />
                           <data android:mimeType="application/pdf" />
                           <data android:mimeType="image/*" />
+                          <data android:mimeType="application/zip" />
+                          <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                          <data android:mimeType="application/vnd.oasis.opendocument.text" />
                       </intent-filter>
                       <intent-filter>
                           <action android:name="android.intent.action.SEND_MULTIPLE" />
                           <category android:name="android.intent.category.DEFAULT" />
                           <data android:mimeType="application/pdf" />
                           <data android:mimeType="image/*" />
+                          <data android:mimeType="application/zip" />
+                          <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+                          <data android:mimeType="application/vnd.oasis.opendocument.text" />
                       </intent-filter>
                   </activity>
               </application>
@@ -270,7 +277,7 @@ jobs:
               xmlns:app="http://schemas.android.com/apk/res-auto"
               android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F3F4F6" android:orientation="vertical" android:padding="14dp">
               <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
-                  <TextView android:id="@+id/tvAppTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="БС Сортировщик v11" android:textColor="#111827" android:textSize="20sp" android:textStyle="bold" />
+                  <TextView android:id="@+id/tvAppTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="БС Сортировщик v12" android:textColor="#111827" android:textSize="20sp" android:textStyle="bold" />
                   <com.google.android.material.button.MaterialButton android:id="@+id/btnCheckUpdate" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Обновить" android:textSize="12sp" />
               </LinearLayout>
               <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
@@ -278,28 +285,305 @@ jobs:
                   <com.google.android.material.button.MaterialButton android:id="@+id/btnRenameFolder" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="32dp" android:text="Изменить" android:textSize="12sp" />
               </LinearLayout>
               <com.google.android.material.button.MaterialButton
-                  android:id="@+id/btnTakePhoto" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="4dp"
+                  android:id="@+id/btnTakePhoto" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="4dp"
                   android:backgroundTint="#1D4ED8" android:text="Сканер накладных (обрезка + PDF)" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" app:cornerRadius="10dp" />
               <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
-                  <com.google.android.material.button.MaterialButton android:id="@+id/btnPickSourceFolder" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:text="Пачка из папки" android:textSize="13sp" app:cornerRadius="10dp" />
-                  <com.google.android.material.button.MaterialButton android:id="@+id/btnPickFiles" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="44dp" android:layout_marginStart="8dp" android:layout_weight="1" android:text="Выбрать PDF/Фото" android:textSize="13sp" app:cornerRadius="10dp" />
+                  <com.google.android.material.button.MaterialButton android:id="@+id/btnPickSourceFolder" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:text="Пачка из папки" android:textSize="12sp" app:cornerRadius="10dp" />
+                  <com.google.android.material.button.MaterialButton android:id="@+id/btnPickFiles" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="44dp" android:layout_marginStart="8dp" android:layout_weight="1" android:text="PDF / Фото / Архив" android:textSize="12sp" app:cornerRadius="10dp" />
               </LinearLayout>
               <com.google.android.material.button.MaterialButton
-                  android:id="@+id/btnSaveAllToFolders" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="6dp"
+                  android:id="@+id/btnSaveAllToFolders" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="6dp"
                   android:backgroundTint="#1B873F" android:text="Разложить по папкам (Download)" android:textColor="#FFFFFF" android:textSize="14sp" android:textStyle="bold" app:cornerRadius="10dp" />
-              <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchSplitMultiDoc" android:layout_width="match_parent" android:layout_height="wrap_content" android:checked="true" android:text="Разделять каждый документ в отдельный PDF" android:textColor="#374151" android:textSize="13sp" />
+              <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchSplitMultiDoc" android:layout_width="match_parent" android:layout_height="wrap_content" android:checked="true" android:text="Разделять каждый документ в отдельный PDF" android:textColor="#374151" android:textSize="12sp" />
+              <com.google.android.material.materialswitch.MaterialSwitch android:id="@+id/switchAutoCrop" android:layout_width="match_parent" android:layout_height="wrap_content" android:checked="true" android:text="Автообрезка и выравнивание фото/сканов" android:textColor="#374151" android:textSize="12sp" />
               <ProgressBar android:id="@+id/progressBar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" />
-              <TextView android:id="@+id/tvStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Нажмите «Сканер накладных» или выберите PDF." android:textColor="#4B5563" android:textSize="13sp" />
+              <TextView android:id="@+id/tvStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Выберите PDF, фото, DOCX/ZIP или нажмите «Сканер накладных»." android:textColor="#4B5563" android:textSize="12sp" />
               <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                  <com.google.android.material.button.MaterialButton android:id="@+id/btnCopySummary" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="38dp" android:layout_weight="1" android:text="Скопировать сводку" android:visibility="gone" app:cornerRadius="10dp" />
-                  <com.google.android.material.button.MaterialButton android:id="@+id/btnClear" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="38dp" android:text="Очистить" />
+                  <com.google.android.material.button.MaterialButton android:id="@+id/btnCopySummary" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="36dp" android:layout_weight="1" android:text="Скопировать сводку" android:visibility="gone" app:cornerRadius="10dp" />
+                  <com.google.android.material.button.MaterialButton android:id="@+id/btnClear" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Очистить" />
               </LinearLayout>
               <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="2dp">
                   <LinearLayout android:id="@+id/resultsContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
               </ScrollView>
           </LinearLayout>
           EOF_13
-          cat << 'EOF_14' > app/src/main/java/ru/telecom/bsscanner/WaybillParser.kt
+          cat << 'EOF_14' > app/src/main/java/ru/telecom/bsscanner/DocumentCropper.kt
+          package ru.telecom.bsscanner
+
+          import android.graphics.Bitmap
+          import android.graphics.Canvas
+          import android.graphics.Color
+          import android.graphics.Matrix
+          import android.graphics.Paint
+          import kotlin.math.PI
+          import kotlin.math.abs
+          import kotlin.math.atan2
+          import kotlin.math.cos
+          import kotlin.math.hypot
+          import kotlin.math.max
+          import kotlin.math.min
+          import kotlin.math.sin
+
+          data class CropResult(val bitmap: Bitmap, val wasCropped: Boolean, val enhanced: Boolean)
+
+          object DocumentCropper {
+              private data class Pt(val x: Float, val y: Float)
+
+              fun needsCrop(src: Bitmap): Boolean {
+                  val w = src.width; val h = src.height
+                  if (w < 40 || h < 40) return false
+                  val scale = min(1f, 160f / max(w, h))
+                  val sw = max(20, (w * scale).toInt()); val sh = max(20, (h * scale).toInt())
+                  val small = Bitmap.createScaledBitmap(src, sw, sh, true)
+                  val px = IntArray(sw * sh)
+                  small.getPixels(px, 0, sw, 0, 0, sw, sh)
+                  if (small !== src) small.recycle()
+                  var totalB = 0; var whiteB = 0
+                  for (y in 0 until sh) {
+                      for (x in 0 until sw) {
+                          if (y < 3 || y >= sh - 3 || x < 3 || x >= sw - 3) {
+                              totalB++
+                              val c = px[y * sw + x]
+                              val r = (c shr 16) and 0xFF; val g = (c shr 8) and 0xFF; val b = c and 0xFF
+                              val lum = (299 * r + 587 * g + 114 * b) / 1000
+                              val sat = max(r, max(g, b)) - min(r, min(g, b))
+                              if (lum > 220 && sat < 28) whiteB++
+                          }
+                      }
+                  }
+                  return totalB > 0 && (whiteB.toFloat() / totalB) < 0.78f
+              }
+
+              // Не вызывает recycle() на src!
+              fun cropAndEnhance(src: Bitmap, allowWarp: Boolean): CropResult {
+                  var working = src; var cropped = false
+                  if (allowWarp && src.width >= 120 && src.height >= 120) {
+                      val quad = detectSheetQuad(src)
+                      if (quad != null) {
+                          val warped = warpPerspective(src, quad)
+                          if (warped != null) { working = warped; cropped = true }
+                      }
+                  }
+                  val enh = enhancePaperSoftly(working)
+                  return if (enh != null) {
+                      if (working !== src) working.recycle()
+                      CropResult(enh, cropped, true)
+                  } else CropResult(working, cropped, false)
+              }
+
+              private fun detectSheetQuad(src: Bitmap): Array<Pt>? {
+                  val w = src.width; val h = src.height
+                  val scale = min(1f, 240f / max(w, h))
+                  val sw = max(24, (w * scale).toInt()); val sh = max(24, (h * scale).toInt())
+                  val small = Bitmap.createScaledBitmap(src, sw, sh, true)
+                  val total = sw * sh; val px = IntArray(total)
+                  small.getPixels(px, 0, sw, 0, 0, sw, sh)
+                  if (small !== src) small.recycle()
+
+                  val lum = IntArray(total); val sat = IntArray(total); val hist = IntArray(256)
+                  val borderLums = ArrayList<Int>(sw * 6 + sh * 6); var whiteB = 0
+                  for (y in 0 until sh) {
+                      val ro = y * sw
+                      for (x in 0 until sw) {
+                          val i = ro + x; val c = px[i]
+                          val r = (c shr 16) and 0xFF; val g = (c shr 8) and 0xFF; val b = c and 0xFF
+                          val l = (299 * r + 587 * g + 114 * b) / 1000
+                          val s = max(r, max(g, b)) - min(r, min(g, b))
+                          lum[i] = l; sat[i] = s; hist[l]++
+                          if (y < 3 || y >= sh - 3 || x < 3 || x >= sw - 3) {
+                              borderLums.add(l); if (l > 220 && s < 28) whiteB++
+                          }
+                      }
+                  }
+                  if (borderLums.isEmpty() || whiteB.toFloat() / borderLums.size > 0.80f) return null
+
+                  var sumAll = 0.0
+                  for (t in 0..255) sumAll += (t * hist[t]).toDouble()
+                  var sumB = 0.0; var wB = 0; var maxVar = -1.0; var otsu = 140
+                  for (t in 0..255) {
+                      wB += hist[t]; if (wB == 0) continue
+                      val wF = total - wB; if (wF == 0) break
+                      sumB += (t * hist[t]).toDouble()
+                      val mB = sumB / wB; val mF = (sumAll - sumB) / wF
+                      val v = wB.toDouble() * wF * (mB - mF) * (mB - mF)
+                      if (v > maxVar) { maxVar = v; otsu = t }
+                  }
+                  borderLums.sort()
+                  val bgMed = borderLums[borderLums.size / 2]
+                  val thresh = (otsu - 12).coerceIn(90, 210)
+
+                  val mask = BooleanArray(total)
+                  for (i in 0 until total) mask[i] = (lum[i] >= thresh && sat[i] <= 80) || (lum[i] >= bgMed + 35 && sat[i] <= 65)
+
+                  val eroded = BooleanArray(total)
+                  for (y in 1 until sh - 1) {
+                      for (x in 1 until sw - 1) {
+                          var all = true
+                          for (dy in -1..1) { val ro = (y + dy) * sw; for (dx in -1..1) if (!mask[ro + x + dx]) { all = false; break }; if (!all) break }
+                          eroded[y * sw + x] = all
+                      }
+                  }
+                  val opened = BooleanArray(total)
+                  for (y in 1 until sh - 1) {
+                      for (x in 1 until sw - 1) {
+                          var any = false
+                          for (dy in -1..1) { val ro = (y + dy) * sw; for (dx in -1..1) if (eroded[ro + x + dx]) { any = true; break }; if (any) break }
+                          opened[y * sw + x] = any
+                      }
+                  }
+
+                  val visited = BooleanArray(total); val qx = IntArray(total); val qy = IntArray(total); val tmp = IntArray(total)
+                  var bestPts = IntArray(0); var bestSz = 0
+                  for (y in 0 until sh) {
+                      for (x in 0 until sw) {
+                          val st = y * sw + x
+                          if (opened[st] && !visited[st]) {
+                              var hd = 0; var tl = 0
+                              visited[st] = true; qx[tl] = x; qy[tl] = y; tmp[tl] = st; tl++
+                              while (hd < tl) {
+                                  val cx = qx[hd]; val cy = qy[hd]; hd++
+                                  if (cx + 1 < sw) { val ni = cy * sw + cx + 1; if (opened[ni] && !visited[ni]) { visited[ni] = true; qx[tl] = cx + 1; qy[tl] = cy; tmp[tl] = ni; tl++ } }
+                                  if (cx - 1 >= 0) { val ni = cy * sw + cx - 1; if (opened[ni] && !visited[ni]) { visited[ni] = true; qx[tl] = cx - 1; qy[tl] = cy; tmp[tl] = ni; tl++ } }
+                                  if (cy + 1 < sh) { val ni = (cy + 1) * sw + cx; if (opened[ni] && !visited[ni]) { visited[ni] = true; qx[tl] = cx; qy[tl] = cy + 1; tmp[tl] = ni; tl++ } }
+                                  if (cy - 1 >= 0) { val ni = (cy - 1) * sw + cx; if (opened[ni] && !visited[ni]) { visited[ni] = true; qx[tl] = cx; qy[tl] = cy - 1; tmp[tl] = ni; tl++ } }
+                              }
+                              if (tl > bestSz) { bestSz = tl; bestPts = tmp.copyOf(tl) }
+                          }
+                      }
+                  }
+                  if (bestSz < (0.14 * total).toInt()) return null
+
+                  val inBest = BooleanArray(total)
+                  for (i in bestPts) inBest[i] = true
+                  val boundary = ArrayList<Pt>(bestSz / 4)
+                  for (i in bestPts) {
+                      val bx = i % sw; val by = i / sw
+                      if (bx == 0 || bx == sw - 1 || by == 0 || by == sh - 1 || !inBest[i - 1] || !inBest[i + 1] || !inBest[i - sw] || !inBest[i + sw]) {
+                          boundary.add(Pt(bx.toFloat(), by.toFloat()))
+                      }
+                  }
+                  val hull = convexHull(boundary)
+                  if (hull.size < 4) return null
+
+                  var bestArea = Double.MAX_VALUE; var bestAng = 0.0
+                  for (deg in 0 until 90 step 3) {
+                      val rad = deg * PI / 180.0; val ca = cos(rad); val sa = sin(rad)
+                      var mnX = Double.MAX_VALUE; var mxX = -Double.MAX_VALUE; var mnY = Double.MAX_VALUE; var mxY = -Double.MAX_VALUE
+                      for (p in hull) {
+                          val rx = p.x * ca - p.y * sa; val ry = p.x * sa + p.y * ca
+                          if (rx < mnX) mnX = rx; if (rx > mxX) mxX = rx; if (ry < mnY) mnY = ry; if (ry > mxY) mxY = ry
+                      }
+                      val a = (mxX - mnX) * (mxY - mnY)
+                      if (a < bestArea) { bestArea = a; bestAng = rad }
+                  }
+
+                  val ca = cos(bestAng); val sa = sin(bestAng)
+                  var tlP = hull[0]; var trP = hull[0]; var brP = hull[0]; var blP = hull[0]
+                  var minS = Double.MAX_VALUE; var maxS = -Double.MAX_VALUE; var minD = Double.MAX_VALUE; var maxD = -Double.MAX_VALUE
+                  for (p in hull) {
+                      val rx = p.x * ca - p.y * sa; val ry = p.x * sa + p.y * ca
+                      val s = rx + ry; val d = rx - ry
+                      if (s < minS) { minS = s; tlP = p }; if (s > maxS) { maxS = s; brP = p }
+                      if (d > maxD) { maxD = d; trP = p }; if (d < minD) { minD = d; blP = p }
+                  }
+                  val rawQ = listOf(Pt(tlP.x / scale, tlP.y / scale), Pt(trP.x / scale, trP.y / scale), Pt(brP.x / scale, brP.y / scale), Pt(blP.x / scale, blP.y / scale))
+                  val cx = rawQ.sumOf { it.x.toDouble() }.toFloat() / 4f
+                  val cy = rawQ.sumOf { it.y.toDouble() }.toFloat() / 4f
+                  val cw = rawQ.sortedBy { atan2((it.y - cy).toDouble(), (it.x - cx).toDouble()) }
+                  var tlIdx = 0; var minSum = Float.MAX_VALUE
+                  for (i in 0..3) { val sm = cw[i].x + cw[i].y; if (sm < minSum) { minSum = sm; tlIdx = i } }
+                  val ord = Array(4) { i ->
+                      val p = cw[(tlIdx + i) % 4]
+                      Pt((cx + (p.x - cx) * 1.03f).coerceIn(0f, w - 1f), (cy + (p.y - cy) * 1.03f).coerceIn(0f, h - 1f))
+                  }
+
+                  val area = polygonArea(ord); val imgArea = w.toDouble() * h.toDouble()
+                  if (area < 0.16 * imgArea || area > 0.94 * imgArea) return null
+                  val tW = dist(ord[0], ord[1]); val bW = dist(ord[3], ord[2]); val lH = dist(ord[0], ord[3]); val rH = dist(ord[1], ord[2])
+                  if (min(min(tW, bW), min(lH, rH)) < 0.22f * min(w, h)) return null
+                  if (max(tW, bW) / max(1f, min(tW, bW)) > 1.85f || max(lH, rH) / max(1f, min(lH, rH)) > 1.85f) return null
+                  return ord
+              }
+
+              private fun warpPerspective(src: Bitmap, q: Array<Pt>): Bitmap? {
+                  var outW = max(dist(q[0], q[1]), dist(q[3], q[2])).toInt().coerceAtLeast(100)
+                  var outH = max(dist(q[0], q[3]), dist(q[1], q[2])).toInt().coerceAtLeast(100)
+                  val ratio = outW.toFloat() / outH.toFloat()
+                  if (ratio < 0.42f || ratio > 2.4f) return null
+                  if (max(outW, outH) > 2200) {
+                      val s = 2200f / max(outW, outH)
+                      outW = (outW * s).toInt().coerceAtLeast(100); outH = (outH * s).toInt().coerceAtLeast(100)
+                  }
+                  return try {
+                      val dstBmp = Bitmap.createBitmap(outW, outH, Bitmap.Config.ARGB_8888)
+                      val canvas = Canvas(dstBmp); canvas.drawColor(Color.WHITE)
+                      val m = Matrix()
+                      val sp = floatArrayOf(q[0].x, q[0].y, q[1].x, q[1].y, q[2].x, q[2].y, q[3].x, q[3].y)
+                      val dp = floatArrayOf(0f, 0f, outW.toFloat(), 0f, outW.toFloat(), outH.toFloat(), 0f, outH.toFloat())
+                      if (!m.setPolyToPoly(sp, 0, dp, 0, 4)) { dstBmp.recycle(); return null }
+                      canvas.drawBitmap(src, m, Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
+                      dstBmp
+                  } catch (_: Exception) { null }
+              }
+
+              private fun enhancePaperSoftly(src: Bitmap): Bitmap? {
+                  val w = src.width; val h = src.height
+                  val sScale = min(1f, 200f / max(w, h))
+                  val sw = max(16, (w * sScale).toInt()); val sh = max(16, (h * sScale).toInt())
+                  val small = Bitmap.createScaledBitmap(src, sw, sh, true)
+                  val spx = IntArray(sw * sh); small.getPixels(spx, 0, sw, 0, 0, sw, sh)
+                  if (small !== src) small.recycle()
+                  val rH = IntArray(256); val gH = IntArray(256); val bH = IntArray(256)
+                  for (c in spx) { rH[(c shr 16) and 0xFF]++; gH[(c shr 8) and 0xFF]++; bH[c and 0xFF]++ }
+                  val pR = pct(rH, spx.size, 0.85); val pG = pct(gH, spx.size, 0.85); val pB = pct(bH, spx.size, 0.85)
+                  val avgP = (pR + pG + pB) / 3
+                  if ((avgP >= 235 && max(pR, max(pG, pB)) - min(pR, min(pG, pB)) <= 10) || avgP < 120) return null
+                  val lr = lut(pR.coerceIn(130, 250)); val lg = lut(pG.coerceIn(130, 250)); val lb = lut(pB.coerceIn(130, 250))
+                  return try {
+                      val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888); val row = IntArray(w)
+                      for (y in 0 until h) {
+                          src.getPixels(row, 0, w, 0, y, w, 1)
+                          for (x in 0 until w) {
+                              val c = row[x]
+                              row[x] = (0xFF shl 24) or (lr[(c shr 16) and 0xFF] shl 16) or (lg[(c shr 8) and 0xFF] shl 8) or lb[c and 0xFF]
+                          }
+                          out.setPixels(row, 0, w, 0, y, w, 1)
+                      }
+                      out
+                  } catch (_: Exception) { null }
+              }
+
+              private fun pct(hist: IntArray, total: Int, p: Double): Int {
+                  val t = (total * p).toInt(); var acc = 0
+                  for (i in 0..255) { acc += hist[i]; if (acc >= t) return i }
+                  return 255
+              }
+
+              private fun lut(whitePt: Int): IntArray {
+                  val a = IntArray(256); val s = 246f / whitePt.toFloat()
+                  for (i in 0..255) a[i] = (((i * s - 18f) * 255f) / 237f).toInt().coerceIn(0, 255)
+                  return a
+              }
+
+              private fun convexHull(points: List<Pt>): List<Pt> {
+                  if (points.size <= 3) return points
+                  val sorted = points.sortedWith(compareBy({ it.x }, { it.y }))
+                  val lo = ArrayList<Pt>(); val hi = ArrayList<Pt>()
+                  for (p in sorted) { while (lo.size >= 2 && cross(lo[lo.size - 2], lo[lo.size - 1], p) <= 0f) lo.removeAt(lo.size - 1); lo.add(p) }
+                  for (i in sorted.indices.reversed()) { val p = sorted[i]; while (hi.size >= 2 && cross(hi[hi.size - 2], hi[hi.size - 1], p) <= 0f) hi.removeAt(hi.size - 1); hi.add(p) }
+                  lo.removeAt(lo.size - 1); hi.removeAt(hi.size - 1); lo.addAll(hi); return lo
+              }
+
+              private fun cross(o: Pt, a: Pt, b: Pt): Float = (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x)
+              private fun dist(a: Pt, b: Pt): Float = hypot((a.x - b.x).toDouble(), (a.y - b.y).toDouble()).toFloat()
+              private fun polygonArea(q: Array<Pt>): Double {
+                  var s = 0.0
+                  for (i in 0..3) { val j = (i + 1) % 4; s += (q[i].x * q[j].y - q[j].x * q[i].y).toDouble() }
+                  return abs(s) * 0.5
+              }
+          }
+          EOF_14
+          cat << 'EOF_15' > app/src/main/java/ru/telecom/bsscanner/WaybillParser.kt
           package ru.telecom.bsscanner
 
           import java.util.Locale
@@ -333,16 +617,20 @@ jobs:
               )
               fun isNewDocumentHeader(pageText: String): Boolean = headerStartRegex.containsMatchIn(pageText.uppercase(Locale("ru", "RU")))
 
+              fun extractDocNumberQuick(pageText: String): String? {
+                  val u = pageText.uppercase(Locale("ru", "RU"))
+                  return Regex("(?:НАКЛАДН\\w*|АДНАЯ|АКТ|AKT)\\s*(?:№|N[O°E]?|#)?\\s*(490\\d{7}|0000-\\d{6})").find(u)?.groupValues?.getOrNull(1)
+                      ?: Regex("\\b(490\\d{7})\\b").find(u)?.groupValues?.getOrNull(1)
+                      ?: Regex("\\b(0000-[6789]\\d{5})\\b").find(u)?.groupValues?.getOrNull(1)
+              }
+
               fun parseText(sourceFileName: String, pageRange: String, rawText: String, topMarginText: String = ""): WaybillResult {
                   val normalized = rawText.replace('\u00A0', ' ').replace(Regex("[\\t\\r]+"), " ")
-                  val upperRaw = normalized.uppercase(Locale("ru", "RU"))
-                  val upper = upperRaw.replace(Regex("\\b[NН][KК]\\s*[-–—]?\\s*[BВ][S5С]\\s*[-–—]?\\s*\\d{2,4}\\b"), " ")
+                  val upper = normalized.uppercase(Locale("ru", "RU")).replace(Regex("\\b[NН][KК]\\s*[-–—]?\\s*[BВ][S5С]\\s*[-–—]?\\s*\\d{2,4}\\b"), " ")
 
                   var isM35 = Regex("(?:[МM]\\s*[-–—]?\\s*35\\b|031500[89]|ОПРИХОДОВАНИ[ИЕ]|РАЗБОРКЕ\\s+И\\s+ДЕМОНТАЖЕ|(?:АКТ|AKT|№)\\s*(?:№|N[O°E]?|#)?\\s*0000-[5-9]\\d{5}\\b|ЗАКАЗ(?:А|КИ)?\\s+НА\\s+ВОЗВРАТ|ЗАЯВКИ\\s+НА\\s+ВОЗВРАТ)").containsMatchIn(upper)
                   var isM15 = Regex("(?:[МM]\\s*[-–—]?\\s*15\\b|031[56]007|0015007|ОТПУСК\\s+МАТЕРИАЛ|НАКЛАДН|АДНАЯ|\\b490\\d{7}\\b)").containsMatchIn(upper)
-                  if (Regex("\\b490\\d{7}\\b").containsMatchIn(upper) && !Regex("(?:ОПРИХОДОВАНИ|РАЗБОРКЕ\\s+И\\s+ДЕМОНТАЖЕ|031500[89])").containsMatchIn(upper)) {
-                      isM15 = true; isM35 = false
-                  }
+                  if (Regex("\\b490\\d{7}\\b").containsMatchIn(upper) && !Regex("(?:ОПРИХОДОВАНИ|РАЗБОРКЕ\\s+И\\s+ДЕМОНТАЖЕ|031500[89])").containsMatchIn(upper)) { isM15 = true; isM35 = false }
 
                   var retScore = 0; var recScore = 0
                   if (Regex("\\b1012\\b").containsMatchIn(upper)) retScore += 5
@@ -355,14 +643,8 @@ jobs:
 
                   val rtkPat = "(?:ИЩЕНК|ЯЩЕНК|ЮЩЕНК|ЩЕНК|КОТЕНК|ДОВЕРЕНН|РТК|PTK|ИНЖЕН|ИНЖИР|ИНЖЕР)"
                   val logPat = "(?:ЛОГИСТ|ЛОГ[ИI]С|ЧИПАНОВ|ЧИКАНОВ|ЧИКАЗ|САПОЖНИКОВ|СОРОКИН|СКЛАДСК)"
-                  Regex("ОТПУСТИЛ[\\s\\S]{0,120}").find(upper)?.value?.let { seg ->
-                      if (Regex(rtkPat).containsMatchIn(seg)) retScore += 5
-                      if (Regex(logPat).containsMatchIn(seg)) recScore += 5
-                  }
-                  Regex("ПОЛУЧИЛ[\\s\\S]{0,120}").find(upper)?.value?.let { seg ->
-                      if (Regex(logPat).containsMatchIn(seg)) retScore += 5
-                      if (Regex(rtkPat).containsMatchIn(seg)) recScore += 5
-                  }
+                  Regex("ОТПУСТИЛ[\\s\\S]{0,120}").find(upper)?.value?.let { s -> if (Regex(rtkPat).containsMatchIn(s)) retScore += 5; if (Regex(logPat).containsMatchIn(s)) recScore += 5 }
+                  Regex("ПОЛУЧИЛ[\\s\\S]{0,120}").find(upper)?.value?.let { s -> if (Regex(logPat).containsMatchIn(s)) retScore += 5; if (Regex(rtkPat).containsMatchIn(s)) recScore += 5 }
 
                   val isNonSite = Regex("NON[\\s-]*S[I1L][TB]E|NOXS[\\s-]*STE|221142[\\s.,]*[6580]1[\\s.,]*9[890]\\d{2}|[PР]-?T?221142|1221142|7221142").containsMatchIn(upper)
                   if (isNonSite) retScore += 1
@@ -376,7 +658,7 @@ jobs:
                   var cleanSpp = upper
                       .replace(Regex("[RР]\\s*[.\\-,]?\\s*[RР][O0О]\\s*24002[\\s.,]*[6580]1[\\s.,]*(\\d{3,5})"), "__SPP_$1__")
                       .replace(Regex("[RР]\\s*[.\\-,]?\\s*T\\s*226\\d{3}[\\s.,]*[6580]1[\\s.,]*(\\d{3,5})"), "__SPP_$1__")
-                  cleanSpp = cleanSpp.replace(Regex("[RР]?[O0О]\\s*24002\\b"), " ").replace(Regex("221142|1221142|7221142"), " ")
+                      .replace(Regex("[RР]?[O0О]\\s*24002\\b"), " ").replace(Regex("221142|1221142|7221142"), " ")
 
                   val sppTok = Regex("__SPP_(\\d{3,5})__").find(cleanSpp)?.groupValues?.getOrNull(1)
                   val siteWord = Regex("(?:САЙТ|CAЙT|CAIT|CART|СЕЙТ|C[EA]ЙT|C[RР][O0О]C|CAR)\\s*[RР]?[O0О]{0,3}\\s*(\\d{3,5})\\b").find(cleanSpp)?.groupValues?.getOrNull(1)
@@ -385,11 +667,9 @@ jobs:
 
                   var sppElement = "—"; var rootFolder = "_Нераспознанное"
                   if (sppTok != null && sppTok != "9999") {
-                      val d = sppTok.trimStart('0').padStart(4, '0')
-                      sppElement = "СПП .$d"; rootFolder = "БС_RO$d"
+                      val d = sppTok.trimStart('0').padStart(4, '0'); sppElement = "СПП .$d"; rootFolder = "БС_RO$d"
                   } else if (siteWord != null) {
-                      val d = siteWord.trimStart('0').padStart(4, '0')
-                      sppElement = "Сайт RO$d"; rootFolder = "БС_RO$d"
+                      val d = siteWord.trimStart('0').padStart(4, '0'); sppElement = "Сайт RO$d"; rootFolder = "БС_RO$d"
                   } else if (directRo != null) {
                       val r = translit(directRo.groupValues[1]); val d = directRo.groupValues[2].trimStart('0').padStart(4, '0')
                       if (d != "2400" && d != "2610" && d != "9999") { sppElement = "Сайт $r$d"; rootFolder = "БС_${r}$d" }
@@ -398,8 +678,7 @@ jobs:
                   if (rootFolder == "_Нераспознанное" && isNonSite) { sppElement = "Non-Site (P-T221142.61.9999)"; rootFolder = "Non-Site_9999" }
                   if (rootFolder == "_Нераспознанное") {
                       Regex("(?:БС|BS)[\\s№#:-]*([A-ZА-Я]{0,3})(\\d{3,5})").find(cleanSpp)?.let {
-                          val d = it.groupValues[2].trimStart('0').padStart(4, '0')
-                          sppElement = "По тексту"; rootFolder = "БС_RO$d"
+                          val d = it.groupValues[2].trimStart('0').padStart(4, '0'); sppElement = "По тексту"; rootFolder = "БС_RO$d"
                       }
                   }
 
@@ -412,9 +691,7 @@ jobs:
                   }
                   if (category == DocCategory.UNKNOWN) rootFolder = "_Нераспознанное"
 
-                  val docNumber = Regex("(?:НАКЛАДН\\w*|АДНАЯ|АКТ|AKT)\\s*(?:№|N[O°E]?|#)?\\s*(490\\d{7}|0000-\\d{6})").find(upper)?.groupValues?.getOrNull(1)
-                      ?: Regex("\\b(490\\d{7})\\b").find(upper)?.groupValues?.getOrNull(1)
-                      ?: Regex("\\b(0000-[6789]\\d{5})\\b").find(upper)?.groupValues?.getOrNull(1) ?: "—"
+                  val docNumber = extractDocNumberQuick(upper) ?: "—"
                   val dm = Regex("\\b(\\d{2})[.\\s](\\d{2})[.\\s](20\\d{2})\\b").find(normalized)
                   val docDate = if (dm != null) "${dm.groupValues[1]}.${dm.groupValues[2]}.${dm.groupValues[3]}" else "—"
                   val engineerRequest = Regex("\\b(00000\\d{6})\\b").find(upper)?.groupValues?.getOrNull(1) ?: "—"
@@ -435,8 +712,8 @@ jobs:
 
               private fun translit(c: String): String = c.replace('Р','R').replace('О','O').replace('0','O').replace('К','K').replace('М','M').replace('С','C').replace('В','B').replace('А','A')
           }
-          EOF_14
-          cat << 'EOF_15' > app/src/main/java/ru/telecom/bsscanner/OcrEngine.kt
+          EOF_15
+          cat << 'EOF_16' > app/src/main/java/ru/telecom/bsscanner/OcrEngine.kt
           package ru.telecom.bsscanner
 
           import android.graphics.Bitmap
@@ -450,7 +727,7 @@ jobs:
           import kotlinx.coroutines.withContext
           import kotlin.coroutines.resume
 
-          data class OcrPageOutput(val fullText: String, val topMarginText: String, val bestAngle: Float = 0f)
+          data class OcrPageOutput(val fullText: String, val topMarginText: String, val bestAngle: Float = 0f, val croppedJpgPath: String? = null)
 
           object OcrEngine {
               suspend fun recognizeBitmapWithAutoRotate(bitmap: Bitmap): OcrPageOutput = withContext(Dispatchers.IO) {
@@ -499,8 +776,8 @@ jobs:
                       .addOnFailureListener { cont.resume(null) }
               }
           }
-          EOF_15
-          cat << 'EOF_16' > app/src/main/java/ru/telecom/bsscanner/FolderOrganizer.kt
+          EOF_16
+          cat << 'EOF_17' > app/src/main/java/ru/telecom/bsscanner/FolderOrganizer.kt
           package ru.telecom.bsscanner
 
           import android.content.ContentValues
@@ -588,8 +865,8 @@ jobs:
                   return SaveOutcome("Download/$actualSubRel/${targetFile.name}", FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", sourceFile).toString(), sourceFile.absolutePath, isDup)
               }
           }
-          EOF_16
-          cat << 'EOF_17' > app/src/main/java/ru/telecom/bsscanner/AppUpdater.kt
+          EOF_17
+          cat << 'EOF_18' > app/src/main/java/ru/telecom/bsscanner/AppUpdater.kt
           package ru.telecom.bsscanner
 
           import android.app.Activity
@@ -677,8 +954,8 @@ jobs:
                   }.start()
               }
           }
-          EOF_17
-          cat << 'EOF_18' > app/src/main/java/ru/telecom/bsscanner/PdfBatchProcessor.kt
+          EOF_18
+          cat << 'EOF_19' > app/src/main/java/ru/telecom/bsscanner/PdfBatchProcessor.kt
           package ru.telecom.bsscanner
 
           import android.content.Context
@@ -686,11 +963,13 @@ jobs:
           import android.graphics.BitmapFactory
           import android.graphics.Canvas
           import android.graphics.Color
+          import android.graphics.ImageDecoder
           import android.graphics.Matrix
           import android.graphics.Rect
           import android.graphics.pdf.PdfDocument
           import android.graphics.pdf.PdfRenderer
           import android.net.Uri
+          import android.os.Build
           import android.os.ParcelFileDescriptor
           import android.provider.OpenableColumns
           import androidx.exifinterface.media.ExifInterface
@@ -701,12 +980,18 @@ jobs:
           import kotlinx.coroutines.Dispatchers
           import kotlinx.coroutines.withContext
           import java.io.File
+          import java.util.zip.ZipInputStream
+          import kotlin.math.max
 
           object PdfBatchProcessor {
+              private val imgExtRegex = Regex(".*\\.(jpg|jpeg|png|webp|heic|heif|bmp|gif)$", RegexOption.IGNORE_CASE)
+              private val zipExtRegex = Regex(".*\\.(zip|docx|odt|pptx)$", RegexOption.IGNORE_CASE)
+
               fun init(context: Context) = PDFBoxResourceLoader.init(context.applicationContext)
 
               suspend fun convertImagesToPdfAndProcess(
-                  context: Context, imageFiles: List<File>, baseFolderName: String, splitMultiDoc: Boolean,
+                  context: Context, imageFiles: List<File>, baseFolderName: String,
+                  splitMultiDoc: Boolean, autoCrop: Boolean,
                   onProgressText: suspend (String) -> Unit, onSubDocProcessed: suspend (WaybillResult) -> Unit
               ) = withContext(Dispatchers.IO) {
                   if (imageFiles.isEmpty()) return@withContext
@@ -715,16 +1000,19 @@ jobs:
                   val stamp = System.currentTimeMillis() % 100000
                   try {
                       for ((idx, imgFile) in imageFiles.withIndex()) {
-                          onProgressText("Анализ и поворот фото ${idx + 1} из ${imageFiles.size}...")
+                          onProgressText("Обрезка и анализ фото ${idx + 1} из ${imageFiles.size}...")
                           val rawBmp = loadNormalizedBitmap(imgFile) ?: continue
-                          val ocr = OcrEngine.recognizeBitmapWithAutoRotate(rawBmp)
-                          val upright = if (ocr.bestAngle == 0f) rawBmp else {
-                              val r = Bitmap.createBitmap(rawBmp, 0, 0, rawBmp.width, rawBmp.height, Matrix().apply { postRotate(ocr.bestAngle) }, true)
-                              rawBmp.recycle(); r
+                          val cropRes = DocumentCropper.cropAndEnhance(rawBmp, allowWarp = autoCrop)
+                          val cleanBmp = cropRes.bitmap
+                          if (cleanBmp !== rawBmp) rawBmp.recycle()
+                          val ocr = OcrEngine.recognizeBitmapWithAutoRotate(cleanBmp)
+                          val upright = if (ocr.bestAngle == 0f) cleanBmp else {
+                              val r = Bitmap.createBitmap(cleanBmp, 0, 0, cleanBmp.width, cleanBmp.height, Matrix().apply { postRotate(ocr.bestAngle) }, true)
+                              cleanBmp.recycle(); r
                           }
                           val saved = File(context.cacheDir, "up_${System.nanoTime()}.jpg")
-                          saved.outputStream().use { upright.compress(Bitmap.CompressFormat.JPEG, 88, it) }
-                          upright.recycle(); uprightFiles.add(saved); pageOutputs.add(ocr)
+                          saved.outputStream().use { upright.compress(Bitmap.CompressFormat.JPEG, 90, it) }
+                          upright.recycle(); uprightFiles.add(saved); pageOutputs.add(ocr.copy(croppedJpgPath = saved.absolutePath))
                       }
                       if (uprightFiles.isEmpty()) return@withContext
 
@@ -733,20 +1021,8 @@ jobs:
                           val label = if (startIdx == endIdx) "стр. ${startIdx + 1}" else "стр. ${startIdx + 1}-${endIdx + 1}"
                           var parsed = WaybillParser.parseText("Скан_${stamp}_${startIdx + 1}.pdf", label, combinedText, pageOutputs[startIdx].topMarginText)
                           val outPdf = File(context.cacheDir, "out_${System.nanoTime()}.pdf")
-                          val pdfDoc = PdfDocument()
                           try {
-                              for ((pi, p) in (startIdx..endIdx).withIndex()) {
-                                  val bmp = BitmapFactory.decodeFile(uprightFiles[p].absolutePath) ?: continue
-                                  val landscape = bmp.width > bmp.height
-                                  val pw = if (landscape) 1754 else 1240; val ph = if (landscape) 1240 else 1754
-                                  val page = pdfDoc.startPage(PdfDocument.PageInfo.Builder(pw, ph, pi + 1).create())
-                                  page.canvas.drawColor(Color.WHITE)
-                                  val scale = minOf(pw.toFloat() / bmp.width, ph.toFloat() / bmp.height)
-                                  val dw = (bmp.width * scale).toInt(); val dh = (bmp.height * scale).toInt()
-                                  page.canvas.drawBitmap(bmp, null, Rect((pw - dw) / 2, (ph - dh) / 2, (pw + dw) / 2, (ph + dh) / 2), null)
-                                  pdfDoc.finishPage(page); bmp.recycle()
-                              }
-                              outPdf.outputStream().use { pdfDoc.writeTo(it) }; pdfDoc.close()
+                              writeJpgsToPdf((startIdx..endIdx).map { uprightFiles[it].absolutePath }, outPdf)
                               val out = FolderOrganizer.savePdfToDownloads(context, baseFolderName, outPdf, parsed)
                               parsed = parsed.copy(savedRelativePath = out.relativePath, savedUriString = out.uriString, localFilePath = out.localPath, isDuplicate = out.isDuplicate, saveError = out.error)
                           } finally { outPdf.delete() }
@@ -755,15 +1031,55 @@ jobs:
                   } finally { uprightFiles.forEach { it.delete() } }
               }
 
+              private fun writeJpgsToPdf(jpgPaths: List<String>, outPdf: File) {
+                  val pdfDoc = PdfDocument()
+                  try {
+                      for ((pi, path) in jpgPaths.withIndex()) {
+                          val bmp = BitmapFactory.decodeFile(path) ?: continue
+                          val landscape = bmp.width > bmp.height
+                          val pw = if (landscape) 1754 else 1240; val ph = if (landscape) 1240 else 1754
+                          val page = pdfDoc.startPage(PdfDocument.PageInfo.Builder(pw, ph, pi + 1).create())
+                          page.canvas.drawColor(Color.WHITE)
+                          val pad = 16f
+                          val scale = minOf((pw - pad * 2) / bmp.width, (ph - pad * 2) / bmp.height)
+                          val dw = (bmp.width * scale).toInt(); val dh = (bmp.height * scale).toInt()
+                          page.canvas.drawBitmap(bmp, null, Rect((pw - dw) / 2, (ph - dh) / 2, (pw + dw) / 2, (ph + dh) / 2), null)
+                          pdfDoc.finishPage(page); bmp.recycle()
+                      }
+                      outPdf.outputStream().use { pdfDoc.writeTo(it) }
+                  } finally { pdfDoc.close() }
+              }
+
               private fun buildGroups(pageOutputs: List<OcrPageOutput>, splitMultiDoc: Boolean): List<Pair<Int, Int>> {
                   val n = pageOutputs.size
                   if (!splitMultiDoc || n <= 1) return listOf(0 to (n - 1))
                   val groups = mutableListOf<Pair<Int, Int>>(); var start = 0
-                  for (i in 1 until n) if (WaybillParser.isNewDocumentHeader(pageOutputs[i].fullText)) { groups.add(start to (i - 1)); start = i }
+                  var curDoc = WaybillParser.extractDocNumberQuick(pageOutputs[0].fullText)
+                  for (i in 1 until n) {
+                      val pDoc = WaybillParser.extractDocNumberQuick(pageOutputs[i].fullText)
+                      val newByNum = pDoc != null && curDoc != null && pDoc != curDoc
+                      if (WaybillParser.isNewDocumentHeader(pageOutputs[i].fullText) || newByNum) {
+                          groups.add(start to (i - 1)); start = i; curDoc = pDoc
+                      } else if (curDoc == null && pDoc != null) curDoc = pDoc
+                  }
                   groups.add(start to (n - 1)); return groups
               }
 
               private fun loadNormalizedBitmap(file: File): Bitmap? {
+                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                      try {
+                          val src = ImageDecoder.createSource(file)
+                          return ImageDecoder.decodeBitmap(src) { decoder, info, _ ->
+                              decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                              decoder.isMutableRequired = true
+                              val ms = max(info.size.width, info.size.height)
+                              if (ms > 2200) {
+                                  val f = 2200f / ms
+                                  decoder.setTargetSize((info.size.width * f).toInt().coerceAtLeast(1), (info.size.height * f).toInt().coerceAtLeast(1))
+                              }
+                          }
+                      } catch (_: Exception) {}
+                  }
                   val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                   BitmapFactory.decodeFile(file.absolutePath, opts)
                   var sample = 1; while (opts.outWidth / sample > 2200 || opts.outHeight / sample > 2200) sample *= 2
@@ -778,7 +1094,7 @@ jobs:
               }
 
               suspend fun processSingleUri(
-                  context: Context, uri: Uri, baseFolderName: String, splitMultiDocPdf: Boolean,
+                  context: Context, uri: Uri, baseFolderName: String, splitMultiDocPdf: Boolean, autoCrop: Boolean,
                   onProgressText: suspend (String) -> Unit, onSubDocProcessed: suspend (WaybillResult) -> Unit
               ) = withContext(Dispatchers.IO) {
                   val mime = context.contentResolver.getType(uri) ?: ""
@@ -787,64 +1103,169 @@ jobs:
                   try {
                       context.contentResolver.openInputStream(uri)?.use { inp -> tempInput.outputStream().use { out -> inp.copyTo(out) } }
                       if (!tempInput.exists() || tempInput.length() == 0L) return@withContext
-                      if (mime.startsWith("image/") || sourceName.lowercase().matches(Regex(".*\\.(jpg|jpeg|png|webp)$")))
-                          convertImagesToPdfAndProcess(context, listOf(tempInput), baseFolderName, splitMultiDocPdf, onProgressText, onSubDocProcessed)
-                      else processPdfFile(context, tempInput, sourceName, baseFolderName, splitMultiDocPdf, onProgressText, onSubDocProcessed)
+                      val header = ByteArray(4)
+                      tempInput.inputStream().use { it.read(header) }
+                      val isPdf = header[0] == '%'.code.toByte() && header[1] == 'P'.code.toByte() && header[2] == 'D'.code.toByte() && header[3] == 'F'.code.toByte()
+                      val isZip = header[0] == 0x50.toByte() && header[1] == 0x4B.toByte() && header[2] == 0x03.toByte() && header[3] == 0x04.toByte()
+
+                      when {
+                          isPdf || mime == "application/pdf" || sourceName.endsWith(".pdf", true) ->
+                              processPdfFile(context, tempInput, sourceName, baseFolderName, splitMultiDocPdf, autoCrop, onProgressText, onSubDocProcessed)
+                          isZip || zipExtRegex.matches(sourceName) ->
+                              processArchiveFile(context, tempInput, sourceName, baseFolderName, splitMultiDocPdf, autoCrop, onProgressText, onSubDocProcessed)
+                          mime.startsWith("image/") || imgExtRegex.matches(sourceName) ->
+                              convertImagesToPdfAndProcess(context, listOf(tempInput), baseFolderName, splitMultiDocPdf, autoCrop, onProgressText, onSubDocProcessed)
+                          else ->
+                              convertImagesToPdfAndProcess(context, listOf(tempInput), baseFolderName, splitMultiDocPdf, autoCrop, onProgressText, onSubDocProcessed)
+                      }
                   } catch (e: Exception) {
-                      onSubDocProcessed(WaybillResult(sourceName, "—", "_Нераспознанное", "—", DocCategory.UNKNOWN, "—", "—", "—", "—", "—", "—", saveError = "Ошибка: ${e.message}"))
+                      onSubDocProcessed(WaybillResult(sourceName, "—", "_Нераспознанное", "—", DocCategory.UNKNOWN, "—", "—", "—", "—", "—", "—", saveError = "Ошибка формата: ${e.message}"))
                   } finally { tempInput.delete() }
               }
 
-              private suspend fun processPdfFile(
-                  context: Context, pdfFile: File, sourceName: String, baseFolderName: String, splitMultiDocPdf: Boolean,
+              private suspend fun processArchiveFile(
+                  context: Context, archiveFile: File, sourceName: String, baseFolderName: String,
+                  splitMultiDocPdf: Boolean, autoCrop: Boolean,
                   onProgressText: suspend (String) -> Unit, onSubDocProcessed: suspend (WaybillResult) -> Unit
               ) {
-                  PDDocument.load(pdfFile).use { fullDoc ->
-                      val totalPages = fullDoc.numberOfPages; if (totalPages == 0) return@use
-                      val pageOutputs = ArrayList<OcrPageOutput>(totalPages)
-                      val stripper = PDFTextStripper().apply { sortByPosition = true }
-                      var pfd: ParcelFileDescriptor? = null; var renderer: PdfRenderer? = null
-                      try {
-                          for (pageIdx in 0 until totalPages) {
-                              onProgressText("Распознавание: $sourceName (стр. ${pageIdx + 1} из $totalPages)...")
-                              stripper.startPage = pageIdx + 1; stripper.endPage = pageIdx + 1
-                              val txt = try { stripper.getText(fullDoc) ?: "" } catch (_: Exception) { "" }
-                              val pageOut = if (txt.trim().length < 40) {
-                                  if (renderer == null) { pfd = ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY); renderer = PdfRenderer(pfd!!) }
-                                  renderPageAndOcr(renderer!!, pageIdx)
-                              } else OcrPageOutput(txt, txt.lines().take(6).joinToString(" "))
-                              pageOutputs.add(pageOut)
+                  val unpackDir = File(context.cacheDir, "arc_${System.nanoTime()}").apply { mkdirs() }
+                  val extractedImgs = mutableListOf<Pair<String, File>>()
+                  val extractedPdfs = mutableListOf<Pair<String, File>>()
+                  try {
+                      onProgressText("Распаковка $sourceName...")
+                      val buf = ByteArray(8192); var count = 0
+                      ZipInputStream(archiveFile.inputStream()).use { zis ->
+                          while (count < 300) {
+                              val entry = zis.nextEntry ?: break
+                              if (!entry.isDirectory) {
+                                  val en = entry.name.substringAfterLast('/').substringAfterLast('\\')
+                                  val isImg = imgExtRegex.matches(en); val isPdf = en.endsWith(".pdf", true)
+                                  if (isImg || isPdf) {
+                                      val outF = File(unpackDir, "${count}_${en.replace(Regex("[^A-Za-z0-9._-]"), "_")}")
+                                      var written = 0L
+                                      outF.outputStream().use { out ->
+                                          while (written < 50_000_000L) { val n = zis.read(buf); if (n <= 0) break; out.write(buf, 0, n); written += n }
+                                      }
+                                      if (written > 0L) { if (isPdf) extractedPdfs.add(en to outF) else extractedImgs.add(en to outF); count++ } else outF.delete()
+                                  }
+                              }
+                              zis.closeEntry()
                           }
-                      } finally { renderer?.close(); pfd?.close() }
-
-                      val groups = buildGroups(pageOutputs, splitMultiDocPdf)
-                      val singlePages = Splitter().split(fullDoc)
-                      try {
-                          for ((startIdx, endIdx) in groups) {
-                              val combinedText = (startIdx..endIdx).joinToString("\n") { pageOutputs[it].fullText }
-                              val label = if (startIdx == endIdx) "стр. ${startIdx + 1}" else "стр. ${startIdx + 1}-${endIdx + 1}"
-                              var parsed = WaybillParser.parseText(sourceName, label, combinedText, pageOutputs[startIdx].topMarginText)
-                              val outTempPdf = File(context.cacheDir, "out_${System.nanoTime()}.pdf")
-                              try {
-                                  PDDocument().use { partDoc -> for (p in startIdx..endIdx) partDoc.addPage(singlePages[p].getPage(0)); partDoc.save(outTempPdf) }
-                                  val out = FolderOrganizer.savePdfToDownloads(context, baseFolderName, outTempPdf, parsed)
-                                  parsed = parsed.copy(savedRelativePath = out.relativePath, savedUriString = out.uriString, localFilePath = out.localPath, isDuplicate = out.isDuplicate, saveError = out.error)
-                              } finally { outTempPdf.delete() }
-                              onSubDocProcessed(parsed)
-                          }
-                      } finally { singlePages.forEach { it.close() } }
-                  }
+                      }
+                      val natCmp = compareBy<Pair<String, File>>({ Regex("\\d+").findAll(it.first).lastOrNull()?.value?.toIntOrNull() ?: 0 }, { it.first })
+                      extractedPdfs.sortedWith(natCmp).forEach { (n, f) ->
+                          processPdfFile(context, f, n, baseFolderName, splitMultiDocPdf, autoCrop, onProgressText, onSubDocProcessed)
+                      }
+                      if (extractedImgs.isNotEmpty()) {
+                          convertImagesToPdfAndProcess(context, extractedImgs.sortedWith(natCmp).map { it.second }, baseFolderName, splitMultiDocPdf, autoCrop, onProgressText, onSubDocProcessed)
+                      }
+                  } finally { unpackDir.deleteRecursively() }
               }
 
-              private suspend fun renderPageAndOcr(renderer: PdfRenderer, pageIndex: Int): OcrPageOutput = try {
+              private suspend fun processPdfFile(
+                  context: Context, pdfFile: File, sourceName: String, baseFolderName: String,
+                  splitMultiDocPdf: Boolean, autoCrop: Boolean,
+                  onProgressText: suspend (String) -> Unit, onSubDocProcessed: suspend (WaybillResult) -> Unit
+              ) {
+                  val tempCropped = mutableListOf<File>()
+                  try {
+                      PDDocument.load(pdfFile).use { fullDoc ->
+                          val totalPages = fullDoc.numberOfPages; if (totalPages == 0) return@use
+                          val pageOutputs = ArrayList<OcrPageOutput>(totalPages)
+                          val stripper = PDFTextStripper().apply { sortByPosition = true }
+                          var pfd: ParcelFileDescriptor? = null; var renderer: PdfRenderer? = null
+                          try {
+                              for (pageIdx in 0 until totalPages) {
+                                  onProgressText("Анализ: $sourceName (стр. ${pageIdx + 1} из $totalPages)...")
+                                  stripper.startPage = pageIdx + 1; stripper.endPage = pageIdx + 1
+                                  val txt = try { stripper.getText(fullDoc) ?: "" } catch (_: Exception) { "" }
+                                  var needRender = txt.trim().length < 40
+                                  if (!needRender && autoCrop) {
+                                      if (renderer == null) { pfd = ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY); renderer = PdfRenderer(pfd!!) }
+                                      needRender = checkPdfPageNeedsCrop(renderer!!, pageIdx)
+                                  }
+                                  val pageOut = if (needRender) {
+                                      if (renderer == null) { pfd = ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY); renderer = PdfRenderer(pfd!!) }
+                                      val r = renderCropRotateAndSave(context, renderer!!, pageIdx, autoCrop)
+                                      r.croppedJpgPath?.let { tempCropped.add(File(it)) }; r
+                                  } else OcrPageOutput(txt, txt.lines().take(6).joinToString(" "), 0f, null)
+                                  pageOutputs.add(pageOut)
+                              }
+                          } finally { renderer?.close(); pfd?.close() }
+
+                          val groups = buildGroups(pageOutputs, splitMultiDocPdf)
+                          val singlePages = Splitter().split(fullDoc)
+                          try {
+                              for ((startIdx, endIdx) in groups) {
+                                  val combinedText = (startIdx..endIdx).joinToString("\n") { pageOutputs[it].fullText }
+                                  val label = if (startIdx == endIdx) "стр. ${startIdx + 1}" else "стр. ${startIdx + 1}-${endIdx + 1}"
+                                  var parsed = WaybillParser.parseText(sourceName, label, combinedText, pageOutputs[startIdx].topMarginText)
+                                  val anyRaster = (startIdx..endIdx).any { pageOutputs[it].croppedJpgPath != null }
+                                  val outTempPdf = File(context.cacheDir, "out_${System.nanoTime()}.pdf")
+                                  try {
+                                      if (anyRaster) {
+                                          val paths = mutableListOf<String>(); val extras = mutableListOf<File>()
+                                          var pfd2: ParcelFileDescriptor? = null; var ren2: PdfRenderer? = null
+                                          try {
+                                              for (p in startIdx..endIdx) {
+                                                  val ex = pageOutputs[p].croppedJpgPath
+                                                  if (ex != null) paths.add(ex)
+                                                  else {
+                                                      if (ren2 == null) { pfd2 = ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY); ren2 = PdfRenderer(pfd2!!) }
+                                                      renderPlainPageToJpg(context, ren2!!, p)?.let { extras.add(it); paths.add(it.absolutePath) }
+                                                  }
+                                              }
+                                          } finally { ren2?.close(); pfd2?.close() }
+                                          writeJpgsToPdf(paths, outTempPdf); extras.forEach { it.delete() }
+                                      } else {
+                                          PDDocument().use { partDoc -> for (p in startIdx..endIdx) partDoc.addPage(singlePages[p].getPage(0)); partDoc.save(outTempPdf) }
+                                      }
+                                      val out = FolderOrganizer.savePdfToDownloads(context, baseFolderName, outTempPdf, parsed)
+                                      parsed = parsed.copy(savedRelativePath = out.relativePath, savedUriString = out.uriString, localFilePath = out.localPath, isDuplicate = out.isDuplicate, saveError = out.error)
+                                  } finally { outTempPdf.delete() }
+                                  onSubDocProcessed(parsed)
+                              }
+                          } finally { singlePages.forEach { it.close() } }
+                      }
+                  } finally { tempCropped.forEach { it.delete() } }
+              }
+
+              private fun checkPdfPageNeedsCrop(renderer: PdfRenderer, pageIndex: Int): Boolean = try {
                   renderer.openPage(pageIndex).use { page ->
-                      val bitmap = Bitmap.createBitmap(page.width * 2, page.height * 2, Bitmap.Config.ARGB_8888)
-                      Canvas(bitmap).drawColor(Color.WHITE)
-                      page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-                      val res = OcrEngine.recognizeBitmapWithAutoRotate(bitmap)
-                      bitmap.recycle(); res
+                      val s = 320f / max(page.width, page.height).coerceAtLeast(1)
+                      val bmp = Bitmap.createBitmap((page.width * s).toInt().coerceAtLeast(24), (page.height * s).toInt().coerceAtLeast(24), Bitmap.Config.ARGB_8888)
+                      Canvas(bmp).drawColor(Color.WHITE); page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                      val needs = DocumentCropper.needsCrop(bmp); bmp.recycle(); needs
                   }
-              } catch (_: Exception) { OcrPageOutput("", "") }
+              } catch (_: Exception) { false }
+
+              private fun renderPlainPageToJpg(context: Context, renderer: PdfRenderer, pageIndex: Int): File? = try {
+                  renderer.openPage(pageIndex).use { page ->
+                      val s = minOf(2.0f, 2000f / max(page.width, page.height).coerceAtLeast(1))
+                      val bmp = Bitmap.createBitmap((page.width * s).toInt().coerceAtLeast(100), (page.height * s).toInt().coerceAtLeast(100), Bitmap.Config.ARGB_8888)
+                      Canvas(bmp).drawColor(Color.WHITE); page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                      val f = File(context.cacheDir, "pg_${System.nanoTime()}.jpg")
+                      f.outputStream().use { bmp.compress(Bitmap.CompressFormat.JPEG, 90, it) }; bmp.recycle(); f
+                  }
+              } catch (_: Exception) { null }
+
+              private suspend fun renderCropRotateAndSave(context: Context, renderer: PdfRenderer, pageIndex: Int, autoCrop: Boolean): OcrPageOutput = try {
+                  renderer.openPage(pageIndex).use { page ->
+                      val s = minOf(2.2f, 2000f / max(page.width, page.height).coerceAtLeast(1))
+                      val raw = Bitmap.createBitmap((page.width * s).toInt().coerceAtLeast(100), (page.height * s).toInt().coerceAtLeast(100), Bitmap.Config.ARGB_8888)
+                      Canvas(raw).drawColor(Color.WHITE); page.render(raw, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
+                      val cr = DocumentCropper.cropAndEnhance(raw, allowWarp = autoCrop)
+                      val clean = cr.bitmap; if (clean !== raw) raw.recycle()
+                      val ocr = OcrEngine.recognizeBitmapWithAutoRotate(clean)
+                      val up = if (ocr.bestAngle == 0f) clean else {
+                          val r = Bitmap.createBitmap(clean, 0, 0, clean.width, clean.height, Matrix().apply { postRotate(ocr.bestAngle) }, true)
+                          clean.recycle(); r
+                      }
+                      val saved = File(context.cacheDir, "cp_${System.nanoTime()}.jpg")
+                      saved.outputStream().use { up.compress(Bitmap.CompressFormat.JPEG, 90, it) }; up.recycle()
+                      ocr.copy(croppedJpgPath = saved.absolutePath)
+                  }
+              } catch (_: Exception) { OcrPageOutput("", "", 0f, null) }
 
               private fun getFileName(context: Context, uri: Uri): String {
                   var name = "document.pdf"
@@ -854,8 +1275,8 @@ jobs:
                   return name
               }
           }
-          EOF_18
-          cat << 'EOF_19' > app/src/main/java/ru/telecom/bsscanner/MainActivity.kt
+          EOF_19
+          cat << 'EOF_20' > app/src/main/java/ru/telecom/bsscanner/MainActivity.kt
           package ru.telecom.bsscanner
 
           import android.app.DownloadManager
@@ -900,12 +1321,14 @@ jobs:
               private lateinit var resultsContainer: LinearLayout
               private lateinit var btnCopySummary: MaterialButton
               private lateinit var switchSplitMultiDoc: MaterialSwitch
+              private lateinit var switchAutoCrop: MaterialSwitch
               private var baseFolderName: String = "БС_Накладные"
               private val resultsList = mutableListOf<WaybillResult>()
               private var currentJob: Job? = null
               private val capturedPhotos = mutableListOf<File>()
               private var pendingPhotoFile: File? = null
               private val prefs by lazy { getSharedPreferences("bs_scanner_prefs", Context.MODE_PRIVATE) }
+              private val folderFileExt = Regex(".*\\.(pdf|jpg|jpeg|png|webp|heic|heif|bmp|zip|docx|odt|pptx)$", RegexOption.IGNORE_CASE)
 
               private val docScannerLauncher = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { res ->
                   if (res.resultCode == RESULT_OK && res.data != null) {
@@ -922,7 +1345,7 @@ jobs:
                                       } catch (_: Exception) { f.delete(); null }
                                   }
                               }
-                              if (tempFiles.isNotEmpty()) processScannedPhotos(tempFiles)
+                              if (tempFiles.isNotEmpty()) processScannedPhotos(tempFiles, allowCrop = false)
                           }
                       } else { scanResult?.pdf?.uri?.let { startBatchProcessing(listOf(it)) } }
                   }
@@ -940,10 +1363,10 @@ jobs:
                   lifecycleScope.launch {
                       val uris = withContext(Dispatchers.IO) {
                           DocumentFile.fromTreeUri(this@MainActivity, uri)?.listFiles()
-                              ?.filter { it.isFile && (it.name?.lowercase()?.matches(Regex(".*\\.(pdf|jpg|jpeg|png)$")) == true) }
+                              ?.filter { it.isFile && (it.name?.let { n -> folderFileExt.matches(n) } == true) }
                               ?.map { it.uri } ?: emptyList()
                       }
-                      if (uris.isEmpty()) Toast.makeText(this@MainActivity, "В папке нет PDF или фото", Toast.LENGTH_SHORT).show() else startBatchProcessing(uris)
+                      if (uris.isEmpty()) Toast.makeText(this@MainActivity, "В папке нет PDF, фото или архивов", Toast.LENGTH_SHORT).show() else startBatchProcessing(uris)
                   }
               }
 
@@ -958,7 +1381,9 @@ jobs:
 
                   tvTargetFolder = findViewById(R.id.tvTargetFolder); tvStatus = findViewById(R.id.tvStatus)
                   progressBar = findViewById(R.id.progressBar); resultsContainer = findViewById(R.id.resultsContainer)
-                  btnCopySummary = findViewById(R.id.btnCopySummary); switchSplitMultiDoc = findViewById(R.id.switchSplitMultiDoc)
+                  btnCopySummary = findViewById(R.id.btnCopySummary)
+                  switchSplitMultiDoc = findViewById(R.id.switchSplitMultiDoc)
+                  switchAutoCrop = findViewById(R.id.switchAutoCrop)
                   findViewById<TextView>(R.id.tvAppTitle).text = "БС Сортировщик v${AppUpdater.currentVersionCode(this)}"
 
                   baseFolderName = prefs.getString("base_folder_name", "БС_Накладные") ?: "БС_Накладные"
@@ -971,12 +1396,12 @@ jobs:
                   findViewById<MaterialButton>(R.id.btnRenameFolder).setOnClickListener { showRenameFolderDialog() }
                   findViewById<MaterialButton>(R.id.btnTakePhoto).setOnClickListener { launchDocumentScanner() }
                   findViewById<MaterialButton>(R.id.btnPickSourceFolder).setOnClickListener { pickSourceDirLauncher.launch(null) }
-                  findViewById<MaterialButton>(R.id.btnPickFiles).setOnClickListener { pickMultipleFilesLauncher.launch(arrayOf("application/pdf", "image/*")) }
+                  findViewById<MaterialButton>(R.id.btnPickFiles).setOnClickListener { pickMultipleFilesLauncher.launch(arrayOf("*/*")) }
                   findViewById<MaterialButton>(R.id.btnSaveAllToFolders).setOnClickListener { saveAllLoadedDocuments() }
                   findViewById<MaterialButton>(R.id.btnClear).setOnClickListener {
                       currentJob?.cancel(); resultsList.clear(); resultsContainer.removeAllViews()
                       progressBar.visibility = View.GONE; btnCopySummary.visibility = View.GONE
-                      tvStatus.text = "Нажмите «Сканер накладных» или выберите PDF."
+                      tvStatus.text = "Выберите PDF, фото, DOCX/ZIP или нажмите «Сканер накладных»."
                   }
                   btnCopySummary.setOnClickListener {
                       val report = resultsList.joinToString("\n") { "${it.rootFolder} | ${it.category.title} | №${it.docNumber} от ${it.docDate} (${it.tmcCondition})" }
@@ -1022,19 +1447,19 @@ jobs:
 
               private fun showAfterPhotoDialog() {
                   AlertDialog.Builder(this).setTitle("Снято листов: ${capturedPhotos.size}")
-                      .setMessage("Разделить по накладным в PDF и разложить, или снять ещё?")
-                      .setPositiveButton("В PDF и разложить") { _, _ -> val list = capturedPhotos.toList(); capturedPhotos.clear(); processScannedPhotos(list) }
+                      .setMessage("Обрезать по краям, разделить по накладным в PDF и разложить?")
+                      .setPositiveButton("В PDF и разложить") { _, _ -> val list = capturedPhotos.toList(); capturedPhotos.clear(); processScannedPhotos(list, allowCrop = switchAutoCrop.isChecked) }
                       .setNeutralButton("Ещё лист (+1)") { _, _ -> launchFallbackRearCamera() }
                       .setNegativeButton("Отмена") { _, _ -> capturedPhotos.forEach { it.delete() }; capturedPhotos.clear() }
                       .setCancelable(false).show()
               }
 
-              private fun processScannedPhotos(photoFiles: List<File>) {
+              private fun processScannedPhotos(photoFiles: List<File>, allowCrop: Boolean) {
                   val splitMode = switchSplitMultiDoc.isChecked
                   lifecycleScope.launch {
                       progressBar.visibility = View.VISIBLE; progressBar.max = photoFiles.size; progressBar.progress = 0
                       val before = resultsList.size
-                      PdfBatchProcessor.convertImagesToPdfAndProcess(this@MainActivity, photoFiles, baseFolderName, splitMode,
+                      PdfBatchProcessor.convertImagesToPdfAndProcess(this@MainActivity, photoFiles, baseFolderName, splitMode, allowCrop,
                           onProgressText = { msg -> withContext(Dispatchers.Main) { tvStatus.text = msg } },
                           onSubDocProcessed = { item -> withContext(Dispatchers.Main) { resultsList.add(0, item); addCardToUi(item); btnCopySummary.visibility = View.VISIBLE } }
                       )
@@ -1058,7 +1483,7 @@ jobs:
               }
 
               private fun saveAllLoadedDocuments() {
-                  if (resultsList.isEmpty()) { Toast.makeText(this, "Сначала загрузите PDF или отсканируйте листы", Toast.LENGTH_SHORT).show(); return }
+                  if (resultsList.isEmpty()) { Toast.makeText(this, "Сначала загрузите PDF, фото или отсканируйте листы", Toast.LENGTH_SHORT).show(); return }
                   lifecycleScope.launch {
                       progressBar.visibility = View.VISIBLE; progressBar.max = resultsList.size; progressBar.progress = 0
                       var ok = 0; var dup = 0; val updated = mutableListOf<WaybillResult>()
@@ -1110,13 +1535,13 @@ jobs:
               }
 
               private fun startBatchProcessing(uris: List<Uri>) {
-                  currentJob?.cancel(); val splitMode = switchSplitMultiDoc.isChecked
+                  currentJob?.cancel(); val splitMode = switchSplitMultiDoc.isChecked; val autoCrop = switchAutoCrop.isChecked
                   currentJob = lifecycleScope.launch {
                       progressBar.visibility = View.VISIBLE; progressBar.max = uris.size; progressBar.progress = 0
                       val before = resultsList.size; var count = 0
                       for (uri in uris) {
                           count++; progressBar.progress = count
-                          PdfBatchProcessor.processSingleUri(this@MainActivity, uri, baseFolderName, splitMode,
+                          PdfBatchProcessor.processSingleUri(this@MainActivity, uri, baseFolderName, splitMode, autoCrop,
                               onProgressText = { msg -> withContext(Dispatchers.Main) { tvStatus.text = "[$count/${uris.size}] $msg" } },
                               onSubDocProcessed = { item -> withContext(Dispatchers.Main) { resultsList.add(0, item); addCardToUi(item); btnCopySummary.visibility = View.VISIBLE } }
                           )
@@ -1180,7 +1605,7 @@ jobs:
                   catch (e: Exception) { Toast.makeText(this, "Ошибка: ${e.message}", Toast.LENGTH_SHORT).show() }
               }
           }
-          EOF_19
+          EOF_20
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -1199,15 +1624,16 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: BS-Scanner-M15-M35-v11-apk
+          name: BS-Scanner-M15-M35-v12-apk
           path: app/build/outputs/apk/debug/app-debug.apk
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v11
-          name: BS Scanner v11
+          tag_name: v12
+          name: BS Scanner v12
           files: app/build/outputs/apk/debug/app-debug.apk
           make_latest: 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
